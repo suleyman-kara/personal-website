@@ -3,6 +3,7 @@ title: "Datasheet'e güvenseydik bitkileri yüzdürecektik: akış sensörü mac
 date: 2026-12-10
 kind: article
 summary: "Yarım saatlik mezür ölçümü diye oturduk; önce hortum kaçırdı, sonra Arduino küstü, bir ara da yanlışlıkla Türkiye elektrik şebekesini dinledik. (Teknik detaylar en altta.)"
+cover: /images/blog/suiz-flow-sensor-calibration/cover.jpg
 tags: [suiz, arduino, donanım]
 ---
 
@@ -48,11 +49,15 @@ Gerilim bölücüyü tamamen söktük ve sensörü doğrudan UNO Q'nun `3,3 V` h
 
 Sonuç? Saniyede saat gibi işleyen 12–13 darbe. Ne parazit kaldı, ne sahte sayım. Üstelik pompa devresiyle UNO Q'nun artık ortak toprak hattına bile ihtiyacı kalmadı; ikisi kendi dünyasında mutlu mesut yaşıyor.
 
+![2,50 V gerilim bölücülü parazitli sinyal ile 3,30 V doğrudan beslemeli temiz kare dalga karşılaştırması](/images/blog/suiz-flow-sensor-calibration/signal-noise.jpg)
+
 ## Ve günün asıl sürprizi
 
 Bunca uğraştan sonra mezürle gerçek katsayıları çıkardık. İnternette her yerde bu sensör için **5880 darbe/L** yazıyor. Bizim elimizdeki iki sensörün gerçek ölçümü ise **~1900 darbe/L** çıktı.
 
 Yani datasheet'teki sayıyı kopyalayıp geçseydik, Suİz bitkileri sulamak yerine istediğimiz suyun neredeyse **3 katını** basıp saksıyı küçük bir havuza çevirecekti. Yirmi dakikalık iş bir günümüzü aldı ama bitkiler bize borçlu.
+
+![Ölçülmüş 1× sulama ile datasheet varsayımıyla 3× taşan saksı karşılaştırması](/images/blog/suiz-flow-sensor-calibration/three-times-water.jpg)
 
 ---
 

@@ -3,6 +3,7 @@ title: "Trusting the datasheet would have flooded the plants: our flow sensor sa
 date: 2026-12-10
 kind: article
 summary: "We sat down for a twenty-minute measuring-cup test; the hose leaked, the Arduino sulked, and for a while we accidentally tuned into the 50 Hz power grid. (Technical details at the bottom.)"
+cover: /images/blog/suiz-flow-sensor-calibration/cover.jpg
 tags: [suiz, arduino, hardware]
 ---
 
@@ -48,11 +49,15 @@ We pulled the voltage divider out completely, powered the sensor straight from t
 
 Instantly, we got a rock-steady 12–13 pulses per second. No noise, no ghost ticks. As a bonus, the pump circuit and the UNO Q don't even need to share a ground wire anymore — they live happily in separate worlds.
 
+![Comparison of the noisy 2.50 V voltage-divider signal versus the clean 3.30 V direct-powered square wave](/images/blog/suiz-flow-sensor-calibration/signal-noise.jpg)
+
 ## And the punchline
 
 After all that, we finally measured the real numbers with the graduated cylinder. Internet datasheets quote **5880 pulses/L** for this sensor. Our two sensors actually measured **~1900 pulses/L**.
 
 If we had just copied the datasheet number and skipped the measuring cup, Suİz would have cheerfully dumped roughly **3×** the intended water onto the plants and turned the planter into a kiddie pool. A twenty-minute chore took all day, but the plants owe us one.
+
+![Comparison of measured 1× watering versus an overflowing 3× planter from trusting the datasheet](/images/blog/suiz-flow-sensor-calibration/three-times-water.jpg)
 
 ---
 
