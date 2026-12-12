@@ -3,6 +3,7 @@ title: "İlk projede yapay zekâ: PathGuard'dan öğrendiğim"
 date: 2026-11-15
 kind: article
 summary: "TEKNOFEST'te yarı finale kadar gittik, finale çıkamadık. Yapay zekâ bizi bir yere kadar taşıdı; kalan kısım bize aitti."
+cover: /images/blog/ai-on-a-first-project/cover.jpg
 ---
 
 PathGuard çok anlık gelişti. Arkadaşım Aysima Çil'in davetiyle ekibine katıldım ve TEKNOFEST 2026 Sağlıkta Yapay Zekâ yarışmasına birlikte girdik. Proje, genetik varyantları patojenik ya da zararsız olarak sınıflandıran bir makine öğrenmesi hattıydı.

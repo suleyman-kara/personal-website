@@ -3,6 +3,7 @@ title: "Sağ tıkla dönüştür: Shock Convert neden var"
 date: 2026-11-15
 kind: article
 summary: "Sadece JPEG kabul eden bir e-ticaret paneli, her gün tekrarlanan bir angarya ve sonunda yazdığım küçük Windows aracı."
+cover: /projects/shock-convert.jpg
 ---
 
 Bir süre bir e-ticaret işinin ürün tarafını yönettim. Kullandığımız sistem görsel olarak sadece JPEG kabul ediyordu. İndirdiğim görsellerin çoğu ise PNG ya da WebP geliyordu, yani her seferinde önce dönüştürmem gerekiyordu.

@@ -3,6 +3,7 @@ title: "Right-click, convert: why Shock Convert exists"
 date: 2026-11-15
 kind: article
 summary: "An e-commerce panel that only accepted JPEG, a chore that repeated every day, and the small Windows tool I ended up writing."
+cover: /projects/shock-convert.jpg
 ---
 
 For a while I ran the product side of an e-commerce business. The system we used accepted only JPEG images. Most of the images I downloaded came as PNG or WebP, so every time I had to convert them first.

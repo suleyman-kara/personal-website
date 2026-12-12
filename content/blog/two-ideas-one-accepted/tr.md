@@ -3,6 +3,7 @@ title: "İki fikirle başvurduk, biri kabul edildi"
 date: 2026-11-15
 kind: article
 summary: "Robotistan'ın Arduino UNO Q yarışmasına iki ayrı fikirle girdik. Benimki elendi, Aysima'nınki ilk 100'e girdi. Şimdi Suİz'i birlikte geliştiriyoruz."
+cover: /images/blog/two-ideas-one-accepted/cover.jpg
 ---
 
 Robotistan'ın Arduino UNO Q Türkiye İnovasyon Proje Yarışması'na Aysima ile iki ayrı fikirle başvurduk. Takım aynıydı, fikirler farklıydı.
