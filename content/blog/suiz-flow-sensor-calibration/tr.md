@@ -7,6 +7,8 @@ cover: /images/blog/suiz-flow-sensor-calibration/cover.jpg
 tags: [suiz, arduino, donanım]
 ---
 
+> **Suİz Donanım Günlüğü · Bölüm 4/5** — Önceki: [Tezgâh Testi ve EMI](/tr/blog/suiz-bench-testing-mosfet-emi-float-switch/) · Sonraki: [Nem Sensörü Dedektifliği](/tr/blog/suiz-capacitive-moisture-sensor-detective/)
+
 [Suİz](/tr/blog/two-ideas-one-accepted/) prototipi için masaya oturduğumuzda plan son derece masumdu: kovadan mezüre su basacağız, akış sensörünün kaç tık saydığına bakacağız, bir bölme işlemi yapıp kalkacağız. Toplasan yirmi dakika.
 
 Donanım projelerinde "toplasan yirmi dakika" dediğiniz an, evren bunu kişisel bir meydan okuma olarak algılar.
@@ -101,3 +103,5 @@ Hikâyenin arkasındaki tüm devre, tanı ve kalibrasyon verileri şöyle:
 - **`1 mm (= 170 mL)` dozu:** `~335 darbe` (Yatak A) / `~322 darbe` (Yatak B), süre `~25 sn` (MCU `60 sn` sınırının yarısından az).
 - **`50 sn` büyük doz parça sınırı:** `~335 mL` (`≈ 2,0 mm`).
 - **MCU günlük tavan (`DAILY_LIMIT`, `≈ 1,5 L`):** Geçici `9000` darbe tavanı gerçek katsayılarla `~3000 darbe` olarak güncellenecek.
+
+> **Suİz Donanım Günlüğü Serisi:** [1. Plan vs. Balkon](/tr/blog/suiz-plan-vs-balcony-reality/) → [2. UNO Q Kurulum ve Bridge](/tr/blog/suiz-arduino-uno-q-bringup-tailscale-bridge/) → [3. Tezgâh Testi ve EMI](/tr/blog/suiz-bench-testing-mosfet-emi-float-switch/) → **4. Akış Sensörü Kalibrasyonu** → [5. Nem Sensörü Dedektifliği](/tr/blog/suiz-capacitive-moisture-sensor-detective/)

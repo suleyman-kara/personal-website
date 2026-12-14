@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family='ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071A30"/>
+      <stop offset="100%" stop-color="#0A2540"/>
+    </linearGradient>
+    <marker id="arrowC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#00A3FF"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+
+  <!-- Left Panel: Fail-Safe Float Switch -->
+  <rect x="44" y="44" width="424" height="452" rx="16" fill="#0D223B" stroke="#244266" stroke-width="1.5"/>
+  <text x="72" y="84" fill="#F0F4FA" font-size="18" font-weight="700">Fail-Safe Float Switch (Inverted)</text>
+  <text x="72" y="106" fill="#8F9FB7" font-size="12.5" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>C-clip removed → bobber flipped 180°</text>
+
+  <!-- State 1: Water OK -->
+  <rect x="72" y="132" width="368" height="148" rx="12" fill="#0A2D36" stroke="#34D399" stroke-opacity="0.6"/>
+  <rect x="336" y="148" width="88" height="26" rx="13" fill="#064E3B" stroke="#34D399"/>
+  <text x="380" y="165.5" fill="#A7F3D0" font-size="12" font-weight="700" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>OK · CLOSED</text>
+  <!-- Float stem UP -->
+  <rect x="116" y="156" width="12" height="96" rx="6" fill="#475569"/>
+  <rect x="102" y="168" width="40" height="36" rx="8" fill="#38BDF8" stroke="#E0F2FE" stroke-width="1.5"/>
+  <path d="M84,186 Q104,178 124,186 T164,186" fill="none" stroke="#00A3FF" stroke-width="2" stroke-opacity="0.7"/>
+  <!-- Closed switch symbol -->
+  <line x1="196" y1="226" x2="240" y2="226" stroke="#34D399" stroke-width="3"/>
+  <circle cx="240" cy="226" r="4.5" fill="#34D399"/>
+  <line x1="244" y1="226" x2="304" y2="226" stroke="#34D399" stroke-width="3"/>
+  <circle cx="304" cy="226" r="4.5" fill="#34D399"/>
+  <line x1="308" y1="226" x2="352" y2="226" stroke="#34D399" stroke-width="3"/>
+  <text x="196" y="198" fill="#E2E8F0" font-size="13.5" font-weight="600">Water present (float UP)</text>
+  <text x="196" y="256" fill="#A7F3D0" font-size="12" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>Continuity beep ✓ · Pump allowed</text>
+
+  <!-- State 2: Empty OR Wire Cut -->
+  <rect x="72" y="302" width="368" height="164" rx="12" fill="#291828" stroke="#FF6B6B" stroke-opacity="0.65"/>
+  <rect x="316" y="318" width="108" height="26" rx="13" fill="#4C1D24" stroke="#FF6B6B"/>
+  <text x="370" y="335.5" fill="#FECACA" font-size="12" font-weight="700" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>LOCK · OPEN</text>
+  <!-- Float stem DOWN -->
+  <rect x="116" y="332" width="12" height="96" rx="6" fill="#475569"/>
+  <rect x="102" y="384" width="40" height="36" rx="8" fill="#64748B" stroke="#CBD5E1" stroke-width="1.5"/>
+  <!-- Open switch symbol -->
+  <line x1="196" y1="402" x2="240" y2="402" stroke="#FF6B6B" stroke-width="3"/>
+  <circle cx="240" cy="402" r="4.5" fill="#FF6B6B"/>
+  <line x1="243" y1="400" x2="298" y2="378" stroke="#FF6B6B" stroke-width="3"/>
+  <circle cx="304" cy="402" r="4.5" fill="#FF6B6B"/>
+  <line x1="308" y1="402" x2="352" y2="402" stroke="#FF6B6B" stroke-width="3"/>
+  <text x="196" y="366" fill="#F0F4FA" font-size="13.5" font-weight="600">Empty OR broken wire</text>
+  <text x="196" y="432" fill="#FCA5A5" font-size="12" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>No continuity ✕ → TANK_LOW</text>
+  <text x="196" y="450" fill="#CBD5E1" font-size="11.5">Even a snapped wire fails safely</text>
+
+  <!-- Right Panel: 1N4007 Flyback Diode -->
+  <rect x="492" y="44" width="424" height="452" rx="16" fill="#0D223B" stroke="#244266" stroke-width="1.5"/>
+  <text x="520" y="84" fill="#F0F4FA" font-size="18" font-weight="700">1N4007 Flyback &amp; 1000 µF Filter</text>
+  <text x="520" y="106" fill="#8F9FB7" font-size="12.5" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>Taming brushed DC pump EMI spikes</text>
+
+  <!-- Top +5V rail -->
+  <line x1="556" y1="164" x2="852" y2="164" stroke="#FF6B6B" stroke-width="3"/>
+  <circle cx="556" cy="164" r="5" fill="#FF6B6B"/>
+  <text x="556" y="148" fill="#FCA5A5" font-size="13.5" font-weight="700" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>+5 V (Pump Adapter)</text>
+
+  <!-- Pump branch -->
+  <line x1="636" y1="164" x2="636" y2="226" stroke="#CBD5E1" stroke-width="2.5"/>
+  <circle cx="636" cy="266" r="40" fill="#132D4F" stroke="#00A3FF" stroke-width="2.5"/>
+  <text x="636" y="262" fill="#E0F2FE" font-size="15" font-weight="700" text-anchor="middle">M</text>
+  <text x="636" y="280" fill="#7DD3FC" font-size="11" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>DC Pump</text>
+  <line x1="636" y1="306" x2="636" y2="372" stroke="#CBD5E1" stroke-width="2.5"/>
+
+  <!-- Flyback diode parallel branch (cathode UP toward +5V) -->
+  <line x1="784" y1="164" x2="784" y2="236" stroke="#A6A0FF" stroke-width="2.5"/>
+  <!-- Cathode bar (silver stripe) -->
+  <line x1="762" y1="238" x2="806" y2="238" stroke="#F0F4FA" stroke-width="4.5"/>
+  <!-- Diode triangle pointing UP -->
+  <polygon points="784,240 762,282 806,282" fill="#635BFF" stroke="#A6A0FF" stroke-width="2"/>
+  <line x1="784" y1="282" x2="784" y2="372" stroke="#A6A0FF" stroke-width="2.5"/>
+  <text x="818" y="242" fill="#F0F4FA" font-size="12" font-weight="700" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>Cathode (+)</text>
+  <text x="818" y="264" fill="#A6A0FF" font-size="12.5" font-weight="700" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>1N4007</text>
+  <text x="818" y="284" fill="#94A3B8" font-size="11.5" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>Anode (LOAD)</text>
+
+  <!-- Recirculation loop arrow -->
+  <path d="M710,322 C740,322 746,296 746,266 C746,236 740,210 710,210" fill="none" stroke="#00A3FF" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowC)"/>
+  <text x="710" y="270" fill="#7DD3FC" font-size="11" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>flyback</text>
+
+  <!-- Bottom LOAD rail to LR7843 MOSFET -->
+  <line x1="556" y1="372" x2="852" y2="372" stroke="#A6A0FF" stroke-width="3"/>
+  <rect x="576" y="402" width="256" height="58" rx="10" fill="#122147" stroke="#635BFF" stroke-width="1.8"/>
+  <text x="704" y="427" fill="#F0F4FA" font-size="13.5" font-weight="700" text-anchor="middle">LR7843 Opto-Isolated MOSFET</text>
+  <text x="704" y="447" fill="#C4B5FD" font-size="12" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>3.3 V trigger · + 1000 µF rail cap</text>
+  <line x1="704" y1="372" x2="704" y2="402" stroke="#A6A0FF" stroke-width="2.5"/>
+</svg>

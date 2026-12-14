@@ -7,6 +7,8 @@ cover: /images/blog/suiz-flow-sensor-calibration/cover.jpg
 tags: [suiz, arduino, hardware]
 ---
 
+> **Suİz Hardware Log · Part 4/5** — Previous: [Bench Testing & EMI](/blog/suiz-bench-testing-mosfet-emi-float-switch/) · Next: [Moisture Sensor Detective](/blog/suiz-capacitive-moisture-sensor-detective/)
+
 When we sat down with the [Suİz](/blog/two-ideas-one-accepted/) prototype, the plan was completely innocent: pump water from a bucket into a measuring cup, count how many ticks the flow sensor reports, divide one number by the other, call it a day. Twenty minutes, tops.
 
 In hardware, saying "twenty minutes, tops" is basically daring the universe to clear your schedule.
@@ -101,3 +103,5 @@ All the circuit, diagnostic, and calibration data behind the story:
 - **`1 mm (= 170 mL)` dose:** `~335` pulses (Bed A) / `~322` pulses (Bed B), taking `~25 s` (under half the MCU's `60 s` limit).
 - **`50 s` large-dose chunk cap:** `~335 mL` (`≈ 2.0 mm`).
 - **MCU daily ceiling (`DAILY_LIMIT`, `≈ 1.5 L`):** Temporary `9000`-pulse cap updated to `~3000` pulses using the measured constants.
+
+> **Suİz Hardware Log Series:** [1. Plan vs. Balcony](/blog/suiz-plan-vs-balcony-reality/) → [2. UNO Q Bring-up & Bridge](/blog/suiz-arduino-uno-q-bringup-tailscale-bridge/) → [3. Bench Testing & EMI](/blog/suiz-bench-testing-mosfet-emi-float-switch/) → **4. Flow Sensor Calibration** → [5. Moisture Sensor Detective](/blog/suiz-capacitive-moisture-sensor-detective/)
