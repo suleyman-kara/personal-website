@@ -1,9 +1,29 @@
 import type { ReactNode } from 'react';
+import { Geist, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 import '@/index.css';
 import '@/fun.css';
 import '@/prose.css';
 import { LANG_KEY, SITE_URL, otherLang, type Lang } from '@/lib/site';
 import { PROFILE_DATA } from '@/data/portfolioData';
+
+const geist = Geist({
+  subsets: ['latin'],
+  variable: '--font-geist',
+  display: 'swap',
+});
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin', 'latin-ext'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-instrument-serif',
+  display: 'swap',
+});
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['400', '500', '600'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+});
 
 // Theme before first paint: defaults to dark; respects explicit stored choice (kept in sync by src/theme.ts).
 // Also arms the scroll reveal (see src/motion.ts) so prerendered content never blinks.
@@ -119,7 +139,12 @@ export default function RootDocument({
   children: ReactNode;
 }) {
   return (
-    <html lang={lang} className="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html
+      lang={lang}
+      className={`dark ${geist.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <meta name="theme-color" content="#08090d" />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
@@ -129,9 +154,6 @@ export default function RootDocument({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd(lang)).replace(/</g, '\\u003c') }}
         />
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
       </head>
       <body className="bg-page bg-arch-grid text-body antialiased selection:bg-accent/25">{children}</body>
     </html>
