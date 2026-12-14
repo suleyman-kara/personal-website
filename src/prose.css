@@ -143,6 +143,33 @@
   background: none;
   padding: 0;
 }
+.prose-post .code-copy-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  font-family: theme('fontFamily.mono');
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.5rem;
+  background: rgb(var(--c-card) / 0.9);
+  border: 1px solid rgb(var(--c-line));
+  color: rgb(var(--c-muted));
+  cursor: pointer;
+  opacity: 0.85;
+  transition: color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+}
+.prose-post .code-copy-btn:hover {
+  opacity: 1;
+  color: rgb(var(--c-ink));
+  border-color: rgb(var(--c-line-strong));
+}
+.prose-post .code-copy-btn[data-copied='true'] {
+  opacity: 1;
+  color: rgb(var(--c-accent));
+  border-color: rgb(var(--c-accent) / 0.6);
+}
 .shiki,
 .shiki span {
   color: var(--shiki-light);

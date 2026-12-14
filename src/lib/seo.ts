@@ -38,8 +38,8 @@ export function pageMetadata(m: PageMeta): Metadata {
     m.imageAlt ??
     (isDefaultImage
       ? m.lang === 'en'
-        ? 'Süleyman Kara: machine learning and web products, built end to end.'
-        : 'Süleyman Kara: makine öğrenmesi ve web ürünleri, uçtan uca geliştirildi.'
+        ? 'Süleyman Kara: I build machine learning and web products end to end.'
+        : 'Süleyman Kara: Makine öğrenmesi ve web ürünlerini uçtan uca geliştiriyorum.'
       : title);
   const images = [
     {
@@ -82,7 +82,13 @@ export function pageMetadata(m: PageMeta): Metadata {
       description: m.description,
       images: [image],
     },
-    icons: { icon: [{ url: '/favicon.png', type: 'image/png' }], apple: '/profile.jpg' },
+    icons: {
+      icon: [
+        { url: '/favicon.ico', sizes: 'any' },
+        { url: '/favicon.png', type: 'image/png' },
+      ],
+      apple: '/profile.jpg',
+    },
     ...(m.noindex ? { robots: { index: false } } : {}),
   };
 }

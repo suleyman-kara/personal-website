@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Globe, Terminal } from 'lucide-react';
-import { PROJECTS, type ProjectItem } from '@/data/portfolioData';
+import { PROJECTS, pickText, type ProjectItem } from '@/data/portfolioData';
 import { localePath, type Lang } from '@/lib/site';
 import { card, chip, lift, nudgeLeft, nudgeRight, nudgeUpRight, primaryBtn, secondaryBtn } from '../styles';
 
@@ -19,11 +19,11 @@ export default function ProjectDetail({ lang, project: p }: { lang: Lang; projec
 
   return (
     <article className="max-w-3xl mx-auto px-5 pt-10 sm:pt-14 pb-16 sm:pb-24">
-      <Link href={localePath(lang, '/projects/')} className="group inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-accent transition-colors">
+      <Link href={localePath(lang, '/projects/')} className="hero-in group inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-accent transition-colors">
         <ArrowLeft className={`w-4 h-4 ${nudgeLeft}`} /> {t('All projects', 'Tüm projeler')}
       </Link>
 
-      <header className="mt-8">
+      <header className="hero-in mt-8" style={{ animationDelay: '40ms' }}>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
           {p.badge && <span className="rounded-full bg-accent/10 text-accent font-medium px-3 py-1 text-xs">{p.badge[lang]}</span>}
           <span className="text-faint">{p.period[lang]}</span>
@@ -47,7 +47,7 @@ export default function ProjectDetail({ lang, project: p }: { lang: Lang; projec
       </header>
 
       {p.image && (
-        <figure className="mt-10 overflow-hidden rounded-2xl border border-line/80 shadow-[0_13px_27px_-5px_rgba(50,50,93,0.15),0_8px_16px_-8px_rgba(0,0,0,0.1)] dark:shadow-none">
+        <figure className="hero-in mt-10 overflow-hidden rounded-2xl border border-line/80" style={{ animationDelay: '100ms' }}>
           <img
             src={`/${p.image}`}
             alt={t(`${p.name} screenshot`, `${p.name} ekran görüntüsü`)}
@@ -59,17 +59,17 @@ export default function ProjectDetail({ lang, project: p }: { lang: Lang; projec
       )}
 
       {p.metrics && (
-        <dl className="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-5 rounded-2xl bg-inset border border-line/60 p-5 sm:p-6">
+        <dl className="hero-in mt-10 grid grid-cols-2 sm:grid-cols-3 gap-5 rounded-2xl bg-inset border border-line/60 p-5 sm:p-6" style={{ animationDelay: '140ms' }}>
           {p.metrics.map((m, k) => (
             <div key={k}>
-              <dt className="text-xs text-subtle">{m.label[lang]}</dt>
-              <dd className="mt-1 font-semibold text-ink">{m.value}</dd>
+              <dt className="font-mono text-xs text-subtle">{m.label[lang]}</dt>
+              <dd className="mt-1 font-semibold text-ink">{pickText(m.value, lang)}</dd>
             </div>
           ))}
         </dl>
       )}
 
-      <section className="mt-12">
+      <section className="hero-in mt-12" style={{ animationDelay: '170ms' }}>
         <h2 className="text-xl font-semibold text-ink">{t('Highlights', 'Öne çıkanlar')}</h2>
         <ul className="mt-5 space-y-4 text-[17px] leading-relaxed">
           {p.bullets[lang].map((b, k) => (

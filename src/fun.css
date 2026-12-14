@@ -1,6 +1,6 @@
 /* Pointer effects (src/pointer.ts) and easter eggs (src/fun.tsx). */
 
-/* --- Hero light: a soft wash that trails the pointer --- */
+/* --- Hero light: a soft warm wash that trails the pointer --- */
 .hero-light {
   position: absolute;
   inset: 0;
@@ -8,8 +8,8 @@
   opacity: 0;
   background: radial-gradient(
     460px circle at var(--lx, 50%) var(--ly, 30%),
-    rgb(99 91 255 / 0.16),
-    rgb(0 163 255 / 0.06) 45%,
+    rgb(194 65 12 / 0.1),
+    rgb(245 158 11 / 0.04) 45%,
     transparent 70%
   );
   transition: opacity 600ms ease;
@@ -20,8 +20,8 @@
 .dark .hero-light {
   background: radial-gradient(
     460px circle at var(--lx, 50%) var(--ly, 30%),
-    rgb(140 132 255 / 0.2),
-    rgb(0 163 255 / 0.07) 45%,
+    rgb(245 158 11 / 0.12),
+    rgb(234 88 12 / 0.04) 45%,
     transparent 70%
   );
 }
@@ -39,7 +39,7 @@
   pointer-events: none;
   background: radial-gradient(
     260px circle at var(--gx, 0) var(--gy, 0),
-    rgb(var(--c-accent) / 0.85),
+    rgb(var(--c-accent) / 0.75),
     transparent 65%
   );
   -webkit-mask:

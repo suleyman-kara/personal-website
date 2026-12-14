@@ -5,22 +5,20 @@ import '@/prose.css';
 import { LANG_KEY, SITE_URL, otherLang, type Lang } from '@/lib/site';
 import { PROFILE_DATA } from '@/data/portfolioData';
 
-// Theme before first paint: stored choice, else the OS setting (kept in sync by src/theme.ts).
+// Theme before first paint: defaults to dark; respects explicit stored choice (kept in sync by src/theme.ts).
 // Also arms the scroll reveal (see src/motion.ts) so prerendered content never blinks.
 const THEME_SCRIPT = `(function () {
   var root = document.documentElement;
-  var dark = false;
+  var dark = true;
   try {
     var s = localStorage.getItem('theme');
-    dark = s === 'dark' || (s !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-  } catch (e) {
-    try { dark = matchMedia('(prefers-color-scheme: dark)').matches; } catch (e2) {}
-  }
+    dark = s !== 'light';
+  } catch (e) {}
   root.classList.toggle('dark', dark);
   root.style.colorScheme = dark ? 'dark' : 'light';
   var meta = document.querySelector('meta[name="theme-color"]');
   if (!meta) { meta = document.createElement('meta'); meta.name = 'theme-color'; document.head.appendChild(meta); }
-  meta.setAttribute('content', dark ? '#061527' : '#ffffff');
+  meta.setAttribute('content', dark ? '#08090d' : '#f5f3ee');
   try {
     if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       root.classList.add('reveal-ready');
@@ -121,9 +119,9 @@ export default function RootDocument({
   children: ReactNode;
 }) {
   return (
-    <html lang={lang} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang={lang} className="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#ffffff" />
+        <meta name="theme-color" content="#08090d" />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {otherPaths && <script dangerouslySetInnerHTML={{ __html: langScript(lang, otherPaths) }} />}
         <script
@@ -133,9 +131,9 @@ export default function RootDocument({
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
       </head>
-      <body className="bg-page text-body antialiased selection:bg-[#635BFF]/20">{children}</body>
+      <body className="bg-page bg-arch-grid text-body antialiased selection:bg-accent/25">{children}</body>
     </html>
   );
 }

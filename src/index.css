@@ -7,73 +7,67 @@
 /* tailwind.config.js). Light values are the original palette.       */
 /* ---------------------------------------------------------------- */
 @layer base {
+  /* Light: warm alabaster paper (#f5f3ee) with copper-orange accent (#C2410C). */
   :root {
-    --c-page: 255 255 255; /* white */
-    --c-band: 248 250 252; /* slate-50 */
-    --c-card: 255 255 255; /* white */
-    --c-chip: 241 245 249; /* slate-100 */
-    --c-inset: 248 250 252; /* slate-50 */
-    --c-pill: 255 255 255; /* white */
-    --c-line: 226 232 240; /* slate-200 */
-    --c-line-strong: 203 213 225; /* slate-300 */
-    --c-ink: 10 37 64; /* #0A2540 */
-    --c-on-ink: 255 255 255;
-    --c-strong: 30 41 59; /* slate-800 */
-    --c-body: 51 65 85; /* slate-700 */
-    --c-muted: 71 85 105; /* slate-600 */
-    --c-subtle: 100 116 139; /* slate-500 */
-    --c-faint: 148 163 184; /* slate-400 */
-    --c-accent: 99 91 255; /* #635BFF */
-    --c-feature: 10 37 64; /* #0A2540, the AI band */
+    --c-page: 245 243 238; /* #f5f3ee warm paper */
+    --c-band: 238 235 228; /* #eeebe4 */
+    --c-card: 253 252 249; /* #fdfcf9 */
+    --c-chip: 234 230 222; /* #eae6de */
+    --c-inset: 240 237 230; /* #f0ede6 */
+    --c-pill: 255 255 255; /* #ffffff */
+    --c-line: 214 210 202; /* #d6d2ca */
+    --c-line-strong: 180 175 166; /* #b4afa6 */
+    --c-ink: 15 18 26; /* #0f121a */
+    --c-on-ink: 253 252 249;
+    --c-strong: 30 33 42;
+    --c-body: 56 60 70;
+    --c-muted: 92 96 108;
+    --c-subtle: 118 122 134;
+    --c-faint: 148 152 162;
+    --c-accent: 194 65 12; /* #C2410C copper-orange */
+    --c-feature: 15 17 23; /* #0f1117 editorial dark band */
   }
 
-  /* Dark: one navy family built around #0A2540, lightest surface on top. */
+  /* Dark (default): deep charcoal-obsidian (#08090d) with warm off-white text & amber accent. */
   .dark {
     color-scheme: dark;
-    --c-page: 6 21 39; /* #061527 page */
-    --c-band: 10 30 54; /* #0A1E36 alternate band */
-    --c-card: 13 37 64; /* #0D2540 card */
-    --c-chip: 24 49 80; /* #183150 chips, tracks */
-    --c-inset: 10 31 56; /* #0A1F38 recessed boxes inside cards */
-    --c-pill: 52 81 120; /* #345178 lang pill */
-    --c-line: 33 58 90; /* #213A5A */
-    --c-line-strong: 52 84 122; /* #34547A */
-    --c-ink: 240 244 250; /* #F0F4FA headings */
-    --c-on-ink: 6 21 39;
-    --c-strong: 220 228 239; /* #DCE4EF */
-    --c-body: 194 205 220; /* #C2CDDC */
-    --c-muted: 166 180 200; /* #A6B4C8 */
-    --c-subtle: 143 159 183; /* #8F9FB7 */
-    --c-faint: 128 145 171; /* #8091AB */
-    --c-accent: 166 160 255; /* #A6A0FF text accent; filled buttons stay #635BFF */
-    --c-feature: 17 27 72; /* #111B48 indigo navy, sets the AI band apart */
+    --c-page: 8 9 13; /* #08090d page */
+    --c-band: 12 14 20; /* #0c0e14 alternate band */
+    --c-card: 15 17 23; /* #0f1117 card */
+    --c-chip: 25 28 36; /* #191c24 chips, tracks */
+    --c-inset: 11 13 19; /* #0b0d13 recessed boxes */
+    --c-pill: 34 38 48; /* #222630 lang pill */
+    --c-line: 34 37 45; /* #22252d hairline border */
+    --c-line-strong: 58 63 76; /* #3a3f4c hover border */
+    --c-ink: 240 238 233; /* #f0eee9 warm off-white headings */
+    --c-on-ink: 11 13 20;
+    --c-strong: 228 225 218; /* #e4e1da */
+    --c-body: 196 194 188; /* #c4c2bc */
+    --c-muted: 146 150 160; /* #9296a0 */
+    --c-subtle: 122 126 138; /* #7a7e8a */
+    --c-faint: 96 100 112; /* #606470 */
+    --c-accent: 245 158 11; /* #F59E0B warm amber */
+    --c-feature: 12 14 20; /* #0c0e14 subtle dark band */
+  }
+
+  body {
+    font-feature-settings: "ss01", "cv11";
   }
 }
 
 @layer utilities {
-  .stripe-hero {
-    overflow: hidden;
-    opacity: 0.75;
+  /* Subtle architectural graph-paper grid backdrop */
+  .bg-arch-grid {
+    background-image:
+      linear-gradient(to right, rgb(15 18 26 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(15 18 26 / 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
-  /* Slightly oversized layer so the slow drift never exposes an edge. */
-  .stripe-hero::before {
-    content: '';
-    position: absolute;
-    inset: 0 -10%;
-    background: linear-gradient(135deg, #ffd6f5 0%, #c9c4ff 30%, #a5e3ff 60%, #fff0c2 100%);
-  }
-  .stripe-cta {
-    background: linear-gradient(120deg, #635bff 0%, #8b5cf6 45%, #00a3ff 100%);
-  }
-  /* Dark: same diagonal wash in deep jewel tones, so it glows instead of glares. */
-  .dark .stripe-hero {
-    opacity: 0.6;
-  }
-  .dark .stripe-hero::before {
-    background: linear-gradient(135deg, #4a1d6b 0%, #2f2a8f 30%, #0b4f7a 60%, #3d2f55 100%);
-  }
-  .dark .stripe-cta {
-    background: linear-gradient(120deg, #5048e5 0%, #6d3fd6 45%, #0a68b8 100%);
+  .dark .bg-arch-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.028) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 }
 
@@ -90,8 +84,8 @@ html {
 }
 
 html.dark ::selection {
-  background: rgb(99 91 255 / 0.5);
-  color: #fff;
+  background: rgb(245 158 11 / 0.3);
+  color: #f0eee9;
 }
 html.dark :focus-visible {
   outline: 2px solid rgb(var(--c-accent));
@@ -128,21 +122,22 @@ html.dark :focus-visible {
   }
 }
 
-/* Desktop nav active indicator (current route): thin accent line on the header's bottom edge. */
+/* Desktop nav active indicator inside the floating pill */
 .nav-link {
   position: relative;
 }
 .nav-link::after {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -22px;
+  left: 50%;
+  bottom: 2px;
+  width: 14px;
   height: 2px;
+  margin-left: -7px;
   border-radius: 9999px;
   background: rgb(var(--c-accent));
   transform: scaleX(0);
-  transition: transform 300ms var(--ease-out-expo);
+  transition: transform 240ms var(--ease-out-expo);
 }
 .nav-link[aria-current]::after {
   transform: scaleX(1);
@@ -163,9 +158,6 @@ html.dark :focus-visible {
   }
   .filter-in {
     animation: rise-in-sm 260ms var(--ease-out-expo) backwards;
-  }
-  .stripe-hero::before {
-    animation: hero-drift 32s ease-in-out infinite alternate;
   }
 
   /* Scroll reveal (states are set by `reveal` in src/motion.ts). */

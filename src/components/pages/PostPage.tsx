@@ -4,6 +4,7 @@ import type { Post } from '@/lib/content';
 import { KIND_LABEL, formatDate, localePath, otherLang, readingTimeLabel, type Lang } from '@/lib/site';
 import YouTubeEmbed from '../YouTubeEmbed';
 import LangLink from '../LangLink';
+import PostEnhancements from '../PostEnhancements';
 import { card, lift, nudgeLeft, nudgeRight } from '../styles';
 
 type Neighbor = Pick<Post, 'slug' | 'title'> | null;
@@ -29,11 +30,11 @@ export default function PostPage({
 
   return (
     <article className="max-w-3xl mx-auto px-5 pt-10 sm:pt-14 pb-16 sm:pb-24">
-      <Link href={localePath(lang, '/blog/')} className="group inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-accent transition-colors">
+      <Link href={localePath(lang, '/blog/')} className="hero-in group inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-accent transition-colors">
         <ArrowLeft className={`w-4 h-4 ${nudgeLeft}`} /> {t('All posts', 'Tüm yazılar')}
       </Link>
 
-      <header className="mt-8">
+      <header className="hero-in mt-8" style={{ animationDelay: '40ms' }}>
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm">
           <span className="rounded-full bg-accent/10 text-accent font-medium px-2.5 py-1 text-xs">{KIND_LABEL[post.kind][lang]}</span>
           <time dateTime={post.date} className="text-faint">
@@ -53,18 +54,20 @@ export default function PostPage({
       </header>
 
       {post.youtube ? (
-        <div className="mt-10">
+        <div className="hero-in mt-10" style={{ animationDelay: '100ms' }}>
           <YouTubeEmbed id={post.youtube} title={post.title} lang={lang} />
         </div>
       ) : (
         post.cover && (
-          <figure className="mt-10 overflow-hidden rounded-2xl border border-line/80">
+          <figure className="hero-in mt-10 overflow-hidden rounded-2xl border border-line/80" style={{ animationDelay: '100ms' }}>
             <img src={post.cover} alt="" className="block w-full h-auto" />
           </figure>
         )
       )}
 
-      <div className="prose-post mt-10" dangerouslySetInnerHTML={{ __html: html }} />
+      <PostEnhancements lang={lang} />
+
+      <div className="hero-in prose-post mt-10" style={{ animationDelay: '160ms' }} dangerouslySetInnerHTML={{ __html: html }} />
 
       {post.tags.length > 0 && (
         <ul className="mt-10 flex flex-wrap gap-2" aria-label={t('Tags', 'Etiketler')}>

@@ -76,14 +76,14 @@ export function HeroPhoto({
           type="button"
           onClick={onClick}
           aria-label={alt}
-          className="block rounded-3xl cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#635BFF]"
+          className="block rounded-3xl cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           <img
             key={move?.id ?? 0}
             src={src}
             alt=""
             draggable={false}
-            className={`w-40 h-40 sm:w-52 sm:h-52 lg:w-64 lg:h-64 rounded-3xl object-cover shadow-2xl shadow-[#635BFF]/20 ring-4 ring-card select-none ${
+            className={`w-40 h-40 sm:w-52 sm:h-52 lg:w-64 lg:h-64 rounded-3xl object-cover border border-line-strong ring-1 ring-white/10 select-none ${
               move ? `egg-${move.kind}` : ''
             }`}
           />
@@ -133,7 +133,7 @@ export function useIndecision(lang: Lang) {
 
 /** A hello for whoever opens DevTools. */
 export function consoleHello() {
-  const big = 'font: 600 15px Inter, system-ui, sans-serif; color: #635BFF;';
+  const big = 'font: 600 15px Geist, system-ui, sans-serif; color: #F59E0B;';
   const small = 'font: 13px Inter, system-ui, sans-serif; color: inherit;';
   console.log(
     '%cSelam / Hi.%c\nKodu merak ettiysen / If you came for the code:\nhttps://github.com/suleyman-kara/personal-website',

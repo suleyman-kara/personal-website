@@ -15,7 +15,7 @@ export function SectionHeader({
 }) {
   return (
     <div {...rv} className="max-w-2xl mb-12">
-      <div className="text-sm font-semibold text-accent mb-3">{eyebrow}</div>
+      <div className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-accent mb-3">{eyebrow}</div>
       <Heading className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">{title}</Heading>
       {desc && <p className="mt-4 text-lg text-muted leading-relaxed">{desc}</p>}
     </div>

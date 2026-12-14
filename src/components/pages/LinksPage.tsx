@@ -22,9 +22,9 @@ export default function LinksPage({ lang, hasBlog }: { lang: Lang; hasBlog: bool
 
   return (
     <main className="max-w-md mx-auto px-5 pt-8 pb-16">
-      <div className="flex flex-col items-center text-center">
+      <div className="hero-in flex flex-col items-center text-center">
         <Link href={localePath(lang, '/')} aria-label={t('Home', 'Ana sayfa')}>
-          <img src="/profile.jpg" alt={PROFILE_DATA.name} width={96} height={96} className="w-24 h-24 rounded-full object-cover ring-4 ring-card shadow-xl shadow-[#635BFF]/20" />
+          <img src="/profile.jpg" alt={PROFILE_DATA.name} width={96} height={96} className="w-24 h-24 rounded-full object-cover ring-2 ring-line-strong" />
         </Link>
         <h1 className="mt-5 text-2xl font-semibold tracking-tight text-ink">
           <Link href={localePath(lang, '/')} className="hover:text-accent transition-colors">
@@ -34,8 +34,8 @@ export default function LinksPage({ lang, hasBlog }: { lang: Lang; hasBlog: bool
         <p className="mt-2 text-sm text-muted">{PROFILE_DATA.title[lang]}</p>
       </div>
       <ul className="mt-8 space-y-3">
-        {items.map(({ label, href, icon: Icon, internal }) => (
-          <li key={href}>
+        {items.map(({ label, href, icon: Icon, internal }, i) => (
+          <li key={href} className="hero-in" style={{ animationDelay: `${60 + i * 35}ms` }}>
             {internal ? (
               <Link href={href} className={row}>
                 <Icon className="w-5 h-5 text-accent shrink-0" />

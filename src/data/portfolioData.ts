@@ -5,6 +5,20 @@ export interface BilingualText {
   tr: string;
 }
 
+export type LocalizedValue = string | BilingualText;
+export const pickText = (v: LocalizedValue, lang: Lang): string => (typeof v === 'string' ? v : v[lang]);
+
+/**
+ * Single place to update Suİz's live status.
+ * When the Dec 17, 2026 A/B experiment starts, flip this to:
+ *   en: 'A/B experiment in progress; results will be published as measured.'
+ *   tr: 'A/B deneyi sürüyor; sonuçlar ölçüldüğü gibi yayımlanacak.'
+ */
+export const SUIZ_STATUS: BilingualText = {
+  en: 'Currently in the build phase; results will be published as measured.',
+  tr: 'Şu an kurulum aşamasında; sonuçlar ölçüldüğü gibi yayımlanacak.',
+};
+
 export interface ExperienceItem {
   id: string;
   role: BilingualText;
@@ -21,7 +35,7 @@ export interface ExperienceItem {
     en: string[];
     tr: string[];
   };
-  tags: string[];
+  tags: LocalizedValue[];
 }
 
 export interface ProjectItem {
@@ -39,7 +53,7 @@ export interface ProjectItem {
   summary: BilingualText;
   metrics?: {
     label: BilingualText;
-    value: string;
+    value: LocalizedValue;
   }[];
   bullets: {
     en: string[];
@@ -66,13 +80,17 @@ export const PROFILE_DATA = {
   kaggle: 'https://kaggle.com/sleymankara',
   instagram: 'https://www.instagram.com/slmnnkara',
   youtube: 'https://www.youtube.com/@slmnkara',
+  cv: {
+    en: '/cv/Suleyman_Kara_CV_EN.pdf',
+    tr: '/cv/Suleyman_Kara_CV.pdf',
+  },
   summary: {
-    en: 'Third-year Computer Engineering student at Çukurova University, focused on machine learning and on building web and AI-powered applications with AI coding agents, through internships, competitions, and independent projects.',
-    tr: 'Çukurova Üniversitesi 3. sınıf Bilgisayar Mühendisliği öğrencisi. Stajlar, yarışmalar ve bağımsız projeler aracılığıyla makine öğrenmesi ile yapay zeka kodlama ajanlarını (AI coding agents) kullanarak web ve AI destekli uygulamalar geliştirmeye odaklanıyor.',
+    en: 'I am a third-year Computer Engineering student at Çukurova University. Working with AI coding agents (Claude Code) while owning architecture, decisions, and code review, I ship applications end to end with tests, CI, and releases — proven in Shock Convert and Servis Ağı.',
+    tr: 'Çukurova Üniversitesi 3. sınıf Bilgisayar Mühendisliği öğrencisiyim. Yapay zekâ kodlama ajanlarıyla (Claude Code) mimariyi, kararları ve kod incelemesini ben yürüterek uygulamaları test, CI ve sürümle birlikte uçtan uca çıkarıyorum — Shock Convert ve Servis Ağı bunun canlı örnekleri.',
   },
   agenticStatement: {
-    en: 'Build and ship full applications with AI coding agents (Claude Code), using agentic features such as Claude skills and sub-agents, plus agent rules files, tests, CI, and releases.',
-    tr: 'Mimari tasarımı, kararları ve kod incelemesini yöneterek; Claude Code, alt ajanlar (sub-agents), CLAUDE.md proje hafızası kuralları, otomatik testler ve GitHub Actions CI/CD hatlarıyla uçtan uca uygulamalar geliştirir ve yayınlar.',
+    en: 'I own architecture, technical decisions, and code review — shipping software reliably with automated tests, strict validation, and GitHub Actions CI/CD pipelines.',
+    tr: 'Mimari tasarımı, teknik kararları ve kod incelemesini ben üstleniyorum; otomatik testler, sıkı doğrulama ve GitHub Actions CI/CD hatlarıyla uygulamaları uçtan uca geliştirip yayınlıyorum.',
   },
   education: {
     school: {
@@ -100,7 +118,7 @@ export const PROFILE_DATA = {
     {
       code: 'NODE-GENAI-02',
       label: { en: 'GenAI Idea-to-Product Hackathon', tr: 'GenAI Fikirden Ürüne Maratonu' },
-      value: '3rd Place',
+      value: { en: '3rd Place', tr: '3.’lük' } as LocalizedValue,
       sub: { en: 'Çukurova GİK · DersimHazır (Dec 2025)', tr: 'Çukurova GİK · DersimHazır (Aralık 2025)' },
     },
     {
@@ -153,15 +171,15 @@ export const EXPERIENCES: ExperienceItem[] = [
         'Diagnosed a MAPE failure on zero-valued targets (scikit-learn epsilon division spike) and resolved it by filtering zero actuals and ranking models by MAE.',
       ],
       tr: [
-        'Walmart Satış Tahmini veri seti üzerinde veri ön işleme, özellik mühendisliği (feature engineering) ve model değerlendirmesini kapsayan uçtan uca bir satış tahminleme hattı (XGBoost) kurdu.',
-        'En iyi performans gösteren özellik alt kümesini belirlemek için farklı özellik sayılarında seçim algoritmalarını (MRMR, RFE, SFS) karşılaştırdı.',
-        'Grid Search ve Bayesian Optimization (scikit-optimize) kullanarak model hiperparametrelerini optimize etti.',
-        'Yüklenen herhangi bir veri seti üzerinde aynı hattı çalıştırabilen, yapılandırılabilir özellik mühendisliği ve optimizasyon seçeneklerine sahip veri setinden bağımsız bir Streamlit web uygulaması geliştirdi.',
-        'Yıl, Ay, Yılın Haftası, Çeyrek ve gecikme özellikleri (Target Lag 1, Target Lag 52) üretti; test setinde gecikme özelliklerinin sıfırdan başlamasını önlemek için eğitim ve test setlerini birleştirerek işledi.',
-        'Sıfır değerli hedeflerdeki MAPE hesaplama hatasını (scikit-learn epsilon bölünmesi) teşhis etti ve sıfır gerçek değerleri atlayıp modelleri MAE ile sıralayarak çözdü.',
+        'Walmart Satış Tahmini veri seti üzerinde veri ön işleme, özellik mühendisliği ve model değerlendirmesini kapsayan uçtan uca bir satış tahminleme hattı (XGBoost) kurdum.',
+        'En iyi performans gösteren özellik alt kümesini belirlemek için farklı özellik sayılarında seçim algoritmalarını (MRMR, RFE, SFS) karşılaştırdım.',
+        'Grid Search ve Bayesian Optimization (scikit-optimize) kullanarak model hiperparametrelerini optimize ettim.',
+        'Yüklenen herhangi bir veri seti üzerinde aynı hattı çalıştırabilen, yapılandırılabilir özellik mühendisliği ve optimizasyon seçeneklerine sahip veri setinden bağımsız bir Streamlit web uygulaması geliştirdim.',
+        'Yıl, Ay, Yılın Haftası, Çeyrek ve gecikme özellikleri (Target Lag 1, Target Lag 52) ürettim; test setinde gecikme özelliklerinin sıfırdan başlamasını önlemek için eğitim ve test setlerini birleştirerek işledim.',
+        'Sıfır değerli hedeflerdeki MAPE hesaplama hatasını (scikit-learn epsilon bölünmesi) teşhis edip sıfır gerçek değerleri atlayarak ve modelleri MAE ile sıralayarak çözdüm.',
       ],
     },
-    tags: ['XGBoost', 'Scikit-Learn', 'Scikit-Optimize', 'MRMR / RFE / SFS', 'Streamlit', 'Pandas', 'Time Series Forecasting'],
+    tags: ['XGBoost', 'Scikit-Learn', 'Scikit-Optimize', 'MRMR / RFE / SFS', 'Streamlit', 'Pandas', { en: 'Time Series Forecasting', tr: 'Zaman Serisi Tahmini' }],
   },
   {
     id: 'pitwall-fs',
@@ -190,10 +208,10 @@ export const EXPERIENCES: ExperienceItem[] = [
         'Implemented a real-time active user presence indicator in the application sidebar and updated the API contract and backend documentation.',
       ],
       tr: [
-        'Takımın iç görev ve proje yönetim platformu Pitwall için backend servisleri ve API entegrasyonları geliştirdi (Django 5 + DRF backend, React + Vite + TypeScript frontend, Supabase Postgres).',
-        'Pitwall uygulamasına token yenileme rotası (refresh route), 401 interceptor ve e-posta tabanlı giriş sistemini ekledi.',
-        'Takvim, projeler ve arama görünümlerini backend API’sine bağladı; üye (members) uç noktasını, kullanıcı serializer yapısını ve başlangıç verilerini (seed data) düzeltti.',
-        'Kenar çubuğuna gerçek zamanlı aktif kullanıcı göstergesi (presence) ekledi; API kontratını ve backend dokümantasyonunu güncelledi.',
+        'Takımın iç görev ve proje yönetim platformu Pitwall için backend servisleri ve API entegrasyonları geliştirdim (Django 5 + DRF backend, React + Vite + TypeScript frontend, Supabase Postgres).',
+        'Pitwall uygulamasına token yenileme rotası, 401 interceptor ve e-posta tabanlı giriş sistemini ekledim.',
+        'Takvim, projeler ve arama görünümlerini backend API’sine bağladım; üye uç noktasını, kullanıcı serializer yapısını ve başlangıç verilerini düzelttim.',
+        'Kenar çubuğuna gerçek zamanlı aktif kullanıcı göstergesi ekledim; API kontratını ve backend dokümantasyonunu güncelledim.',
       ],
     },
     tags: ['Django 5', 'Django REST Framework', 'React', 'TypeScript', 'Supabase Postgres', 'REST API', 'GitHub Actions'],
@@ -228,13 +246,13 @@ export const EXPERIENCES: ExperienceItem[] = [
         'Configured build-time static fetching of Google Business reviews and automated weekly site rebuilds via GitHub Actions on GitHub Pages.',
       ],
       tr: [
-        'Eleventy v3, Nunjucks ve JavaScript kullanarak bir sigorta danışmanlık şirketi için çok dilli kurumsal web sitesi geliştirdi.',
-        'Otomatik dil algılama ve kapsamlı SEO yapılandırması ile Türkçe, İngilizce ve Rusça sürümlerini yayına aldı.',
-        'AVIF/WebP görüntü formatları ve küçültülmüş (minified) kod çıktılarıyla sayfa performansını optimize etti.',
-        'Derleme (build) anında Google İşletme yorumlarını statik olarak çeken ve GitHub Actions ile her hafta otomatik yeniden derlenen GitHub Pages mimarisi kurdu.',
+        'Eleventy v3, Nunjucks ve JavaScript kullanarak bir sigorta danışmanlık şirketi için çok dilli kurumsal web sitesi geliştirdim.',
+        'Otomatik dil algılama ve kapsamlı SEO yapılandırması ile Türkçe, İngilizce ve Rusça sürümlerini yayına aldım.',
+        'AVIF/WebP görüntü formatları ve küçültülmüş kod çıktılarıyla sayfa performansını optimize ettim.',
+        'Derleme anında Google İşletme yorumlarını statik olarak çeken ve GitHub Actions ile her hafta otomatik yeniden derlenen GitHub Pages mimarisi kurdum.',
       ],
     },
-    tags: ['Eleventy v3', 'Nunjucks', 'JavaScript', 'Technical SEO', 'AVIF/WebP', 'GitHub Actions'],
+    tags: ['Eleventy v3', 'Nunjucks', 'JavaScript', { en: 'Technical SEO', tr: 'Teknik SEO' }, 'AVIF/WebP', 'GitHub Actions'],
   },
   {
     id: 'cenga-club',
@@ -261,11 +279,15 @@ export const EXPERIENCES: ExperienceItem[] = [
         'Organizing department-wide technical networking and social events to foster peer collaboration and engineering culture.',
       ],
       tr: [
-        'Bilgisayar mühendisliği topluluğunda akran iletişimini güçlendirmek ve aktif katılımı artırmak için sosyal etkileşim etkinlikleri tasarladı.',
-        'Bölüm genelinde iş birliğini ve topluluk kültürünü geliştirmek amacıyla tanışma ve sosyal etkinlikler organize ediyor.',
+        'Bilgisayar mühendisliği topluluğunda akran iletişimini güçlendirmek ve aktif katılımı artırmak için sosyal etkileşim etkinlikleri tasarladım.',
+        'Bölüm genelinde iş birliğini ve topluluk kültürünü geliştirmek amacıyla tanışma ve sosyal etkinlikler organize ediyorum.',
       ],
     },
-    tags: ['Team Leadership', 'Community Building', 'Event Coordination'],
+    tags: [
+      { en: 'Team Leadership', tr: 'Takım Liderliği' },
+      { en: 'Community Building', tr: 'Topluluk Oluşturma' },
+      { en: 'Event Coordination', tr: 'Etkinlik Koordinasyonu' },
+    ],
   },
 ];
 
@@ -289,20 +311,20 @@ export const PROJECTS: ProjectItem[] = [
       tr: 'Arduino UNO Q üzerinde çalışan, ne zaman ve ne kadar sulanacağına kalan su bütçesine göre cihaz üzerinde karar veren kapalı döngülü akıllı sulama sistemi. Takım arkadaşlarım Aysima Çil ve Hilal Pusa ile geliştiriyoruz.',
     },
     metrics: [
-      { label: { en: 'Category', tr: 'Kategori' }, value: 'AI' },
-      { label: { en: 'Selection', tr: 'Seçim' }, value: 'Top 100' },
-      { label: { en: 'Status', tr: 'Durum' }, value: 'Prototype' },
+      { label: { en: 'Category', tr: 'Kategori' }, value: { en: 'AI', tr: 'Yapay Zekâ' } },
+      { label: { en: 'Selection', tr: 'Seçim' }, value: { en: 'Top 100', tr: 'İlk 100' } },
+      { label: { en: 'Status', tr: 'Durum' }, value: { en: 'Prototype', tr: 'Prototip' } },
     ],
     bullets: {
       en: [
         'Uses the board\'s two processors for separate jobs: the STM32 microcontroller reads sensors, drives the pumps and counts flow, while the Linux side logs measurements, forecasts soil moisture, checks sensors for anomalies and applies the water-budget policy.',
         'The model never drives the pump directly. It sends requests to a safety supervisor on the microcontroller, which enforces tank level, maximum run time and a minimum interval, and shuts the pump off if the Linux side stops responding.',
-        'Planned A/B experiment on two identical planters (tuned timer vs. Suİz) measuring water used, time in the target moisture range and yield. Currently in the build phase; results will be published as measured.',
+        `Planned A/B experiment on two identical planters (tuned timer vs. Suİz) measuring water used, time in the target moisture range and yield. ${SUIZ_STATUS.en}`,
       ],
       tr: [
         'Kartın iki işlemcisi ayrı işler için kullanılıyor: STM32 mikrodenetleyici sensörleri okur, pompaları sürer ve akışı sayar; Linux tarafı ölçümleri kaydeder, toprak nemini tahmin eder, sensör anomalilerini denetler ve su bütçesi politikasını uygular.',
         'Model pompayı doğrudan sürmez. Mikrodenetleyicideki güvenlik denetçisine istek gönderir; denetçi depo seviyesi, azami süre ve bekleme aralığı kurallarını uygular, Linux tarafı yanıt vermezse pompayı kapatır.',
-        'İki özdeş saksıda A/B deneyi planlandı (ayarlı zamanlayıcı ve Suİz): verilen su, hedef nem aralığında kalma oranı ve hasat ölçülecek. Şu an kurulum aşamasında; sonuçlar ölçüldüğü gibi yayımlanacak.',
+        `İki özdeş kasada A/B deneyi planlandı (ayarlı zamanlayıcı ve Suİz): verilen su, hedef nem aralığında kalma oranı ve hasat ölçülecek. ${SUIZ_STATUS.tr}`,
       ],
     },
   },
@@ -323,9 +345,9 @@ export const PROJECTS: ProjectItem[] = [
     },
     metrics: [
       { label: { en: 'Prelim Evaluation', tr: 'Ön Değerlendirme' }, value: '92 / 100' },
-      { label: { en: 'CFTR Panel Test F1', tr: 'CFTR Paneli Test F1' }, value: '0.7671' },
-      { label: { en: 'Cancer Panel Test F1', tr: 'Kanser Paneli Test F1' }, value: '0.7138' },
-      { label: { en: 'Avg F1 Gain vs Baseline', tr: 'Baz Modele Göre F1 Artışı' }, value: '+2.07 pp' },
+      { label: { en: 'Master Panel Test F1', tr: 'Master Paneli Test F1' }, value: '0.6043' },
+      { label: { en: 'CFTR / Cancer Test F1', tr: 'CFTR / Kanser Test F1' }, value: '0.7671 / 0.7138' },
+      { label: { en: 'Avg F1 (Baseline → Final)', tr: 'Ortalama F1' }, value: '0.6406 → 0.6613 (+2.07 pp)' },
     ],
     bullets: {
       en: [
@@ -334,14 +356,14 @@ export const PROJECTS: ProjectItem[] = [
         'Decoupled panel models (Master, Cancer, PAH, CFTR) and calibrated decision thresholds specifically for the 20% pathogenic test prior, achieving deterministic reproducible runs (seed 42).',
       ],
       tr: [
-        'Optuna ile optimize edilmiş LightGBM + XGBoost, 5-katlı katmanlı çapraz doğrulama, izotonik olasılık kalibrasyonu ve soft-voting/stacking topluluk (ensemble) seçimini içeren eğitim ve modelleme hattını kurdu.',
-        'Özel varyant özellik kodlayıcı, eksiklik bayrakları (missingness flags), eksiklik oranına göre IterativeImputer/medyan atama, RobustScaler ve veri sızıntısı (data leakage) kontrolüyle tekilleştirme adımlarını geliştirdi.',
-        'Panel modellerini (Master, Cancer, PAH, CFTR) ayrıştırdı ve %20 patojenik test öncülüne (prior) göre eşik seçimi yaparak tekrarlanabilir (seed 42) sonuçlar elde etti.',
+        'Optuna ile optimize edilmiş LightGBM + XGBoost, 5-katlı katmanlı çapraz doğrulama, izotonik olasılık kalibrasyonu ve soft-voting/stacking topluluk seçimini içeren eğitim ve modelleme hattını kurdum.',
+        'Özel varyant özellik kodlayıcı, eksiklik bayrakları, eksiklik oranına göre IterativeImputer/medyan atama, RobustScaler ve veri sızıntısı kontrolüyle tekilleştirme adımlarını geliştirdim.',
+        'Panel modellerini (Master, Cancer, PAH, CFTR) ayrıştırıp %20 patojenik test öncülüne göre eşik seçimi yaparak tekrarlanabilir (seed 42) sonuçlar elde ettim.',
       ],
     },
     agentNote: {
       en: 'Maintained structured agent rules (CLAUDE.md) enforcing document hierarchy, target metric constraints, and changelog standards across sessions.',
-      tr: 'Oturumlar arası doküman önceliği, hedef metrik ve değişiklik kaydı kurallarını koruyan CLAUDE.md ajan hafıza mimarisiyle yönetildi.',
+      tr: 'Oturumlar arası doküman önceliği, hedef metrik ve değişiklik kaydı kurallarını koruyan CLAUDE.md yapısıyla yönettim.',
     },
   },
   {
@@ -371,9 +393,9 @@ export const PROJECTS: ProjectItem[] = [
         'Automated testing and delivery with GitHub Actions: database rule tests, E2E scenarios, Vitest and Jest suites, automatic Cloudflare Pages deployment, DB migrations, and signed APK builds.',
       ],
       tr: [
-        'İş kurallarını doğrudan veritabanına (kısıtlar, tetikleyiciler, atomik fonksiyonlar, satır düzeyi güvenlik / RLS) taşıdı; süresi dolan belgeler aracı otomatik olarak teklif vermekten düşürür.',
-        'Supabase Realtime ile gerçek zamanlı güncellemeler, belge inceleme ve yönetici paneli ile KVKK uyumlu açık rıza ve hesap silme akışlarını ekledi.',
-        'GitHub Actions ile veritabanı kural testleri, uçtan uca (E2E) senaryolar, Vitest/Jest testleri, otomatik Cloudflare Pages yayını, DB migration ve imzalı APK derlemelerini otomatikleştirdi.',
+        'İş kurallarını doğrudan veritabanına (kısıtlar, tetikleyiciler, atomik fonksiyonlar, satır düzeyi güvenlik / RLS) taşıdım; süresi dolan belgeler aracı otomatik olarak teklif vermekten düşürür.',
+        'Supabase Realtime ile gerçek zamanlı güncellemeler, belge inceleme ve yönetici paneli ile KVKK uyumlu açık rıza ve hesap silme akışlarını ekledim.',
+        'GitHub Actions ile veritabanı kural testleri, uçtan uca (E2E) senaryolar, Vitest/Jest testleri, otomatik Cloudflare Pages yayını, DB migration ve imzalı APK derlemelerini otomatikleştirdim.',
       ],
     },
   },
@@ -396,9 +418,9 @@ export const PROJECTS: ProjectItem[] = [
       tr: 'Dosya Gezgini sağ tık menüsünden görüntüleri (PNG, JPG, WebP, BMP, GIF, TIFF, ICO) hızla dönüştüren küçük ve hızlı Windows aracı.',
     },
     metrics: [
-      { label: { en: 'Formats', tr: 'Format Desteği' }, value: '7 Image Formats' },
+      { label: { en: 'Formats', tr: 'Format Desteği' }, value: { en: '7 Image Formats', tr: '7 Görüntü Formatı' } },
       { label: { en: 'Architecture', tr: 'Mimari' }, value: 'Core Lib + CLI Crates' },
-      { label: { en: 'CI Workflows', tr: 'CI İş Akışları' }, value: '4 Automated Pipelines' },
+      { label: { en: 'CI Workflows', tr: 'CI İş Akışları' }, value: { en: '4 Automated Pipelines', tr: '4 Otomatik İş Akışı' } },
     ],
     bullets: {
       en: [
@@ -407,9 +429,9 @@ export const PROJECTS: ProjectItem[] = [
         'Developed with AI coding assistance (Claude Code) while leading system architecture, crate boundaries, and code review.',
       ],
       tr: [
-        'Özel dönüştürme ön ayarları (presets), paralel toplu dönüştürme, yönetici izni gerektirmeyen kurulum (no-admin installer) ve eklenti sistemini Rust workspace (çekirdek kütüphane ve CLI crate’leri) olarak birim testleriyle geliştirdi.',
-        'GitHub Actions ile sürüm süreçlerini otomatikleştirdi: her PR test için bir ön-sürüm kurulum dosyası yayınlar, main dalına birleştirme PR etiketlerine göre semantik sürüm oluşturur ve indirme sitesini günceller.',
-        'Mimari kararları, crate sınırlarını ve kod incelemesini yürüterek AI destekli geliştirme (Claude Code) ile tamamlandı.',
+        'Özel dönüştürme ön ayarları, paralel toplu dönüştürme, yönetici izni gerektirmeyen kurulum ve eklenti sistemini Rust workspace (çekirdek kütüphane ve CLI crate’leri) olarak birim testleriyle geliştirdim.',
+        'GitHub Actions ile sürüm süreçlerini otomatikleştirdim: her PR test için bir ön-sürüm kurulum dosyası yayınlar, main dalına birleştirme PR etiketlerine göre semantik sürüm oluşturur ve indirme sitesini günceller.',
+        'Mimari kararları, crate sınırlarını ve kod incelemesini ben yürüterek Claude Code desteğiyle tamamladım.',
       ],
     },
   },
@@ -429,8 +451,8 @@ export const PROJECTS: ProjectItem[] = [
       tr: 'Astra Takımı ile React 19 ve Google Gemini (GenAI SDK) kullanılarak geliştirilen yapay zeka destekli çalışma materyali üretme uygulaması.',
     },
     metrics: [
-      { label: { en: 'Hackathon Rank', tr: 'Yarışma Derecesi' }, value: '3rd Place' },
-      { label: { en: 'AI Engine', tr: 'Yapay Zeka' }, value: 'Google Gemini SDK' },
+      { label: { en: 'Hackathon Rank', tr: 'Yarışma Derecesi' }, value: { en: '3rd Place', tr: '3.’lük' } },
+      { label: { en: 'AI Engine', tr: 'Yapay Zekâ' }, value: 'Google Gemini SDK' },
     ],
     bullets: {
       en: [
@@ -438,8 +460,8 @@ export const PROJECTS: ProjectItem[] = [
         'Awarded 3rd place at the Çukurova University "Fikirden Ürüne" (GenAI Idea-to-Product) Hackathon in December 2025.',
       ],
       tr: [
-        'Ayarlanabilir not uzunluğu ve anlatım tonu, otomatik görsel üretimi, podcast modu ve interaktif sınav (quiz) özelliklerine sahip çalışma platformu geliştirdi.',
-        'Aralık 2025’te Çukurova Üniversitesi "Fikirden Ürüne" (GenAI Idea-to-Product) Maratonu’nda 3.’lük derecesi kazandı.',
+        'Ayarlanabilir not uzunluğu ve anlatım tonu, otomatik görsel üretimi, podcast modu ve interaktif sınav özelliklerine sahip çalışma platformu geliştirdim.',
+        'Aralık 2025’te Çukurova Üniversitesi "Fikirden Ürüne" (GenAI Idea-to-Product) Maratonu’nda 3.’lük derecesi kazandık.',
       ],
     },
   },
@@ -464,8 +486,8 @@ export const PROJECTS: ProjectItem[] = [
         'Documented architectural trade-offs and resolved zero-target MAPE distortion by ranking candidate models via MAE.',
       ],
       tr: [
-        'Veri sızıntısını önleyen train/test birleştirme mimarisiyle takvim ve gecikme özellikleri (Lag 1, Lag 52) üretti; gerçek değerlere karşı RMSE, MAE ve MAPE grafiklerini raporladı.',
-        'Sıfır değerli hedeflerdeki MAPE sapmasını çözerek modelleri MAE bazlı sıraladı ve tasarım kararlarını dokümante etti.',
+        'Veri sızıntısını önleyen train/test birleştirme mimarisiyle takvim ve gecikme özellikleri (Lag 1, Lag 52) ürettim; gerçek değerlere karşı RMSE, MAE ve MAPE grafiklerini raporladım.',
+        'Sıfır değerli hedeflerdeki MAPE sapmasını çözerek modelleri MAE bazlı sıraladım ve tasarım kararlarını dokümante ettim.',
       ],
     },
   },
@@ -489,7 +511,7 @@ export const PROJECTS: ProjectItem[] = [
         'Configured daily scheduled GitHub Actions workflows with state diffing so subscribers receive formatted HTML notifications only when announcements are added, removed, or updated.',
       ],
       tr: [
-        'Yalnızca yeni duyuru eklendiğinde, kaldırıldığında veya güncellendiğinde e-posta gönderen durum karşılaştırmalı (diff) günlük GitHub Actions iş akışı kurdu.',
+        'Yalnızca yeni duyuru eklendiğinde, kaldırıldığında veya güncellendiğinde e-posta gönderen durum karşılaştırmalı (diff) günlük GitHub Actions iş akışı kurdum.',
       ],
     },
   },
@@ -517,8 +539,8 @@ export const PROJECTS: ProjectItem[] = [
         'Authored an architectural retrospective analyzing the limitations of unframeworked DOM manipulation and client-side Firebase rules, establishing schema-first modern framework standards for subsequent projects.',
       ],
       tr: [
-        'Firebase Authentication ve Firestore altyapısıyla daire/sakin yönetimi, borç takibi, Excel raporlama ve mobil uyumlu arayüz geliştirdi.',
-        'Framework kullanmadan DOM yönetiminin ve istemci taraflı kuralların sınırlarını analiz eden kapsamlı bir mimari retrospektif hazırladı.',
+        'Firebase Authentication ve Firestore altyapısıyla daire/sakin yönetimi, borç takibi, Excel raporlama ve mobil uyumlu arayüz geliştirdim.',
+        'Framework kullanmadan DOM yönetiminin ve istemci taraflı kuralların sınırlarını analiz eden kapsamlı bir mimari retrospektif hazırladım.',
       ],
     },
   },
@@ -542,7 +564,7 @@ export const PROJECTS: ProjectItem[] = [
         'Designed user and admin privilege modes with OpenSSL hashed passwords and an interactive shell command set (help, enable, disable, password, clear, exit).',
       ],
       tr: [
-        'OpenSSL ile hashlenmiş parolalar, kullanıcı ve yönetici modları ve etkileşimli komut seti (help, enable, disable, password, clear, exit) tasarladı.',
+        'OpenSSL ile hashlenmiş parolalar, kullanıcı ve yönetici modları ve etkileşimli komut seti (help, enable, disable, password, clear, exit) tasarladım.',
       ],
     },
   },

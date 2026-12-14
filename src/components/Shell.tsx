@@ -143,52 +143,57 @@ export default function Shell({
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-page text-body font-sans">
-      <header className="sticky top-0 z-40 bg-page/80 backdrop-blur-xl border-b border-line/70">
-        <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-3">
-          <Link href={home} className="flex items-center gap-2.5 font-semibold text-ink min-w-0">
-            <img src="/profile.jpg" alt="" className="w-8 h-8 rounded-full object-cover shrink-0" />
-            <span className="truncate">{PROFILE_DATA.name}</span>
+    <div className="min-h-screen flex flex-col text-body font-sans">
+      <header className="sticky top-3 z-40 px-4 sm:px-6 pt-3">
+        <div className="max-w-6xl mx-auto rounded-full bg-card/85 backdrop-blur-xl border border-line/90 dark:shadow-[0_12px_32px_-16px_rgba(0,0,0,0.75),inset_0_1px_0_0_rgba(255,255,255,0.06)] shadow-[0_8px_24px_-14px_rgba(15,18,26,0.14)] px-3 sm:px-4 h-14 flex items-center justify-between gap-3">
+          <Link href={home} className="flex items-center gap-2.5 min-w-0 pl-0.5">
+            <img src="/profile.jpg" alt="" className="w-8 h-8 rounded-full object-cover shrink-0 ring-1 ring-line-strong" />
+            <span className="min-w-0">
+              <span className="block truncate text-sm font-semibold text-ink leading-tight">{PROFILE_DATA.name}</span>
+              <span className="hidden lg:block truncate font-mono text-[11px] text-subtle leading-tight mt-0.5">
+                {t('ML · Systems · Hardware', 'ML · Sistem · Donanım')}
+              </span>
+            </span>
           </Link>
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+          <nav className="hidden md:flex items-center gap-1 text-sm font-medium text-muted">
             {nav.map((n) => (
               <Link
                 key={n.path}
                 href={localePath(lang, n.path)}
                 aria-current={isActive(n.path) ? 'page' : undefined}
-                className={`nav-link transition-colors ${isActive(n.path) ? 'text-accent' : 'hover:text-accent'}`}
+                className={`nav-link rounded-full px-3.5 py-1.5 transition-colors ${
+                  isActive(n.path) ? 'text-ink bg-chip' : 'hover:text-ink hover:bg-chip/60'
+                }`}
               >
                 {t(n.en, n.tr)}
               </Link>
             ))}
           </nav>
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <LangToggle lang={lang} otherPaths={otherPaths} />
             <ThemeToggle lang={lang} />
             <Link
               href={contact}
-              className={`group hidden sm:inline-flex items-center gap-1 rounded-full bg-[#635BFF] hover:bg-[#5249e6] text-white text-sm font-medium px-4 py-2 ${press}`}
+              className={`group hidden sm:inline-flex items-center gap-1 rounded-full bg-[#C2410C] hover:bg-[#9A3412] text-white dark:bg-[#F59E0B] dark:hover:bg-[#FBBF24] dark:text-[#0B0D14] text-sm font-semibold px-4 py-1.5 ${press}`}
             >
-              {t('Contact', 'İletişim')} <ArrowRight className={`w-4 h-4 ${nudgeRight}`} />
+              {t('Contact', 'İletişim')} <ArrowRight className={`w-3.5 h-3.5 ${nudgeRight}`} />
             </Link>
           </div>
         </div>
-        <nav className="md:hidden border-t border-line/70">
-          <div className="flex items-center gap-6 px-5 h-11 text-sm font-medium text-muted whitespace-nowrap">
-            {nav.map((n) => (
-              <Link
-                key={n.path}
-                href={localePath(lang, n.path)}
-                aria-current={isActive(n.path) ? 'page' : undefined}
-                className={`transition-colors ${isActive(n.path) ? 'text-accent' : 'hover:text-accent'}`}
-              >
-                {t(n.en, n.tr)}
-              </Link>
-            ))}
-            <Link href={contact} className="ml-auto text-accent font-semibold">
-              {t('Contact', 'İletişim')}
+        <nav className="md:hidden max-w-6xl mx-auto mt-2 rounded-full bg-card/85 backdrop-blur-xl border border-line/90 px-4 h-10 flex items-center gap-5 text-sm font-medium text-muted whitespace-nowrap">
+          {nav.map((n) => (
+            <Link
+              key={n.path}
+              href={localePath(lang, n.path)}
+              aria-current={isActive(n.path) ? 'page' : undefined}
+              className={`transition-colors ${isActive(n.path) ? 'text-accent' : 'hover:text-ink'}`}
+            >
+              {t(n.en, n.tr)}
             </Link>
-          </div>
+          ))}
+          <Link href={contact} className="ml-auto text-accent font-semibold">
+            {t('Contact', 'İletişim')}
+          </Link>
         </nav>
       </header>
 

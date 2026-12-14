@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 export type Theme = 'light' | 'dark';
 
 const THEME_KEY = 'theme';
-const META_COLOR: Record<Theme, string> = { light: '#ffffff', dark: '#061527' };
+const META_COLOR: Record<Theme, string> = { light: '#f5f3ee', dark: '#08090d' };
 const darkQuery = () => window.matchMedia('(prefers-color-scheme: dark)');
 
 function storedTheme(): Theme | null {
@@ -27,22 +27,13 @@ function applyTheme(theme: Theme) {
   window.setTimeout(() => root.classList.remove('theme-switching'), 0);
 }
 
-/** Current theme plus a toggle. An explicit choice is stored; until then the OS setting is followed live. */
+/** Current theme plus a toggle. Defaults to dark; an explicit choice is stored. */
 export function useTheme() {
-  // Prerendered as light; the real value is read from <html> (set before paint) on mount.
-  const [theme, setTheme] = useState<Theme>('light');
+  // Prerendered as dark; the real value is read from <html> (set before paint) on mount.
+  const [theme, setTheme] = useState<Theme>('dark');
 
   useEffect(() => {
     setTheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
-    const mq = darkQuery();
-    const onChange = () => {
-      if (storedTheme()) return;
-      const next: Theme = mq.matches ? 'dark' : 'light';
-      applyTheme(next);
-      setTheme(next);
-    };
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
   }, []);
 
   const toggle = () => {
