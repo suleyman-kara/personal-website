@@ -18,7 +18,7 @@ export default function LinksPage({ lang, hasBlog }: { lang: Lang; hasBlog: bool
     { label: 'Kaggle', href: PROFILE_DATA.kaggle, icon: Trophy },
     { label: PROFILE_DATA.email, href: `mailto:${PROFILE_DATA.email}`, icon: Mail },
   ];
-  const row = `group ${card} ${lift} flex items-center gap-3 px-5 py-4 font-medium text-ink hover:border-line-strong`;
+  const row = `group ${card} ${lift} flex items-center gap-3 px-4 py-3.5 text-sm sm:text-base font-medium text-ink hover:border-line-strong`;
 
   return (
     <main className="max-w-md mx-auto px-5 pt-8 pb-16">

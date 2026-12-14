@@ -75,7 +75,7 @@ export default function ProjectsPage({ lang }: { lang: Lang }) {
               {...(filterTouched ? {} : rv)}
               style={filterTouched ? { animationDelay: `${Math.min(i, 3) * 30}ms` } : undefined}
               data-glow
-              className={`${card} p-5 flex flex-col ${lift} ${filterTouched ? 'filter-in' : ''}`}
+              className={`${card} p-5 flex flex-col min-w-0 ${lift} ${filterTouched ? 'filter-in' : ''}`}
             >
               {p.image && (
                 <Link
@@ -93,9 +93,9 @@ export default function ProjectsPage({ lang }: { lang: Lang }) {
                   />
                 </Link>
               )}
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 min-w-0">
                 {p.badge ? (
-                  <span className="rounded-full bg-accent/10 text-accent font-mono font-medium px-2.5 py-0.5 text-[11px] truncate">
+                  <span className="max-w-full rounded-full bg-accent/10 text-accent font-mono font-medium px-2.5 py-0.5 text-[11px] truncate">
                     {p.badge[lang]}
                   </span>
                 ) : (
