@@ -485,6 +485,63 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
+    id: 'cenga-quiz',
+    image: 'projects/cenga-quiz.jpg',
+    imageAlt: {
+      en: 'A CENGA Quiz question on the big screen and on a player’s phone at the same moment',
+      tr: 'CENGA Quiz’de aynı soru, aynı anda büyük ekranda ve bir oyuncunun telefonunda',
+    },
+    name: 'CENGA Quiz',
+    badge: {
+      en: 'Open Source · Live Quiz',
+      tr: 'Açık Kaynak · Canlı Quiz',
+    },
+    category: 'web',
+    period: { en: 'Nov 2026 – Present', tr: 'Kasım 2026 – Devam ediyor' },
+    repoUrl: 'https://github.com/suleyman-kara/cenga-quiz',
+    // The demo page plays a whole game with simulated players; the home page only asks for a game PIN.
+    liveUrl: 'https://cenga-quiz.web.app/demo',
+    liveLabel: 'cenga-quiz.web.app',
+    tech: ['React 19', 'TypeScript', 'Firebase', 'Cloud Functions', 'Web Audio API', 'Vitest', 'GitHub Actions'],
+    summary: {
+      en: 'A live quiz for club events: the question goes up on the big screen and players answer from their phones, with no app and no account. I built it for CENGA, our computer engineering club.',
+      tr: 'Kulüp etkinlikleri için canlı quiz: soru büyük ekrana yansıyor, oyuncular uygulama indirmeden ve hesap açmadan telefonlarından cevaplıyor. Kulübümüz CENGA için geliştirdim.',
+    },
+    metrics: [
+      { label: { en: 'Players per game', tr: 'Oyun başına oyuncu' }, value: { en: 'Up to 100', tr: 'En fazla 100' } },
+      { label: { en: 'Automated tests', tr: 'Otomatik test' }, value: { en: '1,300+', tr: '1.300+' } },
+      { label: { en: 'Licence', tr: 'Lisans' }, value: 'MIT' },
+    ],
+    story: {
+      problem: {
+        en: 'A quiz at an event has to start quickly, so nobody should have to install an app or open an account. Then there is the hard part: phones lock, the Wi-Fi drops, and anyone can open the browser’s developer tools to look for the answer.',
+        tr: 'Etkinlikte oynanan bir quiz hızlı başlamalı; kimse uygulama indirmekle, hesap açmakla uğraşmamalı. İşin zor tarafı da var: telefonun ekranı kilitleniyor, Wi-Fi kopuyor, isteyen tarayıcının geliştirici araçlarını açıp cevabı arayabiliyor.',
+      },
+      approach: {
+        en: 'Players join by scanning a QR code or typing a 6-digit PIN. The server keeps score and moves the game forward; the phone only sends the chosen option. Options cannot be read before the timer starts, and the correct answer is not written to the live database until it is shown, so watching the network traffic does not help.',
+        tr: 'Oyuncular QR kodu okutarak ya da 6 haneli PIN’i yazarak katılıyor. Puanı sunucu hesaplıyor, oyunu da o ilerletiyor; telefon yalnızca seçilen şıkkı gönderiyor. Şıklar süre başlamadan okunamıyor, doğru cevap da gösterilene kadar canlı veritabanına yazılmıyor; yani ağ trafiğini izlemek işe yaramıyor.',
+      },
+      outcome: {
+        en: 'It is live, and any club can fork it, fill in one settings file and connect its own Firebase project. I first set the limit at 300 players and later lowered it to 100: on campus Wi-Fi everyone shares one IP address, and Firebase allows 100 new accounts per hour from the same address.',
+        tr: 'Yayında; isteyen kulüp repoyu çatallayıp tek bir ayar dosyasını doldurarak kendi Firebase projesiyle kullanabilir. Oyuncu sınırını önce 300 yapmıştım, sonra 100’e indirdim: kampüs Wi-Fi’ında herkes aynı IP adresinden çıkıyor, Firebase de bir adresten saatte 100 yeni hesaba izin veriyor.',
+      },
+    },
+    bullets: {
+      en: [
+        'The host can pause the game, add 15 seconds, skip a faulty question without scoring it or remove a player.',
+        'If a phone locks or the host’s laptop loses its connection, the game picks up where it left off.',
+        'The music and sound effects are generated in code with the Web Audio API, so there are no audio files and no licences to sort out.',
+        'Only the nickname, the answers and the score are stored, on servers in the EU, and results are deleted automatically after a year.',
+      ],
+      tr: [
+        'Yarışmayı sunan kişi oyunu duraklatabiliyor, süreye 15 saniye ekleyebiliyor, hatalı bir soruyu puanlamadan atlayabiliyor ya da bir oyuncuyu çıkarabiliyor.',
+        'Telefonun ekranı kilitlense ya da sunan kişinin bilgisayarı bağlantıyı kaybetse de oyun kaldığı yerden devam ediyor.',
+        'Müzik ve ses efektleri Web Audio API ile kodda üretiliyor; ses dosyası da yok, uğraşılacak lisans da.',
+        'Yalnızca takma ad, cevaplar ve puan saklanıyor; veriler AB’deki sunucularda duruyor, sonuçlar bir yıl sonra kendiliğinden siliniyor.',
+      ],
+    },
+  },
+  {
     id: 'dersim-hazir',
     image: 'projects/dersim-hazir.jpg',
     imageAlt: {
