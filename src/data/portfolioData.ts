@@ -544,6 +544,60 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
+    // No repo or live link on purpose: the repo is private and the site went offline after the event.
+    id: 'mezuniyet-exe',
+    image: 'projects/mezuniyet-exe.jpg',
+    imageAlt: {
+      en: 'Two screens from Mezuniyet.exe: the graduation scene, and a decision the room votes on with a QR code (sample votes)',
+      tr: 'Mezuniyet.exe’den iki ekran: mezuniyet töreni sahnesi ve salonun QR kodla oy verdiği bir karar (örnek oylarla)',
+    },
+    name: 'Mezuniyet.exe',
+    badge: {
+      en: 'Interactive Story · Club Event',
+      tr: 'İnteraktif Hikâye · Kulüp Etkinliği',
+    },
+    category: 'web',
+    period: { en: 'Nov 2026', tr: 'Kasım 2026' },
+    tech: ['JavaScript', 'Firebase', 'Service Worker', 'Gemini TTS', 'GitHub Actions'],
+    summary: {
+      en: 'An animated story (“mezuniyet” is Turkish for graduation) that plays on the projector while the room decides what happens next by voting on their phones. A computer engineering student looks for an internship, then a job. Made for an event of our club, CENGA.',
+      tr: 'Projeksiyonda akan, sonraki adımına salonun telefonla oy vererek karar verdiği bir animasyon hikâyesi. Bir bilgisayar mühendisliği öğrencisi önce staj, sonra iş arıyor. Kulübümüz CENGA’nın bir etkinliği için hazırlandı.',
+    },
+    metrics: [
+      { label: { en: 'Decisions', tr: 'Karar' }, value: '6' },
+      { label: { en: 'Endings', tr: 'Farklı son' }, value: '5' },
+      { label: { en: 'Voiced lines', tr: 'Seslendirilen replik' }, value: '146' },
+    ],
+    story: {
+      problem: {
+        en: 'The story had to play by itself on the projector while the room made the decisions. That meant everyone needed to vote from their phone without installing anything, and the show could not stop halfway if the internet dropped.',
+        tr: 'Hikâye projeksiyonda kendi kendine akacak, kararları ise salon verecekti. Bunun için herkesin uygulama indirmeden telefonundan oy verebilmesi, internet giderse de gösterinin yarıda kalmaması gerekiyordu.',
+      },
+      approach: {
+        en: 'At each decision a QR code appears, the room has 30 seconds to vote and the story follows the majority. Votes go through Firestore, and the presenter’s laptop counts them, so there is no separate server. The scenes and voices are downloaded to that laptop beforehand; the internet is only needed for the voting.',
+        tr: 'Karar anında ekranda QR kod çıkıyor, salonun oy vermek için 30 saniyesi oluyor ve hikâye çoğunluğun seçtiği yola giriyor. Oylar Firestore’dan geçiyor, sayımı da sunumu yapan bilgisayar yapıyor; ayrı bir sunucu yok. Sahneler ve sesler o bilgisayara önceden indiği için internet yalnızca oylamada gerekiyor.',
+      },
+      outcome: {
+        en: 'We played it with the room in November, on the day we hosted guests from the industry. It was made for that event and is no longer online, so there is no demo to link to.',
+        tr: 'Kasımda, sektörden konukları ağırladığımız gün salonla birlikte oynadık. O etkinlik için yapılmıştı, artık yayında değil; bu yüzden burada demo bağlantısı yok.',
+      },
+    },
+    bullets: {
+      en: [
+        'Every choice moves three counters: visibility, connections and skill. Together they pick the ending, and each of the 729 possible paths leads to one of the five.',
+        'The built-in test does not play all 729 paths. It picks a small set that still covers every distinct step and plays only those.',
+        'The presenter can run the show from their phone. The remote’s QR code pairs only once, so nobody in the room can take over by scanning it later.',
+        'The lines were voiced with Gemini text-to-speech in a GitHub Actions job, and a script filtered out the recordings that looked faulty.',
+      ],
+      tr: [
+        'Her seçim üç sayacı değiştiriyor: görünürlük, çevre ve yetkinlik. Sonu bunlar belirliyor; olası 729 yolun her biri beş sondan birine çıkıyor.',
+        'Oyunun kendi testi 729 yolun hepsini oynatmıyor. Bütün farklı adımları kapsayan küçük bir yol kümesi seçip yalnızca onları oynatıyor.',
+        'Sunan kişi gösteriyi telefonundan yönetebiliyor. Kumandanın QR kodu yalnızca bir kez eşleşiyor; salondan biri kodu sonradan okutsa da kontrolü alamıyor.',
+        'Replikleri bir GitHub Actions işi Gemini’nin metin okuma modeliyle seslendirdi, bir betik de hatalı görünen kayıtları ayıkladı.',
+      ],
+    },
+  },
+  {
     id: 'dersim-hazir',
     image: 'projects/dersim-hazir.jpg',
     imageAlt: {
