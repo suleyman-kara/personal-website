@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import Img from './components/Img';
 import type { Lang } from './data/portfolioData';
 
 // Small hidden jokes. Nothing here shows unless someone goes poking.
@@ -78,10 +79,12 @@ export function HeroPhoto({
           aria-label={alt}
           className="block rounded-3xl cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
-          <img
+          <Img
             key={move?.id ?? 0}
             src={src}
             alt=""
+            sizes="(min-width: 1024px) 256px, (min-width: 640px) 208px, 160px"
+            priority
             draggable={false}
             className={`w-40 h-40 sm:w-52 sm:h-52 lg:w-64 lg:h-64 rounded-3xl object-cover border border-line-strong ring-1 ring-white/10 select-none ${
               move ? `egg-${move.kind}` : ''

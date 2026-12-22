@@ -22,9 +22,10 @@
     --c-strong: 30 33 42;
     --c-body: 56 60 70;
     --c-muted: 92 96 108;
-    --c-subtle: 118 122 134;
-    --c-faint: 148 152 162;
+    --c-subtle: 98 102 114; /* #626672, 4.5:1 or better on every surface */
+    --c-faint: 148 152 162; /* separators only, too light for text */
     --c-accent: 194 65 12; /* #C2410C copper-orange */
+    --c-tint: #f9efe8; /* accent badge background, keeps accent text at 4.5:1 */
     --c-feature: 15 17 23; /* #0f1117 editorial dark band */
   }
 
@@ -44,9 +45,10 @@
     --c-strong: 228 225 218; /* #e4e1da */
     --c-body: 196 194 188; /* #c4c2bc */
     --c-muted: 146 150 160; /* #9296a0 */
-    --c-subtle: 122 126 138; /* #7a7e8a */
-    --c-faint: 96 100 112; /* #606470 */
+    --c-subtle: 128 132 144; /* #808490, 4.5:1 or better on every surface */
+    --c-faint: 96 100 112; /* #606470, separators only, too dark for text */
     --c-accent: 245 158 11; /* #F59E0B warm amber */
+    --c-tint: rgb(245 158 11 / 0.1);
     --c-feature: 12 14 20; /* #0c0e14 subtle dark band */
   }
 

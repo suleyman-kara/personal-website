@@ -2,12 +2,17 @@
 // light and a dark theme emitted as CSS variables (switched in src/prose.css).
 import { Marked, type Tokens } from 'marked';
 import { createHighlighter, type Highlighter } from 'shiki';
+import { imageAttrs } from './images';
 
 const LANGS = [
   'bash', 'shell', 'c', 'cpp', 'css', 'diff', 'html', 'javascript', 'jsx', 'json',
   'markdown', 'python', 'rust', 'sql', 'toml', 'tsx', 'typescript', 'yaml',
 ];
 const THEMES = { light: 'github-light', dark: 'github-dark' } as const;
+// github-light is made for white; on the warm code background these four fall below 4.5:1.
+const COLOR_FIXES = {
+  'github-light': { '#6a737d': '#5c646e', '#d73a49': '#b92534', '#22863a': '#1a6e2e', '#e36209': '#a84300' },
+};
 
 let highlighter: Promise<Highlighter> | null = null;
 const getHighlighter = () =>
@@ -53,6 +58,7 @@ export async function renderMarkdown(md: string): Promise<string> {
           lang: loaded.has(resolved) ? resolved : 'text',
           themes: THEMES,
           defaultColor: false,
+          colorReplacements: COLOR_FIXES,
         });
       },
       link({ href, title, tokens }: Tokens.Link) {
@@ -67,13 +73,17 @@ export async function renderMarkdown(md: string): Promise<string> {
       },
       image({ href, title, text }: Tokens.Image) {
         const t = title ? ` title="${escapeHtml(title)}"` : '';
-        return `<img src="${escapeHtml(href)}" alt="${escapeHtml(text)}"${t} loading="lazy" decoding="async" />`;
+        const { width, height, srcSet } = imageAttrs(href);
+        const size = width && height ? ` width="${width}" height="${height}"` : '';
+        const set = srcSet ? ` sizes="(min-width: 768px) 728px, calc(100vw - 40px)" srcset="${srcSet}"` : '';
+        return `<img${size}${set} src="${escapeHtml(href)}" alt="${escapeHtml(text)}"${t} loading="lazy" decoding="async" />`;
       },
     },
     hooks: {
-      // Wide tables scroll inside their own box instead of widening the page.
+      // Wide tables scroll inside their own box instead of widening the page;
+      // tabindex lets the arrow keys scroll it.
       postprocess: (html: string) =>
-        html.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>'),
+        html.replace(/<table>/g, '<div class="table-wrap" tabindex="0"><table>').replace(/<\/table>/g, '</table></div>'),
     },
   });
   return marked.parse(md) as Promise<string> | string;

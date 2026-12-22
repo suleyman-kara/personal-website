@@ -5,3 +5,6 @@ next-env.d.ts
 *.tsbuildinfo
 *.local
 AGENTS.md
+# written by scripts/images.mjs
+public/images/opt
+src/data/images.json

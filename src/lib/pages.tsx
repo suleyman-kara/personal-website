@@ -9,7 +9,7 @@ import BlogIndex from '@/components/pages/BlogIndex';
 import PostPage from '@/components/pages/PostPage';
 import AboutPage from '@/components/pages/AboutPage';
 import LinksPage from '@/components/pages/LinksPage';
-import { getLatestArticles, getPost, getPosts, getStream, hasPost } from './content';
+import { getLatestArticles, getPost, getPosts, getSeries, getStream, hasPost } from './content';
 import { renderMarkdown } from './markdown';
 import { hasBlog } from './routes';
 import { pageMetadata } from './seo';
@@ -22,11 +22,11 @@ export const homeMetadata = (lang: Lang) =>
   pageMetadata({
     lang,
     path: '/',
-    title: tt(lang, 'Süleyman Kara | Computer Engineering & Machine Learning', 'Süleyman Kara | Bilgisayar Mühendisliği & Makine Öğrenmesi'),
+    title: tt(lang, 'Süleyman Kara | AI Engineering & Machine Learning', 'Süleyman Kara | Yapay Zekâ ve Makine Öğrenmesi'),
     description: tt(
       lang,
-      'Third-year Computer Engineering student at Çukurova University, focused on machine learning and building web and AI-powered applications with AI coding agents.',
-      'Çukurova Üniversitesi 3. sınıf Bilgisayar Mühendisliği öğrencisi; makine öğrenmesi ve AI kodlama ajanlarıyla web ve yapay zeka destekli uygulamalar geliştirmeye odaklanıyor.',
+      'Third-year Computer Engineering student at Çukurova University, focused on AI engineering. I build machine learning and web products end to end.',
+      'Çukurova Üniversitesi 3. sınıf Bilgisayar Mühendisliği öğrencisiyim, odağım yapay zekâ mühendisliği. Makine öğrenmesi ve web ürünlerini uçtan uca geliştiriyorum.',
     ),
   });
 export const HomeRoute = ({ lang }: { lang: Lang }) => <HomePage lang={lang} articles={getLatestArticles(lang)} />;
@@ -56,13 +56,15 @@ export function projectMetadata(lang: Lang, id: string) {
     section: p.name,
     description: p.summary[lang],
     image: p.image ? `/${p.image}` : undefined,
-    imageAlt: p.image ? tt(lang, `${p.name} screenshot`, `${p.name} ekran görüntüsü`) : undefined,
+    imageAlt: p.image ? (p.imageAlt?.[lang] ?? tt(lang, `${p.name} screenshot`, `${p.name} ekran görüntüsü`)) : undefined,
   });
 }
 export function ProjectRoute({ lang, id }: { lang: Lang; id: string }) {
   const p = PROJECTS.find((x) => x.id === id);
   if (!p) notFound();
-  return <ProjectDetail lang={lang} project={p} />;
+  // A post that is still a draft, or not written in this language, is simply left out.
+  const posts = (p.posts ?? []).flatMap((slug) => getPost(lang, slug) ?? []).map(({ slug, title, date }) => ({ slug, title, date }));
+  return <ProjectDetail lang={lang} project={p} posts={posts} />;
 }
 
 /* Blog */
@@ -71,7 +73,11 @@ export const blogMetadata = (lang: Lang) =>
     lang,
     path: '/blog/',
     section: 'Blog',
-    description: tt(lang, `Articles, notes and videos by ${PROFILE_DATA.name}.`, `${PROFILE_DATA.name}: yazılar, notlar ve videolar.`),
+    description: tt(
+      lang,
+      `${PROFILE_DATA.name}'s blog: hardware logs, machine learning projects and what went wrong along the way.`,
+      `${PROFILE_DATA.name}'nın blogu: donanım günlükleri, makine öğrenmesi projeleri ve yolda ters gidenler.`,
+    ),
   });
 export const BlogRoute = ({ lang }: { lang: Lang }) => <BlogIndex lang={lang} items={getStream(lang)} />;
 
@@ -94,6 +100,7 @@ export function postMetadata(lang: Lang, slug: string) {
     image: post.cover ?? (post.youtube ? `https://i.ytimg.com/vi/${post.youtube}/hqdefault.jpg` : undefined),
     type: 'article',
     publishedTime: post.date,
+    modifiedTime: post.updated,
   });
 }
 export async function PostRoute({ lang, slug }: { lang: Lang; slug: string }) {
@@ -101,6 +108,7 @@ export async function PostRoute({ lang, slug }: { lang: Lang; slug: string }) {
   if (!post) notFound();
   const posts = getPosts(lang);
   const i = posts.findIndex((p) => p.slug === slug);
+  const project = PROJECTS.find((p) => p.posts?.includes(slug));
   const pick = (p: (typeof posts)[number] | undefined) => (p ? { slug: p.slug, title: p.title } : null);
   return (
     <PostPage
@@ -110,6 +118,9 @@ export async function PostRoute({ lang, slug }: { lang: Lang; slug: string }) {
       newer={pick(posts[i - 1])}
       older={pick(posts[i + 1])}
       otherExists={hasPost(otherLang(lang), slug)}
+      series={getSeries(post)}
+      sharedTags={post.tags.filter((tag) => posts.some((p) => p.slug !== slug && p.tags.includes(tag)))}
+      project={project ? { id: project.id, name: project.name } : null}
     />
   );
 }

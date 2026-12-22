@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const post = slug ? getPost(lang, slug) : null;
       entries.push({
         url: absoluteUrl(localePath(lang, path)),
-        ...(post ? { lastModified: post.date } : {}),
+        ...(post ? { lastModified: post.updated ?? post.date } : {}),
         alternates: { languages },
       });
     }

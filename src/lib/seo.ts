@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { PROFILE_DATA } from '@/data/portfolioData';
+import { imageAttrs } from './images';
 import { existsIn } from './routes';
 import { DEFAULT_OG_IMAGE, SITE_URL, absoluteUrl, localePath, type Lang } from './site';
 
@@ -18,6 +19,7 @@ interface PageMeta {
   imageAlt?: string;
   type?: 'website' | 'article';
   publishedTime?: string;
+  modifiedTime?: string;
   noindex?: boolean;
 }
 
@@ -32,8 +34,9 @@ export function pageMetadata(m: PageMeta): Metadata {
   if (enExists && trExists) languages['x-default'] = languages.en;
   else languages['x-default'] = url;
 
-  const image = m.image ?? DEFAULT_OG_IMAGE;
-  const isDefaultImage = image === DEFAULT_OG_IMAGE;
+  const isDefaultImage = !m.image;
+  const image = m.image ?? DEFAULT_OG_IMAGE[m.lang];
+  const { width, height } = isDefaultImage ? { width: 1200, height: 630 } : imageAttrs(image);
   const imageAlt =
     m.imageAlt ??
     (isDefaultImage
@@ -45,7 +48,7 @@ export function pageMetadata(m: PageMeta): Metadata {
     {
       url: image,
       alt: imageAlt,
-      ...(isDefaultImage ? { width: 1200, height: 630 } : {}),
+      ...(width && height ? { width, height } : {}),
     },
   ];
 
@@ -75,6 +78,7 @@ export function pageMetadata(m: PageMeta): Metadata {
       locale: OG_LOCALE[m.lang],
       alternateLocale: OG_LOCALE[m.lang === 'en' ? 'tr' : 'en'],
       ...(m.publishedTime ? { publishedTime: m.publishedTime } : {}),
+      ...(m.modifiedTime ? { modifiedTime: m.modifiedTime } : {}),
     },
     twitter: {
       card: 'summary_large_image',
@@ -84,10 +88,10 @@ export function pageMetadata(m: PageMeta): Metadata {
     },
     icons: {
       icon: [
-        { url: '/favicon.ico', sizes: 'any' },
-        { url: '/favicon.png', type: 'image/png' },
+        { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+        { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
       ],
-      apple: '/profile.jpg',
+      apple: '/apple-touch-icon.png',
     },
     ...(m.noindex ? { robots: { index: false } } : {}),
   };

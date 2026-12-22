@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUp, X } from 'lucide-react';
+import { prefersReducedMotion } from '@/motion';
 import type { Lang } from '@/lib/site';
 
 interface TocItem {
@@ -12,13 +13,14 @@ interface TocItem {
 /**
  * Progressive enhancements for blog post pages:
  * 1. 2px top reading progress bar
- * 2. Click-to-zoom lightbox for prose diagrams & images
+ * 2. Lightbox for prose diagrams & images (click, or Enter / Space from the keyboard)
  * 3. Copy button on every fenced code block
  * 4. Compact heading jump bar (when >= 3 h2s) + back-to-top button
  */
 export default function PostEnhancements({ lang }: { lang: Lang }) {
   const t = (en: string, tr: string) => (lang === 'en' ? en : tr);
-  const [progress, setProgress] = useState(0);
+  const bar = useRef<HTMLDivElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
   const [showTop, setShowTop] = useState(false);
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
   const [toc, setToc] = useState<TocItem[]>([]);
@@ -31,7 +33,8 @@ export default function PostEnhancements({ lang }: { lang: Lang }) {
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;
       const pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      setProgress(pct);
+      // Written straight to the element: re-rendering on every scroll frame would be wasted work.
+      if (bar.current) bar.current.style.transform = `scaleX(${pct})`;
       setShowTop(window.scrollY > 520);
     };
     const onScroll = () => {
@@ -58,14 +61,25 @@ export default function PostEnhancements({ lang }: { lang: Lang }) {
       .filter((h) => h.id && h.text);
     setToc(headings.length >= 3 ? headings : []);
 
-    // Image click-to-zoom
-    const imgs = Array.from(prose.querySelectorAll<HTMLImageElement>('img'));
+    // Image zoom. The <img> goes inside a real button, so it is reachable and named for everyone.
+    // Images that are already links keep their link.
+    const imgs = Array.from(prose.querySelectorAll<HTMLImageElement>('img')).filter((img) => !img.closest('a, button'));
     const cleanups: (() => void)[] = [];
     for (const img of imgs) {
-      img.classList.add('cursor-zoom-in');
-      const onClick = () => setLightbox({ src: img.currentSrc || img.src, alt: img.alt || '' });
-      img.addEventListener('click', onClick);
-      cleanups.push(() => img.removeEventListener('click', onClick));
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'zoom-btn';
+      btn.setAttribute('aria-label', `${lang === 'en' ? 'Enlarge image' : 'Görseli büyüt'}: ${img.alt}`);
+      btn.setAttribute('aria-haspopup', 'dialog');
+      // `src` is the original file; the page itself shows a smaller copy.
+      const open = () => setLightbox({ src: img.src, alt: img.alt || '' });
+      btn.addEventListener('click', open);
+      img.replaceWith(btn);
+      btn.append(img);
+      cleanups.push(() => {
+        btn.removeEventListener('click', open);
+        btn.replaceWith(img);
+      });
     }
 
     // Code block copy buttons
@@ -86,10 +100,12 @@ export default function PostEnhancements({ lang }: { lang: Lang }) {
         try {
           await navigator.clipboard.writeText(code.trimEnd());
           btn.textContent = copiedLabel;
+          btn.setAttribute('aria-label', copiedLabel);
           btn.dataset.copied = 'true';
           window.clearTimeout(timer);
           timer = window.setTimeout(() => {
             btn.textContent = copyLabel;
+            btn.setAttribute('aria-label', copyLabel);
             delete btn.dataset.copied;
           }, 1800);
         } catch {
@@ -110,14 +126,9 @@ export default function PostEnhancements({ lang }: { lang: Lang }) {
     };
   }, [lang]);
 
-  // 3. Close lightbox on Escape
+  // 3. A modal <dialog> brings Escape, the focus trap and returning focus to the image with it.
   useEffect(() => {
-    if (!lightbox) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightbox(null);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    if (lightbox) dialog.current?.showModal();
   }, [lightbox]);
 
   return (
@@ -128,8 +139,9 @@ export default function PostEnhancements({ lang }: { lang: Lang }) {
         className="fixed top-0 left-0 right-0 z-50 h-[2px] pointer-events-none bg-transparent"
       >
         <div
+          ref={bar}
           className="h-full bg-accent origin-left will-change-transform"
-          style={{ transform: `scaleX(${progress})` }}
+          style={{ transform: 'scaleX(0)' }}
         />
       </div>
 
@@ -160,8 +172,10 @@ export default function PostEnhancements({ lang }: { lang: Lang }) {
       {/* Back to top floating pill */}
       <button
         type="button"
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })}
         aria-label={t('Back to top', 'Yukarı çık')}
+        tabIndex={showTop ? undefined : -1}
+        aria-hidden={!showTop}
         className={`fixed bottom-5 right-5 z-40 inline-flex items-center gap-1.5 rounded-full bg-card/90 backdrop-blur-md border border-line hover:border-line-strong text-ink text-xs font-medium px-3.5 py-2 shadow-lg transition-[opacity,transform,border-color] duration-200 ease-out-expo ${
           showTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none'
         }`}
@@ -172,16 +186,16 @@ export default function PostEnhancements({ lang }: { lang: Lang }) {
 
       {/* Lightbox modal */}
       {lightbox && (
-        <div
-          role="dialog"
-          aria-modal="true"
+        <dialog
+          ref={dialog}
           aria-label={lightbox.alt || t('Enlarged image', 'Büyütülmüş görsel')}
-          onClick={() => setLightbox(null)}
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm p-4 sm:p-8 flex flex-col items-center justify-center gap-3 cursor-zoom-out"
+          onClose={() => setLightbox(null)}
+          onClick={() => dialog.current?.close()}
+          className="fixed inset-0 m-0 w-screen h-dvh max-w-none max-h-none bg-black/85 backdrop-blur-sm p-4 sm:p-8 open:flex flex-col items-center justify-center gap-3 cursor-zoom-out"
         >
           <button
             type="button"
-            onClick={() => setLightbox(null)}
+            onClick={() => dialog.current?.close()}
             aria-label={t('Close', 'Kapat')}
             className="fixed top-5 right-5 inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
           >
@@ -198,7 +212,7 @@ export default function PostEnhancements({ lang }: { lang: Lang }) {
               {lightbox.alt}
             </p>
           )}
-        </div>
+        </dialog>
       )}
     </>
   );

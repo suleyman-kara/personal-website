@@ -89,6 +89,7 @@ export default function GithubActivity({
           </div>
           <div
             ref={scroller}
+            tabIndex={0}
             className="mt-5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             <div
@@ -101,7 +102,7 @@ export default function GithubActivity({
             >
               {data.weeks.map((week, i) => (
                 <div key={week[0].date} className="contents">
-                  <div className="text-[10px] leading-[14px] text-faint whitespace-nowrap overflow-visible">
+                  <div className="text-[10px] leading-[14px] text-subtle whitespace-nowrap overflow-visible">
                     {labels[i]}
                   </div>
                   {/* The first week can start mid-week: pad so days stay on their weekday row. */}
@@ -118,7 +119,7 @@ export default function GithubActivity({
               ))}
             </div>
           </div>
-          <div className="mt-4 flex items-center gap-1.5 text-xs text-faint">
+          <div className="mt-4 flex items-center gap-1.5 text-xs text-subtle">
             {t('Less', 'Az')}
             {LEVEL.map((c) => (
               <span key={c} className={`w-[10px] h-[10px] rounded-[2px] ${c}`} />
@@ -151,7 +152,7 @@ export default function GithubActivity({
                         {r.language}
                       </span>
                     )}
-                    <span className="text-faint">{shortFmt.format(utc(r.pushedAt))}</span>
+                    <span className="text-subtle">{shortFmt.format(utc(r.pushedAt))}</span>
                   </span>
                 </li>
               ))}

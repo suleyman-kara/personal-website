@@ -5,9 +5,9 @@ kind: article
 summary: "Kâğıt üstünde 'tak ve oku' duran ucuz kapasitif nem sensörleriyle iki günlük dedektiflik: 3,3 V regülatör tuzağı, aloe veralı aseton, fönle dirilip soğuyunca ölen 4 kart ve batık maliyeti reddetmek."
 cover: /images/blog/suiz-capacitive-moisture-sensor-detective/cover.jpg
 tags: [suiz, donanım, sensörler]
+series: suiz-hardware-log
+part: 5
 ---
-
-> **Suİz Donanım Günlüğü · Bölüm 5/5** — Önceki: [Akış Sensörü Kalibrasyonu](/tr/blog/suiz-flow-sensor-calibration/)
 
 Akış sensöründeki paraziti çözüp rahat bir nefes aldıktan hemen ertesi gün, 11 Aralık'ta sırada "kolay" iş vardı: eldeki **6 adet v2.0 (HW-390)** kapasitif toprak nem sensörünü UNO Q'ya takıp okumak. Altı üstü bir analog pin, ne kadar zor olabilirdi ki?
 
@@ -99,5 +99,3 @@ Saatlerce uğraştıktan sonra insanın içinden *"şu 4'ü bir şekilde kurtara
 - **Kod / donanım dondurma:** `20 Aralık 2026`.
 - **E5 A/B deneyi:** `16 gün` (`21 Aralık – 5 Ocak`), ölçeklenen su bütçesi `34 / 27 / 21 mm`.
 - **Hasat ve yayın:** `6 Ocak` hasat, `15 Ocak` yayın (sabit).
-
-> **Suİz Donanım Günlüğü Serisi:** [1. Plan vs. Balkon](/tr/blog/suiz-plan-vs-balcony-reality/) → [2. UNO Q Kurulum ve Bridge](/tr/blog/suiz-arduino-uno-q-bringup-tailscale-bridge/) → [3. Tezgâh Testi ve EMI](/tr/blog/suiz-bench-testing-mosfet-emi-float-switch/) → [4. Akış Sensörü Kalibrasyonu](/tr/blog/suiz-flow-sensor-calibration/) → **5. Nem Sensörü Dedektifliği**

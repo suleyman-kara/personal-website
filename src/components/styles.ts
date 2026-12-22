@@ -12,3 +12,6 @@ export const chip = 'inline-flex items-center rounded-full bg-chip border border
 export const primaryBtn = `group inline-flex items-center gap-2 rounded-full bg-[#C2410C] hover:bg-[#9A3412] text-white dark:bg-[#F59E0B] dark:hover:bg-[#FBBF24] dark:text-[#0B0D14] font-semibold px-6 py-3 ${press}`;
 export const secondaryBtn = `group inline-flex items-center gap-1.5 rounded-full bg-card border border-line hover:border-line-strong text-ink font-medium px-6 py-3 ${press}`;
 export const textLink = 'group inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline';
+
+/** Accent badge. The thin ring keeps its shape visible on the light theme, where the tint is close to the page. */
+export const badge = 'rounded-full bg-tint text-accent ring-1 ring-inset ring-accent/20 dark:ring-0';

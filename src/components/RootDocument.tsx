@@ -7,14 +7,15 @@ import { LANG_KEY, SITE_URL, otherLang, type Lang } from '@/lib/site';
 import { PROFILE_DATA } from '@/data/portfolioData';
 
 const geist = Geist({
-  subsets: ['latin'],
+  // latin-ext holds ğ, ş and İ: without it Turkish headings change font a moment after they appear.
+  subsets: ['latin', 'latin-ext'],
   variable: '--font-geist',
   display: 'swap',
 });
 const instrumentSerif = Instrument_Serif({
   subsets: ['latin', 'latin-ext'],
   weight: '400',
-  style: ['normal', 'italic'],
+  style: 'italic',
   variable: '--font-instrument-serif',
   display: 'swap',
 });
@@ -23,6 +24,8 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ['400', '500', '600'],
   variable: '--font-jetbrains-mono',
   display: 'swap',
+  // Small labels only, so it can wait behind the text that people read first.
+  preload: false,
 });
 
 // Theme before first paint: defaults to dark; respects explicit stored choice (kept in sync by src/theme.ts).
@@ -114,7 +117,7 @@ function personJsonLd(lang: Lang) {
         description: PROFILE_DATA.summary[lang],
         email: `mailto:${PROFILE_DATA.email}`,
         address: { '@type': 'PostalAddress', addressLocality: 'Adana', addressCountry: 'TR' },
-        alumniOf: { '@type': 'CollegeOrUniversity', name: PROFILE_DATA.education.school[lang] },
+        affiliation: { '@type': 'CollegeOrUniversity', name: PROFILE_DATA.education.school[lang] },
         knowsLanguage: ['tr', 'en'],
         sameAs: [
           PROFILE_DATA.linkedin,

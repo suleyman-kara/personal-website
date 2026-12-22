@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, FolderGit2, Github, Instagram, Linkedin, Mail, NotebookPen, Trophy, Youtube } from 'lucide-react';
 import { PROFILE_DATA } from '@/data/portfolioData';
 import { localePath, type Lang } from '@/lib/site';
+import Img from '../Img';
 import { card, lift } from '../styles';
 
 type Item = { label: string; href: string; icon: typeof Github; internal?: boolean };
@@ -24,7 +25,7 @@ export default function LinksPage({ lang, hasBlog }: { lang: Lang; hasBlog: bool
     <main className="max-w-md mx-auto px-5 pt-8 pb-16">
       <div className="hero-in flex flex-col items-center text-center">
         <Link href={localePath(lang, '/')} aria-label={t('Home', 'Ana sayfa')}>
-          <img src="/profile.jpg" alt={PROFILE_DATA.name} width={96} height={96} className="w-24 h-24 rounded-full object-cover ring-2 ring-line-strong" />
+          <Img src="/profile.jpg" alt={PROFILE_DATA.name} sizes="96px" priority className="w-24 h-24 rounded-full object-cover ring-2 ring-line-strong" />
         </Link>
         <h1 className="mt-5 text-2xl font-semibold tracking-tight text-ink">
           <Link href={localePath(lang, '/')} className="hover:text-accent transition-colors">

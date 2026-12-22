@@ -1,13 +1,14 @@
 ---
 title: "Kâğıttaki plan vs. gerçek balkon: tasarımın sahayla çarpıştığı anlar"
 date: 2026-11-29
+updated: 2026-12-14
 kind: article
 summary: "60×40 cm Avrupa kasası diye oturduk, 47×36 cm yerel kasayla döndük; 30 litre toprak su görünce çöktü, drenaj tepsisi bulunamadı. Bilimsel dürüstlüğü bozmadan sahaya nasıl uyum sağladık?"
 cover: /images/blog/suiz-plan-vs-balcony-reality/cover.jpg
 tags: [suiz, donanım, deney-tasarımı]
+series: suiz-hardware-log
+part: 1
 ---
-
-> **Suİz Donanım Günlüğü · Bölüm 1/5** — Sonraki bölüm: [Arduino UNO Q'yu sıfırdan ayağa kaldırmak](/tr/blog/suiz-arduino-uno-q-bringup-tailscale-bridge/)
 
 [Suİz](/tr/blog/two-ideas-one-accepted/) için deney tasarımını kâğıt üzerinde bitirdiğimizde her şey bir ders kitabı kadar pürüzsüzdü: `60 × 40 cm` iki Avrupa standart kasa, altlarında drenaj tepsileri, içinde dokusuz jeotekstil keçe, üstünde tertemiz `15 cm` toprak…
 
@@ -68,5 +69,3 @@ Sahada her malzeme katalogdaki gibi çıkmıyor. Dört noktada bilinçli uyarlam
 - **Ekim öncesi ıslatma:** İlk `30 L` için `4000 mL` + ek `20 L` için `2400 mL` = **`6400 mL` (`≈ 38 mm`) / kasa**.
 - **Can suyu:** Ekim sonrası **`170 mL` (`≈ 1 mm`) / kasa**.
 - **Takvim revizyonu:** `23 Kasım`'da iki turlu plandan tek ekime geçildi; `14 Aralık`'taki sensör yenilemesiyle A/B penceresi 20 günden **16 güne** (`21 Aralık – 5 Ocak`), toplam su bütçesi de orantılı olarak **`34 / 27 / 21 mm`** seviyesine ölçeklendi (`6 Ocak` hasat, `15 Ocak` yayın sabit).
-
-> **Suİz Donanım Günlüğü Serisi:** **1. Plan vs. Balkon** → [2. UNO Q Kurulum ve Bridge](/tr/blog/suiz-arduino-uno-q-bringup-tailscale-bridge/) → [3. Tezgâh Testi ve EMI](/tr/blog/suiz-bench-testing-mosfet-emi-float-switch/) → [4. Akış Sensörü Kalibrasyonu](/tr/blog/suiz-flow-sensor-calibration/) → [5. Nem Sensörü Dedektifliği](/tr/blog/suiz-capacitive-moisture-sensor-detective/)

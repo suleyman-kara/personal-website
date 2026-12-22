@@ -1,13 +1,14 @@
 ---
 title: "Bringing up the Arduino UNO Q from scratch: SSH, Tailscale, and Bridge PoC"
 date: 2026-12-07
+updated: 2026-12-14
 kind: article
 summary: "Unlike classic single-chip Arduinos, the hybrid UNO Q packs both an STM32 MCU and a Linux MPU. Here is how we got it online, shared it safely with a 3-person team, and verified the MCU↔Python bridge."
 cover: /images/blog/suiz-arduino-uno-q-bringup-tailscale-bridge/cover.jpg
 tags: [suiz, arduino, linux]
+series: suiz-hardware-log
+part: 2
 ---
-
-> **Suİz Hardware Log · Part 2/5** — Previous: [Plan vs. Balcony](/blog/suiz-plan-vs-balcony-reality/) · Next: [Bench testing without frying the board](/blog/suiz-bench-testing-mosfet-emi-float-switch/)
 
 With a classic Arduino, you plug in USB, flash a sketch, and you're done. The **Arduino UNO Q** is a different animal: it puts a real-time **STM32U585 (MCU)** and a full **Linux (MPU)** side by side on the same board. You're not bringing up a microcontroller — you're bringing up two computers sharing one body.
 
@@ -94,5 +95,3 @@ App.run(user_loop=lambda: time.sleep(1))
 ### Core verification results (9 Dec 2026)
 - **Interrupts (`D2/D3`):** `attachInterrupt(digitalPinToInterrupt(...), ..., RISING)` stable — `1 ms` polling fallback retired.
 - **Ambient sensor (`D12`, `3.3 V`):** `DHT sensor library 1.4.7` reading `T = 24.4 °C`, `RH = 40.6%` (`±0.1` consecutive spread).
-
-> **Suİz Hardware Log Series:** [1. Plan vs. Balcony](/blog/suiz-plan-vs-balcony-reality/) → **2. UNO Q Bring-up & Bridge** → [3. Bench Testing & EMI](/blog/suiz-bench-testing-mosfet-emi-float-switch/) → [4. Flow Sensor Calibration](/blog/suiz-flow-sensor-calibration/) → [5. Moisture Sensor Detective](/blog/suiz-capacitive-moisture-sensor-detective/)

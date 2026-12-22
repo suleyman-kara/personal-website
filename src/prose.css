@@ -115,6 +115,21 @@
 .prose-post p > img:only-child {
   margin: 0 auto;
 }
+/* Wrapped around every image by PostEnhancements; takes over the image's own margin. */
+.prose-post .zoom-btn {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.75em auto;
+  border-radius: 0.75rem;
+  cursor: zoom-in;
+}
+.prose-post p > .zoom-btn:only-child {
+  margin: 0 auto;
+}
+.prose-post .zoom-btn > img {
+  margin: 0;
+}
 
 /* Inline code */
 .prose-post :not(pre) > code {
@@ -157,16 +172,13 @@
   border: 1px solid rgb(var(--c-line));
   color: rgb(var(--c-muted));
   cursor: pointer;
-  opacity: 0.85;
-  transition: color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+  transition: color 160ms ease, border-color 160ms ease;
 }
 .prose-post .code-copy-btn:hover {
-  opacity: 1;
   color: rgb(var(--c-ink));
   border-color: rgb(var(--c-line-strong));
 }
 .prose-post .code-copy-btn[data-copied='true'] {
-  opacity: 1;
   color: rgb(var(--c-accent));
   border-color: rgb(var(--c-accent) / 0.6);
 }

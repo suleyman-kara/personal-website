@@ -9,14 +9,15 @@ export type LocalizedValue = string | BilingualText;
 export const pickText = (v: LocalizedValue, lang: Lang): string => (typeof v === 'string' ? v : v[lang]);
 
 /**
- * Single place to update Suİz's live status.
- * When the Dec 17, 2026 A/B experiment starts, flip this to:
- *   en: 'A/B experiment in progress; results will be published as measured.'
- *   tr: 'A/B deneyi sürüyor; sonuçlar ölçüldüğü gibi yayımlanacak.'
+ * Single place to update Suİz's live status. No dates here: the start has moved before.
+ * When the A/B experiment (E5 in the Suİz repo) really starts, flip this to:
+ *   en: 'The A/B experiment is in progress; results will be published as measured.'
+ *   tr: 'A/B deneyi sürüyor; sonuçları ölçtüğümüz gibi yayımlayacağız.'
+ * The rest of the Suİz story (rule-based decisions, planned model) is in PROJECTS below.
  */
 export const SUIZ_STATUS: BilingualText = {
-  en: 'Currently in the build phase; results will be published as measured.',
-  tr: 'Şu an kurulum aşamasında; sonuçlar ölçüldüğü gibi yayımlanacak.',
+  en: 'The A/B experiment is next; we will publish the results as measured, good or bad.',
+  tr: 'Sırada A/B deneyi var; sonuç iyi de çıksa kötü de çıksa ölçtüğümüz gibi yayımlayacağız.',
 };
 
 export interface ExperienceItem {
@@ -48,6 +49,8 @@ export interface ProjectItem {
   liveUrl?: string;
   /** Screenshot under public/, shown on the card. */
   image?: string;
+  /** Says what the image shows when it is not a plain screenshot. */
+  imageAlt?: BilingualText;
   liveLabel?: string;
   tech: string[];
   summary: BilingualText;
@@ -60,13 +63,29 @@ export interface ProjectItem {
     tr: string[];
   };
   agentNote?: BilingualText;
+  /** Not being worked on right now: listed last, never featured, marked on the card and the page. */
+  paused?: boolean;
+  /** Extra buttons on the detail page: stores, downloads, docs. */
+  links?: { label: LocalizedValue; url: string }[];
+  /** The longer story on the detail page. Plain text, one short paragraph each. */
+  story?: { problem: BilingualText; approach: BilingualText; outcome: BilingualText };
+  /** Slugs of related posts under content/blog, in reading order. */
+  posts?: string[];
+}
+
+export interface MiniProject {
+  name: string;
+  tech: string;
+  desc: BilingualText;
+  /** Repo or live page. Only set when it is public. */
+  url?: string;
 }
 
 export const PROFILE_DATA = {
   name: 'Süleyman Kara',
   title: {
-    en: 'Computer Engineer · Machine Learning & Full-Stack Builder',
-    tr: 'Bilgisayar Mühendisi · Makine Öğrenmesi & Full-Stack Geliştirici',
+    en: 'Computer Engineering Student · AI Engineering',
+    tr: 'Bilgisayar Mühendisliği Öğrencisi · Yapay Zekâ',
   },
   location: {
     en: 'Adana, Türkiye',
@@ -80,17 +99,13 @@ export const PROFILE_DATA = {
   kaggle: 'https://kaggle.com/sleymankara',
   instagram: 'https://www.instagram.com/slmnnkara',
   youtube: 'https://www.youtube.com/@slmnkara',
-  cv: {
-    en: '/cv/Suleyman_Kara_CV_EN.pdf',
-    tr: '/cv/Suleyman_Kara_CV.pdf',
-  },
   summary: {
-    en: 'I am a third-year Computer Engineering student at Çukurova University. Working with AI coding agents (Claude Code) while owning architecture, decisions, and code review, I ship applications end to end with tests, CI, and releases — proven in Shock Convert and Servis Ağı.',
-    tr: 'Çukurova Üniversitesi 3. sınıf Bilgisayar Mühendisliği öğrencisiyim. Yapay zekâ kodlama ajanlarıyla (Claude Code) mimariyi, kararları ve kod incelemesini ben yürüterek uygulamaları test, CI ve sürümle birlikte uçtan uca çıkarıyorum — Shock Convert ve Servis Ağı bunun canlı örnekleri.',
+    en: 'I’m a third-year Computer Engineering student at Çukurova University, and AI engineering is what I most want to work on. I like taking things all the way to release: Servis Ağı, a shuttle marketplace, is on Google Play and the App Store, and I’m now building Suİz with my team, an irrigation system that makes its decisions on the device.',
+    tr: 'Çukurova Üniversitesi’nde 3. sınıf Bilgisayar Mühendisliği öğrencisiyim, en çok yapay zekâ mühendisliğiyle ilgileniyorum. Başladığım işi yayına kadar götürmeyi seviyorum: servis pazaryeri Servis Ağı Google Play ve App Store’da; şimdi de takımımla, kararını cihaz üzerinde veren sulama sistemi Suİz’i geliştiriyoruz.',
   },
   agenticStatement: {
-    en: 'I own architecture, technical decisions, and code review — shipping software reliably with automated tests, strict validation, and GitHub Actions CI/CD pipelines.',
-    tr: 'Mimari tasarımı, teknik kararları ve kod incelemesini ben üstleniyorum; otomatik testler, sıkı doğrulama ve GitHub Actions CI/CD hatlarıyla uygulamaları uçtan uca geliştirip yayınlıyorum.',
+    en: 'I use AI tools such as Claude Code while writing code; the architecture, the technical decisions and the code review are mine. Automated tests run on changes, and GitHub Actions builds the releases, Servis Ağı’s store builds included.',
+    tr: 'Kod yazarken Claude Code gibi yapay zekâ araçlarını kullanıyorum; mimari, teknik kararlar ve kod incelemesi bende. Değişiklikler otomatik testlerden geçiyor, sürümleri GitHub Actions hazırlıyor; Servis Ağı’nın mağaza derlemeleri de oradan çıkıyor.',
   },
   education: {
     school: {
@@ -294,179 +309,239 @@ export const EXPERIENCES: ExperienceItem[] = [
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'suiz',
-    image: 'projects/suiz.jpg',
+    image: 'projects/suiz-v2.jpg',
     name: 'Suİz',
     badge: {
-      en: 'Arduino UNO Q Innovation Competition · Top 100 Teams',
-      tr: 'Arduino UNO Q İnovasyon Yarışması · İlk 100 Takım',
+      en: 'Arduino UNO Q Competition · Top 100',
+      tr: 'Arduino UNO Q Yarışması · İlk 100',
     },
     category: 'ml',
     period: { en: 'Nov 2026 – Present', tr: 'Kasım 2026 – Devam ediyor' },
     repoUrl: 'https://github.com/Berceste-Team/Su-z',
     liveUrl: 'https://berceste-team.github.io/Su-z/',
     liveLabel: 'berceste-team.github.io/Su-z',
-    tech: ['Arduino UNO Q', 'STM32 · C++', 'Python', 'SQLite', 'Time-Series Forecasting', 'Anomaly Detection'],
+    tech: ['Arduino UNO Q', 'STM32 · C++', 'Python', 'SQLite', 'pytest'],
     summary: {
-      en: 'Closed-loop smart irrigation system on the Arduino UNO Q that decides on-device when and how much to water based on the remaining water budget. Built with teammates Aysima Çil and Hilal Pusa.',
-      tr: 'Arduino UNO Q üzerinde çalışan, ne zaman ve ne kadar sulanacağına kalan su bütçesine göre cihaz üzerinde karar veren kapalı döngülü akıllı sulama sistemi. Takım arkadaşlarım Aysima Çil ve Hilal Pusa ile geliştiriyoruz.',
+      en: 'Decides on the device when and how much to water, based on how much water is left. A closed-loop irrigation prototype on the Arduino UNO Q, built with my teammates Aysima Çil and Hilal Pusa.',
+      tr: 'Ne zaman ve ne kadar sulayacağına, kalan suya bakarak cihaz üzerinde karar veren kapalı döngülü sulama prototipi. Arduino UNO Q üzerinde, takım arkadaşlarım Aysima Çil ve Hilal Pusa ile geliştiriyoruz.',
     },
     metrics: [
-      { label: { en: 'Category', tr: 'Kategori' }, value: { en: 'AI', tr: 'Yapay Zekâ' } },
+      { label: { en: 'Competition category', tr: 'Yarışma kategorisi' }, value: { en: 'AI', tr: 'Yapay Zekâ' } },
       { label: { en: 'Selection', tr: 'Seçim' }, value: { en: 'Top 100', tr: 'İlk 100' } },
       { label: { en: 'Status', tr: 'Durum' }, value: { en: 'Prototype', tr: 'Prototip' } },
     ],
+    story: {
+      problem: {
+        en: 'Most automatic irrigation waters when the soil drops below a threshold. When water is limited that is not enough: you also have to ask whether what is left in the tank will last until harvest.',
+        tr: 'Otomatik sulama sistemlerinin çoğu, toprak belli bir eşiğin altına inince pompayı çalıştırıyor. Su kısıtlıysa bu yetmiyor; depoda kalan suyun hasada kadar yetip yetmeyeceğini de sormak gerekiyor.',
+      },
+      approach: {
+        en: 'We kept pump safety on the microcontroller, so a crash or a bad decision on the Linux side cannot flood the plants. We also count the water budget in millimetres instead of litres. When the crates we could find turned out smaller than planned, only the area value had to change.',
+        tr: 'Pompa güvenliğini mikrodenetleyicide tuttuk; Linux tarafı çökse ya da yanlış karar verse bile bitkileri su basmasın istedik. Su bütçesini de litreyle değil milimetreyle hesaplıyoruz. Bulabildiğimiz kasalar plandakinden küçük çıkınca yalnızca alan değerini değiştirmemiz yetti.',
+      },
+      outcome: {
+        en: `The sensors are calibrated and the board has logged real measurements. Watering decisions are rule-based for now; the soil moisture forecast model is planned, not built. The hardware fought back: four of our first six moisture sensors were unstable and had to be replaced, and the flow sensors picked up noise from the pumps. ${SUIZ_STATUS.en}`,
+        tr: `Sensörler kalibre edildi, kart gerçek ölçümleri kaydetti. Sulama kararını şimdilik kurallar veriyor; toprak nemi tahmin modeli planda, henüz yok. Donanım epey uğraştırdı: ilk aldığımız altı nem sensörünün dördü kararsız çıktı, yenilerini aldık; akış sensörleri de pompaların parazitini su sandı. ${SUIZ_STATUS.tr}`,
+      },
+    },
     bullets: {
       en: [
-        'Uses the board\'s two processors for separate jobs: the STM32 microcontroller reads sensors, drives the pumps and counts flow, while the Linux side logs measurements, forecasts soil moisture, checks sensors for anomalies and applies the water-budget policy.',
-        'The model never drives the pump directly. It sends requests to a safety supervisor on the microcontroller, which enforces tank level, maximum run time and a minimum interval, and shuts the pump off if the Linux side stops responding.',
-        `Planned A/B experiment on two identical planters (tuned timer vs. Suİz) measuring water used, time in the target moisture range and yield. ${SUIZ_STATUS.en}`,
+        'The board’s two processors do separate jobs: the STM32 microcontroller reads the sensors, drives the pumps and counts flow, while the Linux side stores measurements, leaves out suspect sensors and applies the watering rule and the water budget.',
+        'The Linux side can only request water. The microcontroller checks tank level, maximum run time, the wait between runs and the daily limit, and stops the pump if Linux goes silent or no flow is detected.',
+        'The A/B experiment compares two identical planters, one on a tuned timer and one on Suİz, by water used, time in the target moisture range and yield.',
       ],
       tr: [
-        'Kartın iki işlemcisi ayrı işler için kullanılıyor: STM32 mikrodenetleyici sensörleri okur, pompaları sürer ve akışı sayar; Linux tarafı ölçümleri kaydeder, toprak nemini tahmin eder, sensör anomalilerini denetler ve su bütçesi politikasını uygular.',
-        'Model pompayı doğrudan sürmez. Mikrodenetleyicideki güvenlik denetçisine istek gönderir; denetçi depo seviyesi, azami süre ve bekleme aralığı kurallarını uygular, Linux tarafı yanıt vermezse pompayı kapatır.',
-        `İki özdeş kasada A/B deneyi planlandı (ayarlı zamanlayıcı ve Suİz): verilen su, hedef nem aralığında kalma oranı ve hasat ölçülecek. ${SUIZ_STATUS.tr}`,
+        'Kartın iki işlemcisi ayrı işler yapıyor: STM32 mikrodenetleyici sensörleri okuyor, pompaları sürüyor ve akışı sayıyor; Linux tarafı ölçümleri kaydediyor, şüpheli sensörleri devre dışı bırakıyor, sulama kuralını ve su bütçesini uyguluyor.',
+        'Linux tarafı yalnızca su isteyebiliyor. Mikrodenetleyici depo seviyesine, azami çalışma süresine, iki sulama arasındaki beklemeye ve günlük sınıra bakıyor; Linux susarsa ya da akış görülmezse pompayı durduruyor.',
+        'A/B deneyi, biri ayarlı zamanlayıcıyla diğeri Suİz ile sulanan iki özdeş kasayı karşılaştırıyor: verilen su, hedef nem aralığında kalma süresi ve hasat.',
       ],
     },
+    posts: [
+      'two-ideas-one-accepted',
+      'suiz-plan-vs-balcony-reality',
+      'suiz-arduino-uno-q-bringup-tailscale-bridge',
+      'suiz-bench-testing-mosfet-emi-float-switch',
+      'suiz-flow-sensor-calibration',
+      'suiz-capacitive-moisture-sensor-detective',
+    ],
   },
   {
     id: 'pathguard',
+    image: 'projects/pathguard.jpg',
+    imageAlt: {
+      en: 'Bar chart of PathGuard’s expected test F1 per panel: CFTR 0.7671, Cancer 0.7138, Master 0.6043, PAH 0.5601',
+      tr: 'PathGuard’ın panel başına beklenen test F1 değerleri: CFTR 0.7671, Kanser 0.7138, Master 0.6043, PAH 0.5601',
+    },
     name: 'PathGuard',
     badge: {
-      en: 'TEKNOFEST 2026 AI in Healthcare · Semi-Finalist',
-      tr: 'TEKNOFEST 2026 Sağlıkta Yapay Zeka · Yarı Finalist',
+      en: 'TEKNOFEST 2026 · Semi-Finalist',
+      tr: 'TEKNOFEST 2026 · Yarı Finalist',
     },
     category: 'ml',
     period: { en: 'Apr 2026 – Jun 2026', tr: 'Nisan 2026 – Haziran 2026' },
     repoUrl: 'https://github.com/MEN-INA/pathGuard',
     tech: ['Python', 'LightGBM', 'XGBoost', 'Optuna', 'Scikit-Learn', 'SHAP', 'Isotonic Calibration'],
     summary: {
-      en: 'Machine learning pipeline classifying missense genetic variants as Pathogenic or Benign across four independent clinical panel models (Master, Cancer, PAH, CFTR).',
-      tr: 'Missense genetik varyantları Patojenik veya Benign olarak sınıflandıran, dört bağımsız klinik panel modeli (Master, Cancer, PAH, CFTR) üreten makine öğrenmesi hattı.',
+      en: 'Classifies missense genetic variants as pathogenic or benign with four independent models (Master, Cancer, PAH, CFTR). Built with team MEN-INA for the TEKNOFEST 2026 AI in Healthcare competition.',
+      tr: 'Missense genetik varyantları dört bağımsız modelle (Master, Kanser, PAH, CFTR) patojenik ya da benign olarak sınıflandırıyor. MEN-INA takımıyla TEKNOFEST 2026 Sağlıkta Yapay Zeka yarışması için geliştirdik.',
     },
     metrics: [
-      { label: { en: 'Prelim Evaluation', tr: 'Ön Değerlendirme' }, value: '92 / 100' },
-      { label: { en: 'Master Panel Test F1', tr: 'Master Paneli Test F1' }, value: '0.6043' },
-      { label: { en: 'CFTR / Cancer Test F1', tr: 'CFTR / Kanser Test F1' }, value: '0.7671 / 0.7138' },
-      { label: { en: 'Avg F1 (Baseline → Final)', tr: 'Ortalama F1' }, value: '0.6406 → 0.6613 (+2.07 pp)' },
+      { label: { en: 'Preliminary evaluation', tr: 'Ön değerlendirme' }, value: '92 / 100' },
+      { label: { en: 'Expected test F1, Master', tr: 'Beklenen test F1, Master' }, value: '0.6043' },
+      { label: { en: 'Expected test F1, CFTR / Cancer', tr: 'Beklenen test F1, CFTR / Kanser' }, value: '0.7671 / 0.7138' },
+      {
+        label: { en: 'Average expected F1, baseline → final', tr: 'Ortalama beklenen F1, ilk → son' },
+        value: { en: '0.6406 → 0.6613 (+2.07 pp)', tr: '0.6406 → 0.6613 (+2,07 puan)' },
+      },
     ],
+    story: {
+      problem: {
+        en: 'The competition data was lopsided in opposite directions: about 80% of the training variants were pathogenic, but only about 20% of the test set. A model that looked good in training could easily fall apart on the test data.',
+        tr: 'Yarışma verisinin dengesi iki tarafta tersti: eğitim setinin yaklaşık %80’i patojenikti, test setinin ise yalnızca %20 kadarı. Eğitimde iyi görünen bir model testte kolayca dağılabilirdi.',
+      },
+      approach: {
+        en: 'Our first design fed the Master model’s predictions into the smaller panels. The panels overlapped with the Master training data, so labels leaked and the scores looked better than they were. I separated the models and accepted the lower, honest numbers. I also picked the decision thresholds for the test set’s 20% ratio instead of the training ratio.',
+        tr: 'İlk tasarımda Master modelinin tahminlerini küçük panellere girdi olarak veriyorduk. Paneller Master’ın eğitim verisiyle örtüştüğü için etiket sızıyor, skorlar olduğundan iyi görünüyordu. Modelleri birbirinden ayırdım, düşen ama dürüst skoru kabul ettim. Karar eşiklerini de eğitim setine göre değil, test setindeki %20 orana göre seçtim.',
+      },
+      outcome: {
+        en: 'We scored 92/100 in the preliminary evaluation and reached the semi-final, where we were eliminated. It was our first project, we leaned heavily on AI tools, and past a certain point that was not enough. PAH stayed the weakest panel, with an expected F1 of 0.5601. The F1 values here are our own cross-validation estimates, not competition results.',
+        tr: 'Ön değerlendirmeden 92/100 alıp yarı finale çıktık, orada elendik. İlk projemizdi, yapay zekâ araçlarına çok yaslandık ve bir noktadan sonra bu yetmedi. En zayıf panel 0.5601 beklenen F1 ile PAH oldu. Buradaki F1 değerleri yarışma sonucu değil, çapraz doğrulamadan çıkan kendi tahminlerimiz.',
+      },
+    },
     bullets: {
       en: [
-        'Built the training pipeline (LightGBM + XGBoost tuned with Optuna, 5-fold stratified CV, isotonic probability calibration, and soft-voting vs stacking ensemble selection) and engineered most of the modeling pipeline.',
-        'Implemented custom variant feature encoding, missingness indicator flags, IterativeImputer/median imputation by missing rate, RobustScaler, deduplication, and label-conflict removal with strict data leakage checks.',
-        'Decoupled panel models (Master, Cancer, PAH, CFTR) and calibrated decision thresholds specifically for the 20% pathogenic test prior, achieving deterministic reproducible runs (seed 42).',
+        'Built the training pipeline and most of the modelling: LightGBM and XGBoost tuned with Optuna, 5-fold stratified cross-validation, isotonic calibration on the Master model, and a choice between soft voting and stacking.',
+        'Wrote the preprocessing: variant feature encoding, missingness flags, IterativeImputer or median depending on the missing rate, RobustScaler, and removal of duplicates and records with conflicting labels.',
+        'Fixed every random step to one seed (42), Optuna included, so a full training run can be reproduced; SHAP reports show which features drive the predictions.',
       ],
       tr: [
-        'Optuna ile optimize edilmiş LightGBM + XGBoost, 5-katlı katmanlı çapraz doğrulama, izotonik olasılık kalibrasyonu ve soft-voting/stacking topluluk seçimini içeren eğitim ve modelleme hattını kurdum.',
-        'Özel varyant özellik kodlayıcı, eksiklik bayrakları, eksiklik oranına göre IterativeImputer/medyan atama, RobustScaler ve veri sızıntısı kontrolüyle tekilleştirme adımlarını geliştirdim.',
-        'Panel modellerini (Master, Cancer, PAH, CFTR) ayrıştırıp %20 patojenik test öncülüne göre eşik seçimi yaparak tekrarlanabilir (seed 42) sonuçlar elde ettim.',
+        'Eğitim hattını ve modellemenin büyük kısmını kurdum: Optuna ile ayarlanan LightGBM ve XGBoost, 5 katlı katmanlı çapraz doğrulama, Master modelinde izotonik kalibrasyon, soft voting ile stacking arasında seçim.',
+        'Ön işlemeyi yazdım: varyant özelliklerinin kodlanması, eksiklik bayrakları, eksiklik oranına göre IterativeImputer ya da medyan, RobustScaler, tekrarlanan ve etiketi çelişen kayıtların ayıklanması.',
+        'Optuna dahil bütün rastgele adımları tek seed’e (42) bağladım, eğitim baştan sona aynı sonuçla tekrarlanabiliyor. SHAP raporları da tahminlerde hangi özelliklerin etkili olduğunu gösteriyor.',
       ],
     },
     agentNote: {
-      en: 'Maintained structured agent rules (CLAUDE.md) enforcing document hierarchy, target metric constraints, and changelog standards across sessions.',
-      tr: 'Oturumlar arası doküman önceliği, hedef metrik ve değişiklik kaydı kurallarını koruyan CLAUDE.md yapısıyla yönettim.',
+      en: 'I kept the competition rules and modelling decisions in one CLAUDE.md file, so every session with the AI tool started from the same constraints.',
+      tr: 'Yarışma kurallarını ve model kararlarını tek bir CLAUDE.md dosyasında tuttum; yapay zekâ aracıyla her oturum aynı kısıtlarla başladı.',
     },
+    posts: ['ai-on-a-first-project'],
   },
   {
     id: 'servis-agi',
+    image: 'projects/servis-agi.jpg',
+    imageAlt: {
+      en: 'Three Servis Ağı screens with sample data: my requests, incoming offers and the driver’s job list',
+      tr: 'Servis Ağı’nın örnek verili üç ekranı: taleplerim, gelen teklifler ve servisçinin iş listesi',
+    },
     name: 'Servis Ağı',
     badge: {
-      en: 'Full-Stack Marketplace · Web & Android Live Test',
-      tr: 'Full-Stack Pazaryeri · Web & Android Test Yayını',
+      en: 'Live on Google Play & App Store',
+      tr: 'Google Play ve App Store’da yayında',
     },
     category: 'web',
-    period: { en: 'Oct 2026', tr: 'Ekim 2026' },
+    period: { en: 'Oct 2026 – Present', tr: 'Ekim 2026 – Devam ediyor' },
     repoUrl: 'https://github.com/suleyman-kara/servis-agi-app',
+    liveUrl: 'https://servisagi.app',
+    liveLabel: 'servisagi.app',
+    links: [
+      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.servisagi.app' },
+      { label: 'App Store', url: 'https://apps.apple.com/tr/app/servis-a%C4%9F%C4%B1/id6837964022' },
+    ],
     tech: ['Expo / React Native', 'React', 'Vite', 'Tailwind CSS', 'Supabase', 'PostgreSQL RLS', 'Cloudflare Pages', 'GitHub Actions'],
     summary: {
-      en: 'Shuttle service marketplace in Istanbul connecting passengers looking for school, staff, and one-time transport with drivers submitting sealed monthly price offers.',
-      tr: 'İstanbul’da okul, personel ve tek seferlik servis arayanlarla kapalı zarf aylık fiyat teklifi veren sürücüleri buluşturan pazaryeri uygulaması.',
+      en: 'Connects people in Istanbul who need a school, staff or one-time shuttle with drivers. You post a request, drivers send sealed price offers, and you pick one. On iOS, Android and the web.',
+      tr: 'İstanbul’da okul, personel ya da tek seferlik servis arayanları servisçilerle buluşturuyor. Talebini yazıyorsun, servisçiler kapalı fiyat teklifi veriyor, sana uyanı seçiyorsun. iOS, Android ve web’de.',
     },
     metrics: [
-      { label: { en: 'Platforms', tr: 'Platformlar' }, value: 'Android APK + Web' },
+      { label: { en: 'Platforms', tr: 'Platformlar' }, value: 'iOS · Android · Web' },
       { label: { en: 'Business Logic', tr: 'İş Kuralları' }, value: 'DB Triggers & RLS' },
-      { label: { en: 'Deployment', tr: 'Dağıtım' }, value: 'Cloudflare Pages' },
+      { label: { en: 'Releases', tr: 'Sürümler' }, value: 'GitHub Actions + EAS' },
     ],
+    story: {
+      problem: {
+        en: 'Someone looking for a shuttle should be able to describe the route once and compare prices in one place, and a driver should see the open requests in the districts they work in. Neither side should have to hand out their phone number to do it.',
+        tr: 'Servis arayan güzergâhını bir kez yazıp fiyatları tek yerde karşılaştırabilmeli, servisçi de çalıştığı ilçelerdeki açık talepleri görebilmeliydi. Bunun için iki tarafın da telefon numarasını ortaya dökmesi gerekmemeliydi.',
+      },
+      approach: {
+        en: 'The mobile apps and the web panel share one backend, so the business rules live in the database instead of being written again in every client. No screen can skip a rule by mistake. Offers are sealed: drivers cannot see each other’s price, and the phone number is shared only with the driver you choose.',
+        tr: 'Mobil uygulama ve web paneli aynı arka ucu kullanıyor. Bu yüzden iş kuralları her istemcide yeniden yazılmıyor, veritabanında duruyor; hiçbir ekran bir kuralı yanlışlıkla atlayamıyor. Teklifler kapalı: servisçiler birbirinin fiyatını görmüyor, telefon numarası da yalnızca seçtiğin servisçiyle paylaşılıyor.',
+      },
+      outcome: {
+        en: 'It is live on the web, and in Türkiye on Google Play and the App Store. The test APKs from before the store release are retired. Not every early decision survived: vehicle approval used to ask for insurance and inspection papers too, now the registration is enough. The source code is closed, so the GitHub repo is only the product page.',
+        tr: 'Web’de, Türkiye’de de Google Play ve App Store’da yayında. Mağaza öncesi test APK’ları emekli oldu. İlk kararların hepsi kalmadı: araç onayı için önceleri sigorta ve muayene belgesi de isteniyordu, şimdi ruhsat yetiyor. Kaynak kod kapalı, GitHub’daki repo yalnızca tanıtım sayfası.',
+      },
+    },
     bullets: {
       en: [
-        'Enforced core business rules directly inside the database (PostgreSQL constraints, triggers, atomic functions, and Row-Level Security) with client apps acting as thin callers; expired driver documents automatically remove vehicles from bidding.',
-        'Added real-time bid and status updates via Supabase Realtime, an admin document review dashboard, and KVKK-compliant consent and account deletion flows.',
-        'Automated testing and delivery with GitHub Actions: database rule tests, E2E scenarios, Vitest and Jest suites, automatic Cloudflare Pages deployment, DB migrations, and signed APK builds.',
+        'Rules are PostgreSQL constraints, triggers, atomic functions and row-level security. A vehicle, for example, cannot bid until its documents are approved.',
+        'New offers and requests arrive live through Supabase Realtime. Matched users can message and rate each other, documents are reviewed in an admin panel, and there are flows for the KVKK privacy notice, explicit consent and account deletion.',
+        'GitHub Actions runs database rule tests, end-to-end scenarios, Vitest and Jest on changes. Merging deploys the web apps and database migrations; store builds come from the same place (Google Play bundle, iOS through EAS).',
       ],
       tr: [
-        'İş kurallarını doğrudan veritabanına (kısıtlar, tetikleyiciler, atomik fonksiyonlar, satır düzeyi güvenlik / RLS) taşıdım; süresi dolan belgeler aracı otomatik olarak teklif vermekten düşürür.',
-        'Supabase Realtime ile gerçek zamanlı güncellemeler, belge inceleme ve yönetici paneli ile KVKK uyumlu açık rıza ve hesap silme akışlarını ekledim.',
-        'GitHub Actions ile veritabanı kural testleri, uçtan uca (E2E) senaryolar, Vitest/Jest testleri, otomatik Cloudflare Pages yayını, DB migration ve imzalı APK derlemelerini otomatikleştirdim.',
-      ],
-    },
-  },
-  {
-    id: 'shock-convert',
-    image: 'projects/shock-convert.jpg',
-    name: 'Shock Convert',
-    badge: {
-      en: 'Windows Native Utility · Rust Workspace',
-      tr: 'Windows Masaüstü Aracı · Rust Workspace',
-    },
-    category: 'systems',
-    period: { en: 'Oct 2026', tr: 'Ekim 2026' },
-    repoUrl: 'https://github.com/suleyman-kara/shock-convert',
-    liveUrl: 'https://shockconvert.suleymankara.com',
-    liveLabel: 'shockconvert.suleymankara.com',
-    tech: ['Rust', 'Windows Shell Integration', 'Parallel Processing', 'GitHub Actions', 'Semantic Release'],
-    summary: {
-      en: 'Fast, lightweight Windows image conversion tool (PNG, JPG, WebP, BMP, GIF, TIFF, ICO) integrated directly into the File Explorer right-click context menu.',
-      tr: 'Dosya Gezgini sağ tık menüsünden görüntüleri (PNG, JPG, WebP, BMP, GIF, TIFF, ICO) hızla dönüştüren küçük ve hızlı Windows aracı.',
-    },
-    metrics: [
-      { label: { en: 'Formats', tr: 'Format Desteği' }, value: { en: '7 Image Formats', tr: '7 Görüntü Formatı' } },
-      { label: { en: 'Architecture', tr: 'Mimari' }, value: 'Core Lib + CLI Crates' },
-      { label: { en: 'CI Workflows', tr: 'CI İş Akışları' }, value: { en: '4 Automated Pipelines', tr: '4 Otomatik İş Akışı' } },
-    ],
-    bullets: {
-      en: [
-        'Engineered custom conversion presets, parallel batch conversion, a no-admin installer, and an extensible plugin system structured as a Rust workspace (core library and CLI crates) with unit tests.',
-        'Automated release engineering with 4 GitHub Actions workflows: every pull request publishes a pre-release installer artifact for testing, merging to main triggers a label-driven semantic-versioned release, and updates the download site on GitHub Pages.',
-        'Developed with AI coding assistance (Claude Code) while leading system architecture, crate boundaries, and code review.',
-      ],
-      tr: [
-        'Özel dönüştürme ön ayarları, paralel toplu dönüştürme, yönetici izni gerektirmeyen kurulum ve eklenti sistemini Rust workspace (çekirdek kütüphane ve CLI crate’leri) olarak birim testleriyle geliştirdim.',
-        'GitHub Actions ile sürüm süreçlerini otomatikleştirdim: her PR test için bir ön-sürüm kurulum dosyası yayınlar, main dalına birleştirme PR etiketlerine göre semantik sürüm oluşturur ve indirme sitesini günceller.',
-        'Mimari kararları, crate sınırlarını ve kod incelemesini ben yürüterek Claude Code desteğiyle tamamladım.',
+        'Kurallar PostgreSQL kısıtları, tetikleyiciler, atomik fonksiyonlar ve satır düzeyi güvenlikle (RLS) işliyor. Örneğin belgeleri onaylanmayan araç teklif veremiyor.',
+        'Yeni teklif ve talepler Supabase Realtime ile canlı geliyor. Eşleşenler yazışıp birbirini puanlayabiliyor, belgeler yönetici panelinde inceleniyor; KVKK aydınlatma metni, açık rıza ve hesap silme akışları da var.',
+        'GitHub Actions değişikliklerde veritabanı kural testlerini, uçtan uca senaryoları, Vitest ve Jest testlerini çalıştırıyor. Birleştirince web ve veritabanı migration’ları yayına çıkıyor; mağaza derlemeleri de oradan alınıyor (Google Play paketi, EAS ile iOS).',
       ],
     },
   },
   {
     id: 'dersim-hazir',
+    image: 'projects/dersim-hazir.jpg',
+    imageAlt: {
+      en: 'DersimHazır’s start screen: topic, narrative style and depth settings',
+      tr: 'DersimHazır’ın açılış ekranı: konu, anlatım tarzı ve derinlik ayarları',
+    },
     name: 'DersimHazır',
     badge: {
-      en: '3rd Place · GenAI Idea-to-Product Hackathon',
-      tr: '3.’lük Ödülü · GenAI Fikirden Ürüne Maratonu',
+      en: '3rd Place · GenAI Hackathon 2025',
+      tr: '3.’lük · GenAI Fikirden Ürüne 2025',
     },
     category: 'web',
     period: { en: 'Dec 2025', tr: 'Aralık 2025' },
     repoUrl: 'https://github.com/suleyman-kara/dersimHazir',
+    liveUrl: 'https://suleyman-kara.github.io/dersimHazir/',
+    liveLabel: 'suleyman-kara.github.io/dersimHazir',
     tech: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Google GenAI SDK (Gemini)'],
     summary: {
-      en: 'AI-powered study material generation web application built with Astra Team using React 19 and Google Gemini.',
-      tr: 'Astra Takımı ile React 19 ve Google Gemini (GenAI SDK) kullanılarak geliştirilen yapay zeka destekli çalışma materyali üretme uygulaması.',
+      en: 'Type a topic and it writes study notes with Google Gemini, at the length and in the tone you choose. Built with Astra Team at the GenAI Idea-to-Product hackathon.',
+      tr: 'Konuyu yazıyorsun, seçtiğin uzunlukta ve anlatımla Google Gemini’ye ders notu hazırlatıyor. Astra Takımı ile GenAI Fikirden Ürüne Maratonu’nda geliştirdik.',
     },
     metrics: [
       { label: { en: 'Hackathon Rank', tr: 'Yarışma Derecesi' }, value: { en: '3rd Place', tr: '3.’lük' } },
       { label: { en: 'AI Engine', tr: 'Yapay Zekâ' }, value: 'Google Gemini SDK' },
     ],
+    story: {
+      problem: {
+        en: 'We had the two days of the hackathon to turn an idea into something that works. Ours was study material that adapts to the student: the same topic told as a story, as a plain lesson or in academic language.',
+        tr: 'Maratonun iki gününde bir fikri çalışan bir şeye çevirmemiz gerekiyordu. Bizimki öğrenciye uyan ders notuydu: aynı konu masal gibi, düz anlatımla ya da akademik dille.',
+      },
+      approach: {
+        en: 'We ask Gemini for structured data instead of one long text, so the app can treat each section on its own, add images to it and put a quiz at the end of the topic. The public version has no backend: you enter your own Gemini key, and it is stored only in your browser.',
+        tr: 'Gemini’den tek parça uzun bir metin yerine yapılandırılmış veri istiyoruz; böylece uygulama her bölümü ayrı ele alıp görsel ekleyebiliyor, konunun sonuna da test koyabiliyor. Yayındaki sürümün arka ucu yok: kendi Gemini anahtarını giriyorsun, anahtar yalnızca tarayıcında saklanıyor.',
+      },
+      outcome: {
+        en: 'We finished third. Afterwards I added the depth setting and the quiz mode, removed the user and streak tracking, and put it on GitHub Pages. The catch is that key: without your own Gemini API key you can look around the live page but not generate anything.',
+        tr: 'Üçüncü olduk. Sonrasında derinlik ayarını ve sınav modunu ekledim, kullanıcı ve seri takibini çıkardım, uygulamayı GitHub Pages’e koydum. Zayıf yanı da o anahtar: kendi Gemini API anahtarın yoksa canlı sayfayı gezebiliyorsun ama not üretemiyorsun.',
+      },
+    },
     bullets: {
       en: [
-        'Built an interactive study workspace featuring adjustable note length and narrative tone, automatic concept image generation, podcast audio mode, and interactive quizzes.',
-        'Awarded 3rd place at the Çukurova University "Fikirden Ürüne" (GenAI Idea-to-Product) Hackathon in December 2025.',
+        'Three narrative tones and three levels of depth, with optional images generated for each section.',
+        'Podcast mode writes a script from the notes and turns it into audio; the quiz mode adds 5, 10 or 20 questions.',
       ],
       tr: [
-        'Ayarlanabilir not uzunluğu ve anlatım tonu, otomatik görsel üretimi, podcast modu ve interaktif sınav özelliklerine sahip çalışma platformu geliştirdim.',
-        'Aralık 2025’te Çukurova Üniversitesi "Fikirden Ürüne" (GenAI Idea-to-Product) Maratonu’nda 3.’lük derecesi kazandık.',
+        'Üç anlatım tarzı ve üç derinlik seviyesi var; istersen bölümlere görsel de üretiliyor.',
+        'Podcast modu notlardan bir metin yazıp sese çeviriyor, sınav modu 5, 10 ya da 20 soru ekliyor.',
       ],
     },
   },
   {
     id: 'retail-sales-forecasting',
+    image: 'projects/retail-sales-forecasting.jpg',
+    imageAlt: {
+      en: 'Chart from the app comparing actual sales with the predictions of four feature sets',
+      tr: 'Uygulamadan bir grafik: gerçek satışlar ve dört özellik setinin tahminleri',
+    },
     name: 'Retail Sales Forecasting App',
     badge: {
       en: 'Dataset-Agnostic ML Web App',
@@ -475,36 +550,59 @@ export const PROJECTS: ProjectItem[] = [
     category: 'ml',
     period: { en: 'Jun 2026 – Jul 2026', tr: 'Haziran 2026 – Temmuz 2026' },
     repoUrl: 'https://github.com/suleyman-kara/retail-sales-forecasting',
+    liveUrl: 'https://retail-sales-forecasting-sk.streamlit.app/',
+    liveLabel: 'retail-sales-forecasting-sk.streamlit.app',
     tech: ['Python', 'Streamlit', 'XGBoost', 'Scikit-Optimize', 'Pandas', 'NumPy'],
     summary: {
-      en: 'Interactive Streamlit forecasting platform executing automated lag engineering, feature selection (MRMR/RFE/SFS), and Bayesian hyperparameter tuning on any uploaded time-series dataset.',
-      tr: 'Yüklenen herhangi bir zaman serisi veri seti üzerinde otomatik gecikme (lag) üretimi, özellik seçimi (MRMR/RFE/SFS) ve Bayesian hiperparametre optimizasyonu çalıştıran Streamlit uygulaması.',
+      en: 'Upload a sales dataset, pick the target column, and it builds the features, compares feature selection methods and trains XGBoost models. The Streamlit app that came out of my internship at EFA.',
+      tr: 'Satış verini yüklüyorsun, hedef sütunu seçiyorsun; özellikleri üretiyor, özellik seçme yöntemlerini karşılaştırıyor ve XGBoost modellerini eğitiyor. EFA’daki stajımdan çıkan Streamlit uygulaması.',
+    },
+    story: {
+      problem: {
+        en: 'My internship work started as a notebook written for one dataset, Walmart’s weekly sales. Trying another dataset meant going back into the code.',
+        tr: 'Staj çalışmam tek bir veri seti, Walmart’ın haftalık satışları için yazılmış bir notebook’tu. Başka bir veri denemek için koda geri dönmek gerekiyordu.',
+      },
+      approach: {
+        en: 'I turned the notebook into an app where every step is a setting. Because it has to accept any data, I rank the models by MAE instead of MAPE: when an actual value is 0, scikit-learn divides by a tiny number, and a 29% error showed up as 5.6e+18%.',
+        tr: 'Notebook’u her adımı ayarlanabilen bir uygulamaya çevirdim. Her veriyi kabul etmesi gerektiği için modelleri MAPE ile değil MAE ile sıralıyorum: gerçek değer 0 olunca scikit-learn çok küçük bir sayıya bölüyor ve %29’luk hata %5.6e+18 görünüyordu.',
+      },
+      outcome: {
+        en: 'It runs on Streamlit Cloud and the repo includes sample data to try. The known limits are in the README. The two main ones: the best model is chosen on the test set, so its scores are optimistic, and the cross-validation used in tuning does not respect time order.',
+        tr: 'Streamlit Cloud’da çalışıyor, denemek için repoda örnek veri var. Bildiğim eksikleri README’ye yazdım, en önemli ikisi şunlar: en iyi model test setine bakılarak seçildiği için skorlar iyimser, ayar aramasındaki çapraz doğrulama da zaman sırasını gözetmiyor.',
+      },
     },
     bullets: {
       en: [
-        'Engineered calendar and lag features (Lag 1, Lag 52) with leakage-safe train/test concatenation and visual RMSE, MAE, and MAPE comparison charts.',
-        'Documented architectural trade-offs and resolved zero-target MAPE distortion by ranking candidate models via MAE.',
+        'Builds calendar and lag features (Lag 1, Lag 52) on the joined train and test data, so the lags do not restart at zero in the test set.',
+        'Compares MRMR, RFE and SFS at different feature counts against a baseline that uses every feature, with RMSE, MAE and MAPE tables and charts against the actual values.',
+        'The winning model can be tuned with Grid Search or Bayesian Optimization; both use the same scoring, so their results are comparable.',
       ],
       tr: [
-        'Veri sızıntısını önleyen train/test birleştirme mimarisiyle takvim ve gecikme özellikleri (Lag 1, Lag 52) ürettim; gerçek değerlere karşı RMSE, MAE ve MAPE grafiklerini raporladım.',
-        'Sıfır değerli hedeflerdeki MAPE sapmasını çözerek modelleri MAE bazlı sıraladım ve tasarım kararlarını dokümante ettim.',
+        'Takvim ve gecikme özelliklerini (Lag 1, Lag 52) birleştirilmiş eğitim ve test verisi üzerinde üretiyor; böylece gecikmeler test setinde sıfırdan başlamıyor.',
+        'MRMR, RFE ve SFS’yi farklı özellik sayılarında, bütün özellikleri kullanan bir temel modelle karşılaştırıyor; RMSE, MAE ve MAPE tablolarını ve gerçek değerlere karşı grafikleri gösteriyor.',
+        'Kazanan model Grid Search ya da Bayesian Optimization ile ayarlanabiliyor; ikisi de aynı ölçütü kullandığı için sonuçları karşılaştırılabiliyor.',
       ],
     },
   },
   {
     id: 'sks-bot',
+    image: 'projects/sks-bot.jpg',
+    imageAlt: {
+      en: 'The notification email the bot sends, with a sample announcement',
+      tr: 'Botun gönderdiği bildirim e-postası, örnek bir ilanla',
+    },
     name: 'Çukurova SKS Notification Bot',
     badge: {
-      en: 'Serverless Automation · GitHub Actions',
-      tr: 'Sunucusuz Otomasyon · GitHub Actions',
+      en: 'Serverless · GitHub Actions',
+      tr: 'Sunucusuz · GitHub Actions',
     },
     category: 'systems',
     period: { en: 'Aug 2026 – Oct 2026', tr: 'Ağustos 2026 – Ekim 2026' },
     repoUrl: 'https://github.com/suleyman-kara/cu-sks-takip',
     tech: ['Python', 'GitHub Actions Cron', 'HTML Email Automation', 'Diff Detection'],
     summary: {
-      en: 'Serverless monitoring bot that checks Çukurova University part-time student job and exam announcements every morning and dispatches HTML alerts only on state changes.',
-      tr: 'Çukurova Üniversitesi kısmi zamanlı öğrenci iş ve sınav duyurularını her sabah GitHub Actions üzerinde kontrol eden ve yalnızca değişiklik olduğunda HTML bildirim e-postası gönderen sunucusuz bot.',
+      en: 'A serverless bot I set up to check Çukurova University’s part-time student job and exam announcements every morning and send an HTML email only when something has changed.',
+      tr: 'Çukurova Üniversitesi’nin kısmi zamanlı öğrenci iş ve sınav duyurularını her sabah kontrol etsin, yalnızca değişiklik olduğunda HTML e-posta göndersin diye kurduğum sunucusuz bot.',
     },
     bullets: {
       en: [
@@ -524,7 +622,7 @@ export const PROJECTS: ProjectItem[] = [
       tr: 'Site ve Apartman Yönetim Uygulaması',
     },
     category: 'web',
-    period: { en: '2026', tr: '2026' },
+    period: { en: 'Dec 2025 – Mar 2026', tr: 'Aralık 2025 – Mart 2026' },
     repoUrl: 'https://github.com/suleyman-kara/ras-template',
     liveUrl: 'https://ras-template.web.app',
     liveLabel: 'ras-template.web.app',
@@ -536,16 +634,21 @@ export const PROJECTS: ProjectItem[] = [
     bullets: {
       en: [
         'Implemented apartment and resident management, debt tracking, Excel export, and a mobile-responsive interface backed by Firebase Authentication and Firestore.',
-        'Authored an architectural retrospective analyzing the limitations of unframeworked DOM manipulation and client-side Firebase rules, establishing schema-first modern framework standards for subsequent projects.',
+        'Wrote down what went wrong in the README: managing the whole interface in plain JavaScript without a framework, and calling the database straight from the client, made the code hard to maintain.',
       ],
       tr: [
         'Firebase Authentication ve Firestore altyapısıyla daire/sakin yönetimi, borç takibi, Excel raporlama ve mobil uyumlu arayüz geliştirdim.',
-        'Framework kullanmadan DOM yönetiminin ve istemci taraflı kuralların sınırlarını analiz eden kapsamlı bir mimari retrospektif hazırladım.',
+        'Neyin yanlış gittiğini README’ye yazdım: bütün arayüzü framework olmadan düz JavaScript ile yönetmek ve veritabanını doğrudan istemciden çağırmak kodun bakımını zorlaştırdı.',
       ],
     },
   },
   {
     id: 'cli-template',
+    image: 'projects/cli-template.jpg',
+    imageAlt: {
+      en: 'Terminal session: switching to admin mode, setting a password and listing the commands',
+      tr: 'Terminal oturumu: yönetici moduna geçiş, parola belirleme ve komut listesi',
+    },
     name: 'CLI Template (C++17)',
     badge: {
       en: 'Modular Command-Line Framework',
@@ -557,7 +660,7 @@ export const PROJECTS: ProjectItem[] = [
     tech: ['C++17', 'CMake', 'OpenSSL'],
     summary: {
       en: 'Extensible command-line application template in C++17 featuring OpenSSL-based password hashing and role-based interactive command execution.',
-      tr: 'OpenSSL tabanlı parola doğrulama ve modüler mimariye sahip genişletilebilir C++17 komut satırı uygulaması şablonu.',
+      tr: 'OpenSSL ile parola hash’leyen, kullanıcı ve yönetici modları olan, genişletilebilir C++17 komut satırı uygulaması şablonu.',
     },
     bullets: {
       en: [
@@ -568,39 +671,161 @@ export const PROJECTS: ProjectItem[] = [
       ],
     },
   },
+  {
+    id: 'shock-convert',
+    paused: true,
+    image: 'projects/shock-convert-v2.jpg',
+    name: 'Shock Convert',
+    badge: {
+      en: 'Open Source · Windows · Rust',
+      tr: 'Açık Kaynak · Windows · Rust',
+    },
+    category: 'systems',
+    period: { en: 'Oct 2026 – Dec 2026', tr: 'Ekim 2026 – Aralık 2026' },
+    repoUrl: 'https://github.com/suleyman-kara/shock-convert',
+    liveUrl: 'https://shockconvert.suleymankara.com',
+    liveLabel: 'shockconvert.suleymankara.com',
+    tech: ['Rust', 'Windows Shell Integration', 'Parallel Processing', 'Inno Setup', 'GitHub Actions'],
+    summary: {
+      en: 'Converts images (PNG, JPG, WebP, BMP, GIF, TIFF, ICO) and merges PDFs from the File Explorer right-click menu. A small Windows tool; your files never leave the computer.',
+      tr: 'Dosya Gezgini’nin sağ tık menüsünden görüntüleri (PNG, JPG, WebP, BMP, GIF, TIFF, ICO) dönüştürüyor, PDF’leri birleştiriyor. Küçük bir Windows aracı; dosyalar bilgisayardan çıkmıyor.',
+    },
+    metrics: [
+      { label: { en: 'Formats', tr: 'Format Desteği' }, value: { en: '7 Image Formats', tr: '7 Görüntü Formatı' } },
+      { label: { en: 'Latest release', tr: 'Son sürüm' }, value: { en: '1.0.0 (Dec 2026)', tr: '1.0.0 (Aralık 2026)' } },
+      { label: { en: 'CI Workflows', tr: 'CI İş Akışları' }, value: { en: '4 Automated Pipelines', tr: '4 Otomatik İş Akışı' } },
+    ],
+    story: {
+      problem: {
+        en: 'I was running the product side of an e-commerce business, and the panel we used accepted only JPEG. Most images came as PNG or WebP, so I was converting files every day. Online converters were quick, but I did not want to upload the files.',
+        tr: 'Bir e-ticaret işinin ürün tarafını yönetiyordum ve kullandığımız panel yalnızca JPEG kabul ediyordu. Görsellerin çoğu PNG ya da WebP geldiği için her gün dosya dönüştürüyordum. Çevrimiçi dönüştürücüler hızlıydı ama dosyaları internete yüklemek istemiyordum.',
+      },
+      approach: {
+        en: 'I put the tool where the file already is, in the right-click menu, and kept all the work on the computer. It never overwrites an existing file. Output is written under a temporary name and renamed when it is done, so an interrupted conversion does not leave a broken file that looks finished.',
+        tr: 'Aracı dosyanın zaten durduğu yere, sağ tık menüsüne koydum ve bütün işi bilgisayarda tuttum. Var olan dosyanın üzerine hiç yazmıyor. Çıktıyı önce geçici bir adla yazıp bitince asıl adına taşıyor; yarıda kesilen bir dönüşüm sağlam görünen bozuk bir dosya bırakmıyor.',
+      },
+      outcome: {
+        en: 'Version 1.0.0 is out, and I have used it in my own work. Early versions also handled audio, video and Office files. I removed all of that, went back to images, and added PDF merging in 1.0. It still has limits: encrypted PDFs are not supported, and only the first frame of an animated GIF is converted.',
+        tr: '1.0.0 yayında, kendi işimde de kullandım. İlk sürümler ses, video ve Office dosyalarıyla da uğraşıyordu. Hepsini çıkarıp görüntülere döndüm, 1.0’da PDF birleştirmeyi ekledim. Sınırları da var: şifreli PDF’leri desteklemiyor, hareketli GIF’in yalnızca ilk karesini dönüştürüyor.',
+      },
+    },
+    bullets: {
+      en: [
+        'Custom presets, parallel batch conversion, a no-admin installer and a plugin system, built as a Rust workspace (core library and CLI crates) with unit tests.',
+        'PDF merging keeps bookmarks and editable form fields. The merged file is unsigned, so signed originals can be attached to it for separate verification.',
+        'Four GitHub Actions workflows handle releases: every pull request gets a pre-release installer to test, merging to main publishes a version based on the PR’s labels, and the download site is updated.',
+        'Developed with AI coding assistance (Claude Code) while leading system architecture, crate boundaries, and code review.',
+      ],
+      tr: [
+        'Özel ön ayarlar, paralel toplu dönüştürme, yönetici izni istemeyen kurulum ve eklenti sistemi var. Rust workspace olarak (çekirdek kütüphane ve CLI crate’leri) birim testleriyle geliştirdim.',
+        'PDF birleştirme yer imlerini ve düzenlenebilir form alanlarını koruyor. Birleşen dosya imzasız olduğu için imzalı asıllar ayrıca doğrulanabilsin diye içine eklenebiliyor.',
+        'Sürümleri dört GitHub Actions iş akışı çıkarıyor: her PR için denenecek bir ön sürüm kurulumu hazırlanıyor, main’e birleşince PR etiketine göre yeni sürüm yayımlanıyor ve indirme sitesi güncelleniyor.',
+        'Mimari kararları, crate sınırlarını ve kod incelemesini ben yürüterek Claude Code desteğiyle tamamladım.',
+      ],
+    },
+    posts: ['why-shock-convert-exists'],
+  },
+  {
+    id: 'capone',
+    paused: true,
+    image: 'projects/capone.jpg',
+    imageAlt: {
+      en: 'Capone’s live tab with the stream and camera controls',
+      tr: 'Capone’un canlı sekmesi: yayın ve kamera düğmeleri',
+    },
+    name: 'Capone',
+    badge: {
+      en: 'Open Source · Windows · Tauri + Rust',
+      tr: 'Açık Kaynak · Windows · Tauri + Rust',
+    },
+    category: 'systems',
+    period: { en: 'Dec 2026', tr: 'Aralık 2026' },
+    repoUrl: 'https://github.com/suleyman-kara/capone',
+    tech: ['Rust', 'Tauri 2', 'JavaScript · WebCodecs', 'ADB', 'scrcpy', 'GitHub Actions'],
+    summary: {
+      en: 'Turns an Android phone on a stand into a camera you run from Windows: watch the frame live over USB or Wi-Fi, start recording with the space bar and copy the clips to your PC.',
+      tr: 'Standdaki Android telefonu Windows’tan yönetilen bir kameraya çeviriyor: kadrajı USB ya da Wi-Fi üzerinden canlı izle, boşluk tuşuyla kaydı başlat, çekimleri bilgisayarına aktar.',
+    },
+    metrics: [
+      { label: { en: 'Latest release', tr: 'Son sürüm' }, value: '0.2.0' },
+      { label: { en: 'Connection', tr: 'Bağlantı' }, value: 'USB / Wi-Fi' },
+      { label: { en: 'App on the phone', tr: 'Telefona uygulama' }, value: { en: 'Not needed', tr: 'Gerekmiyor' } },
+    ],
+    story: {
+      problem: {
+        en: 'While filming us wiring up Suİz, I kept reaching for the phone on the stand to check the frame and to start and stop recording.',
+        tr: 'Suİz çekimlerinde devre kurarken kadrajı kontrol etmek, kaydı başlatıp durdurmak için sürekli standdaki telefona uzanıyordum.',
+      },
+      approach: {
+        en: 'It started as a small live-view page on a Node server. I moved everything into one Tauri and Rust executable, so there is no server or browser tab to manage. It talks to the phone through ADB and the scrcpy server it carries inside, which means nothing has to be installed on the phone.',
+        tr: 'İlk hali bir Node sunucusunda çalışan küçük bir canlı izleme sayfasıydı. Sunucu ve tarayıcı sekmesiyle uğraşmamak için hepsini tek bir Tauri ve Rust uygulamasına taşıdım. Telefonla, içinde taşıdığı ADB ve scrcpy sunucusu üzerinden konuşuyor; telefona uygulama kurmak gerekmiyor.',
+      },
+      outcome: {
+        en: 'It is open source under the MIT licence, in Turkish and English. I built it for one phone, the Galaxy A42 5G: the video button is a tap at a calculated point, so on a phone with a different camera layout you may have to tap the video tab in the live view yourself. The exe is unsigned, so Windows SmartScreen may show a warning.',
+        tr: 'MIT lisansıyla açık kaynak, Türkçe ve İngilizce. Tek bir telefon için, Galaxy A42 5G için geliştirdim: video düğmesi ekranda hesaplanan bir noktaya dokunuyor, kamera düzeni farklı bir telefonda video sekmesine canlı görüntüden kendin tıklaman gerekebilir. Exe imzasız olduğu için Windows SmartScreen uyarı gösterebilir.',
+      },
+    },
+    bullets: {
+      en: [
+        'The phone’s H.264 stream is decoded in the app window with WebCodecs. Clicking the image taps the phone, and the preview can move to a separate always-on-top window.',
+        'New recordings are copied into folders by day. Before deleting anything from the phone, Capone asks and checks again that the PC copy has the same file size.',
+        'It tracks battery temperature and free space while recording, with warnings at 40 °C and 43 °C.',
+        'The bundled tools are pinned by version and SHA-256. GitHub Actions checks formatting, Clippy and tests, and publishes the exe with checksums when a version tag is pushed.',
+      ],
+      tr: [
+        'Telefondan gelen H.264 görüntü uygulama penceresinde WebCodecs ile çözülüyor. Görüntüye tıklayınca telefona dokunmuş oluyorsun; önizleme her zaman üstte duran ayrı bir pencereye taşınabiliyor.',
+        'Yeni kayıtlar günlere ayrılmış klasörlere kopyalanıyor. Capone telefondan bir şey silmeden önce onay istiyor ve PC’deki kopyanın boyutunu yeniden kontrol ediyor.',
+        'Kayıt sırasında pil sıcaklığını ve boş alanı izliyor, 40 °C ve 43 °C’de uyarı veriyor.',
+        'İçindeki araçların sürümü ve SHA-256 değeri sabit. GitHub Actions biçimi, Clippy uyarılarını ve testleri denetliyor; sürüm etiketi gönderilince exe’yi sağlama toplamlarıyla yayımlıyor.',
+      ],
+    },
+  },
 ];
 
-export const MINI_PROJECTS = [
+export const MINI_PROJECTS: MiniProject[] = [
   {
-    name: 'Album (FotoAlbüm Studio)',
+    name: 'FotoAlbüm Studio',
     tech: 'Canvas API · WebP · Static Web',
+    url: 'https://suleyman-kara.github.io/album/',
     desc: {
-      en: 'Client-side digital A4 photo album builder with 4 themes and a collage engine; resizes images to 1080p WebP in-browser with zero server uploads and exports to PDF/print.',
-      tr: 'Fotoğrafları sunucuya yüklemeden tarayıcı içinde (Canvas API) 1080p WebP formatına dönüştürüp 4 tema ve kolaj motoruyla A4 dijital albüme çeviren, PDF/baskı çıktısı veren statik web uygulaması.',
+      en: 'Turns your photos into an A4 album in the browser, with 4 themes and automatic collages. Photos are resized to 1080p WebP on your device, never uploaded, and the album exports to PDF or print.',
+      tr: 'Fotoğraflarını tarayıcıda A4 albüme çeviriyor; 4 tema ve otomatik kolaj var. Fotoğraflar kendi cihazında 1080p WebP’ye küçültülüyor, sunucuya yüklenmiyor; albümü PDF alabiliyor ya da yazdırabiliyorsun.',
     },
   },
   {
-    name: 'Block Blast Clone & Underwater Dream',
-    tech: 'C · Raylib · CMake',
+    name: 'Block Blast Clone',
+    tech: 'C · Raylib',
+    url: 'https://github.com/suleyman-kara/blockblast-raylib',
     desc: {
-      en: '2D desktop games written in C with Raylib featuring single-file game logic, match-three level progression, audio effects, and CMake build configuration.',
-      tr: 'C ve Raylib ile geliştirilen, seviye ilerlemeli eşleştirme mekaniği, ses efektleri ve CMake derleme yapısına sahip masaüstü oyunları.',
+      en: 'A desktop Block Blast clone with an adventure mode of 10 levels. All the game code lives in a single C file.',
+      tr: '10 seviyelik macera modu olan masaüstü Block Blast klonu. Oyun kodunun tamamı tek bir C dosyasında.',
+    },
+  },
+  {
+    name: 'Underwater Dream',
+    tech: 'C · Raylib · CMake',
+    url: 'https://github.com/suleyman-kara/underwaterDream',
+    desc: {
+      en: 'A match-three puzzle game with levels, target scores and move limits, plus music and sound effects.',
+      tr: 'Seviyeleri, hedef puanı ve hamle sınırı olan bir üçlü eşleştirme oyunu; müziği ve ses efektleri de var.',
     },
   },
   {
     name: 'Library System',
-    tech: 'C++17 · Console Architecture',
+    tech: 'C++17 · Console',
+    url: 'https://github.com/suleyman-kara/library-system',
     desc: {
-      en: 'C++17 console application supporting member tier policies, borrowing limits, and a timestamped operational logger.',
-      tr: 'Üye tipleri, ödünç alma limitleri ve zaman damgalı kayıt (logger) sistemine sahip C++17 konsol uygulaması.',
+      en: 'A console library app with member types, a borrowing limit for each type, and a timestamped log of every action.',
+      tr: 'Üye tipleri, her tipe ayrı ödünç alma limiti ve zaman damgalı işlem kaydı olan konsol kütüphane uygulaması.',
     },
   },
   {
     name: 'Birlik Bahçesi',
-    tech: 'HTML · Tailwind CSS · Vanilla JS',
+    tech: 'Tailwind CSS · Vanilla JS · Firestore',
+    url: 'https://suleyman-kara.github.io/birlik-bahcesi/',
     desc: {
-      en: 'Lightweight static appreciation web project deployed on GitHub Pages.',
-      tr: 'HTML, Tailwind CSS ve Vanilla JS ile geliştirilip GitHub Pages üzerinde yayınlanan statik web projesi.',
+      en: 'A digital garden made as a thank-you to our teacher: visitors plant virtual flowers and leave notes.',
+      tr: 'Öğretmenimize teşekkür için yapılmış dijital bir bahçe: ziyaretçiler sanal çiçek dikiyor, not bırakıyor.',
     },
   },
 ];
@@ -626,9 +851,10 @@ export const SKILL_GROUPS = [
   },
   {
     code: 'SEC-02',
-    title: { en: 'Web, Mobile & Generative AI', tr: 'Web, Mobil ve Üretken Yapay Zeka' },
+    title: { en: 'Web, Mobile & Generative AI', tr: 'Web, Mobil ve Üretken Yapay Zekâ' },
     skills: [
       'React 19',
+      'Next.js',
       'TypeScript',
       'JavaScript (ES6+)',
       'Tailwind CSS',
@@ -650,6 +876,7 @@ export const SKILL_GROUPS = [
       'GitHub Actions (CI/CD, Cron, Releases)',
       'Cloudflare Pages',
       'Vercel & Render',
+      'Automated Testing (Vitest, Jest, pytest)',
       'Git & PR Workflows',
     ],
   },
@@ -661,7 +888,8 @@ export const SKILL_GROUPS = [
       'TypeScript / JavaScript',
       'C++ (C++17)',
       'C',
-      'Rust (Workspace / CLI)',
+      'Rust (Workspace / CLI, Tauri 2)',
+      'Arduino / STM32 (C++)',
       'CMake & OpenSSL',
       'AI-Assisted Engineering (Claude Code)',
     ],
@@ -708,8 +936,8 @@ export const COMPETITIONS = [
   {
     date: { en: 'Nov 29, 2025', tr: '29 Kasım 2025' },
     title: {
-      en: 'GDG Adana — DevFest Adana 2025',
-      tr: 'GDG Adana — DevFest Adana 2025',
+      en: 'GDG Adana · DevFest Adana 2025',
+      tr: 'GDG Adana · DevFest Adana 2025',
     },
     result: {
       en: 'Participant',
@@ -720,8 +948,8 @@ export const COMPETITIONS = [
   {
     date: { en: 'Oct 2025', tr: 'Ekim 2025' },
     title: {
-      en: 'Paribu University Code Prix — Gaziantep Stage (Astra Team)',
-      tr: 'Paribu University Code Prix — Gaziantep Etabı (Astra Takımı)',
+      en: 'Paribu University Code Prix · Gaziantep Stage (Astra Team)',
+      tr: 'Paribu University Code Prix · Gaziantep Etabı (Astra Takımı)',
     },
     result: {
       en: 'Algorithmic problem solving & team competition experience',

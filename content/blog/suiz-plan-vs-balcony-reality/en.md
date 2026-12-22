@@ -1,13 +1,14 @@
 ---
 title: "Plan on paper vs. real balcony: where design meets reality"
 date: 2026-11-29
+updated: 2026-12-14
 kind: article
 summary: "We planned around 60×40 cm Euro crates and came home with 47×36 cm local ones; 30 L of soil collapsed when wet, and no drainage trays existed. Here is how we adapted without bending scientific honesty."
 cover: /images/blog/suiz-plan-vs-balcony-reality/cover.jpg
 tags: [suiz, hardware, experiment-design]
+series: suiz-hardware-log
+part: 1
 ---
-
-> **Suİz Hardware Log · Part 1/5** — Next: [Bringing up the Arduino UNO Q from scratch](/blog/suiz-arduino-uno-q-bringup-tailscale-bridge/)
 
 When we finished designing the [Suİz](/blog/two-ideas-one-accepted/) experiment on paper, everything looked textbook-clean: two `60 × 40 cm` Euro crates, matching drainage trays underneath, non-woven geotextile liners, a tidy `15 cm` of soil…
 
@@ -68,5 +69,3 @@ Not every catalog item exists down the street. We made four deliberate trade-off
 - **Pre-wetting total:** `4000 mL` (initial `30 L`) + `2400 mL` (added `20 L`) = **`6400 mL` (`≈ 38 mm`) / crate**.
 - **Post-sowing water:** **`170 mL` (`≈ 1 mm`) / crate**.
 - **Schedule updates:** On `23 Nov` we simplified from two cycles to a single planting; following the `14 Dec` sensor replacement, the A/B window scaled from 20 days to **16 days** (`21 Dec – 5 Jan`) with water budgets scaled proportionally to **`34 / 27 / 21 mm`** (`6 Jan` harvest and `15 Jan` publication unchanged).
-
-> **Suİz Hardware Log Series:** **1. Plan vs. Balcony** → [2. UNO Q Bring-up & Bridge](/blog/suiz-arduino-uno-q-bringup-tailscale-bridge/) → [3. Bench Testing & EMI](/blog/suiz-bench-testing-mosfet-emi-float-switch/) → [4. Flow Sensor Calibration](/blog/suiz-flow-sensor-calibration/) → [5. Moisture Sensor Detective](/blog/suiz-capacitive-moisture-sensor-detective/)

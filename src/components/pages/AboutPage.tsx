@@ -6,6 +6,7 @@ import { COMPETITIONS, EXPERIENCES, PROFILE_DATA, SKILL_GROUPS, pickText } from 
 import { rv } from '@/motion';
 import GithubActivity from '@/GithubActivity';
 import type { Lang } from '@/lib/site';
+import Img from '../Img';
 import { SectionHeader } from '../ui';
 import { card, chip } from '../styles';
 
@@ -26,12 +27,12 @@ export default function AboutPage({ lang }: { lang: Lang }) {
   return (
     <>
       <section className="max-w-6xl mx-auto px-5 pt-16 sm:pt-24">
-        <div {...rv} className="max-w-3xl">
+        <div className="hero-in max-w-3xl">
           <div className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-accent mb-3">{t('About', 'Hakkımda')}</div>
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">{PROFILE_DATA.title[lang]}</h1>
           <p className="mt-4 text-lg text-muted leading-relaxed">{PROFILE_DATA.summary[lang]}</p>
         </div>
-        <nav {...rv} aria-label={t('On this page', 'Bu sayfada')} className="mt-8 flex flex-wrap gap-2">
+        <nav aria-label={t('On this page', 'Bu sayfada')} style={{ animationDelay: '70ms' }} className="hero-in mt-8 flex flex-wrap gap-2">
           {SECTIONS.map((s) => (
             <a
               key={s.id}
@@ -130,12 +131,10 @@ export default function AboutPage({ lang }: { lang: Lang }) {
                       rel="noreferrer"
                       className="lg:w-56 shrink-0 block overflow-hidden rounded-xl border border-line/80 bg-inset"
                     >
-                      <img
+                      <Img
                         src={`/${exp.image}`}
                         alt={t(`${exp.company} website`, `${exp.company} web sitesi`)}
-                        loading="lazy"
-                        width={1280}
-                        height={800}
+                        sizes="(min-width: 1024px) 224px, calc(100vw - 82px)"
                         className="block w-full aspect-[16/10] object-cover object-top"
                       />
                     </a>
@@ -232,7 +231,7 @@ export default function AboutPage({ lang }: { lang: Lang }) {
                 </li>
                 <li className="py-2 flex items-center justify-between gap-3">
                   <span className="font-medium text-ink">TEMA</span>
-                  <span className="text-xs text-muted text-right">{t('Volunteer (5 yrs)', 'Gönüllü (5 yıl, pasif)')}</span>
+                  <span className="text-xs text-muted text-right">{t('Volunteer (5 yrs, inactive)', 'Gönüllü (5 yıl, pasif)')}</span>
                 </li>
                 <li className="py-2 last:pb-0 flex items-center justify-between gap-3">
                   <span className="font-medium text-ink">Kaggle</span>

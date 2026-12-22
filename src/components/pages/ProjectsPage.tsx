@@ -2,12 +2,13 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Github, Globe } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Github, Globe } from 'lucide-react';
 import { MINI_PROJECTS, PROJECTS } from '@/data/portfolioData';
 import { rv, useSlidingPill } from '@/motion';
 import { localePath, type Lang } from '@/lib/site';
+import Img from '../Img';
 import { SectionHeader } from '../ui';
-import { card, chip, lift, nudgeRight, textLink } from '../styles';
+import { badge, card, chip, lift, nudgeRight, nudgeUpRight, textLink } from '../styles';
 
 type Filter = 'all' | 'ml' | 'web' | 'systems';
 
@@ -17,9 +18,9 @@ export default function ProjectsPage({ lang }: { lang: Lang }) {
   const [filterTouched, setFilterTouched] = useState(false);
   const filterPill = useSlidingPill<HTMLDivElement>(filter);
 
-  // Projects with a screenshot come first so image cards share a row (sort is stable).
+  // Projects with a screenshot come first so image cards share a row (sort is stable), paused ones last.
   const projects = PROJECTS.filter((p) => filter === 'all' || p.category === filter).sort(
-    (a, b) => Number(!!b.image) - Number(!!a.image),
+    (a, b) => Number(!!a.paused) - Number(!!b.paused) || Number(!!b.image) - Number(!!a.image),
   );
   const filters: { id: Filter; label: string }[] = [
     { id: 'all', label: t(`All (${PROJECTS.length})`, `Tümü (${PROJECTS.length})`) },
@@ -39,7 +40,7 @@ export default function ProjectsPage({ lang }: { lang: Lang }) {
           'Yarışma projeleri, ürünler ve araçlar; odak alanına göre gruplandı.',
         )}
       />
-      <div {...rv}>
+      <div className="hero-in" style={{ animationDelay: '50ms' }}>
         <div
           ref={filterPill.containerRef}
           className="relative flex flex-wrap sm:inline-flex gap-1 rounded-2xl sm:rounded-full bg-card border border-line p-1 mb-8 shadow-sm dark:shadow-none"
@@ -69,33 +70,39 @@ export default function ProjectsPage({ lang }: { lang: Lang }) {
         {projects.map((p, i) => {
           const href = localePath(lang, `/projects/${p.id}/`);
           const extraTech = Math.max(0, p.tech.length - 3);
+          // The first row is on screen at load: CSS brings it in, the scroll reveal takes the rest.
+          const firstRow = i < 3;
           return (
             <article
               key={p.id}
-              {...(filterTouched ? {} : rv)}
-              style={filterTouched ? { animationDelay: `${Math.min(i, 3) * 30}ms` } : undefined}
+              {...(filterTouched || firstRow ? {} : rv)}
+              style={filterTouched || firstRow ? { animationDelay: `${Math.min(i, 3) * 30}ms` } : undefined}
               data-glow
-              className={`${card} p-5 flex flex-col min-w-0 ${lift} ${filterTouched ? 'filter-in' : ''}`}
+              className={`${card} p-5 flex flex-col min-w-0 ${lift} ${filterTouched ? 'filter-in' : firstRow ? 'hero-in' : ''}`}
             >
               {p.image && (
                 <Link
                   href={href}
                   tabIndex={-1}
+                  aria-hidden
                   className="block -mx-5 -mt-5 mb-4 overflow-hidden rounded-t-2xl border-b border-line/80 bg-inset"
                 >
-                  <img
+                  <Img
                     src={`/${p.image}`}
-                    alt={t(`${p.name} screenshot`, `${p.name} ekran görüntüsü`)}
-                    loading="lazy"
-                    width={1280}
-                    height={800}
+                    alt=""
+                    sizes="(min-width: 1024px) 358px, (min-width: 768px) calc(50vw - 32px), calc(100vw - 42px)"
+                    priority={i === 0}
                     className="block w-full aspect-[16/9] object-cover object-top"
                   />
                 </Link>
               )}
               <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 min-w-0">
-                {p.badge ? (
-                  <span className="max-w-full rounded-full bg-accent/10 text-accent font-mono font-medium px-2.5 py-0.5 text-[11px] truncate">
+                {p.paused ? (
+                  <span className="rounded-full bg-chip border border-line/60 text-muted font-mono font-medium px-2.5 py-0.5 text-[11px]">
+                    {t('Paused · to be updated', 'Pasif · güncellenecek')}
+                  </span>
+                ) : p.badge ? (
+                  <span className={`max-w-full ${badge} font-mono font-medium px-2.5 py-0.5 text-[11px] truncate`}>
                     {p.badge[lang]}
                   </span>
                 ) : (
@@ -111,7 +118,7 @@ export default function ProjectsPage({ lang }: { lang: Lang }) {
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted line-clamp-3">{p.summary[lang]}</p>
 
-              <div className="mt-4 flex flex-wrap gap-1.5">
+              <div className="mt-4 mb-4 flex flex-wrap gap-1.5">
                 {p.tech.slice(0, 3).map((x) => (
                   <span key={x} className={chip}>
                     {x}
@@ -121,7 +128,7 @@ export default function ProjectsPage({ lang }: { lang: Lang }) {
               </div>
 
               <div className="mt-auto pt-4 flex items-center justify-between gap-3 border-t border-line/60">
-                <Link href={href} className={textLink} aria-label={t(`${p.name} details`, `${p.name} ayrıntıları`)}>
+                <Link href={href} className={textLink} aria-label={t(`Details: ${p.name}`, `Ayrıntılar: ${p.name}`)}>
                   {t('Details', 'Ayrıntılar')} <ArrowRight className={`w-3.5 h-3.5 ${nudgeRight}`} />
                 </Link>
                 <div className="flex items-center gap-3 text-xs font-medium text-subtle">
@@ -145,15 +152,23 @@ export default function ProjectsPage({ lang }: { lang: Lang }) {
       <h2 {...rv} className="mt-16 mb-5 text-lg font-semibold text-ink">
         {t('Smaller projects', 'Diğer küçük projeler')}
       </h2>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <ul className="border-y border-line/80 divide-y divide-line/80">
         {MINI_PROJECTS.map((m) => (
-          <div key={m.name} {...rv} data-glow className={`${card} p-5 ${lift}`}>
-            <div className="text-xs font-medium text-accent">{m.tech}</div>
-            <div className="mt-1.5 font-semibold text-ink">{m.name}</div>
-            <p className="mt-2 text-sm text-muted leading-relaxed">{m.desc[lang]}</p>
-          </div>
+          <li key={m.name} {...rv} className="py-4 grid gap-x-8 gap-y-1.5 md:grid-cols-[13rem_1fr] lg:grid-cols-[13rem_1fr_15rem] md:items-baseline">
+            <h3 className="font-semibold text-ink">
+              {m.url ? (
+                <a href={m.url} target="_blank" rel="noreferrer" className="group hover:text-accent transition-colors">
+                  {m.name} <ArrowUpRight className={`inline w-4 h-4 align-[-2px] text-subtle ${nudgeUpRight}`} aria-hidden />
+                </a>
+              ) : (
+                m.name
+              )}
+            </h3>
+            <p className="text-sm text-muted leading-relaxed">{m.desc[lang]}</p>
+            <div className="font-mono text-[11px] text-subtle md:col-start-2 lg:col-start-3 lg:text-right">{m.tech}</div>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

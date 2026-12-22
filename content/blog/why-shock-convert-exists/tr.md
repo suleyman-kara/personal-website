@@ -1,9 +1,11 @@
 ---
 title: "Sağ tıkla dönüştür: Shock Convert neden var"
 date: 2026-11-15
+updated: 2026-12-22
 kind: article
 summary: "Sadece JPEG kabul eden bir e-ticaret paneli, her gün tekrarlanan bir angarya ve sonunda yazdığım küçük Windows aracı."
-cover: /projects/shock-convert.jpg
+cover: /projects/shock-convert-v2.jpg
+tags: [shock-convert, rust, windows]
 ---
 
 Bir süre bir e-ticaret işinin ürün tarafını yönettim. Kullandığımız sistem görsel olarak sadece JPEG kabul ediyordu. İndirdiğim görsellerin çoğu ise PNG ya da WebP geliyordu, yani her seferinde önce dönüştürmem gerekiyordu.
@@ -20,8 +22,8 @@ Rust ile yazdım. Çekirdek kütüphane ve komut satırı aracı ayrı parçalar
 
 Kendi işimde kullanmaya başladığımda sonucu doğrudan almak çok hoşuma gitti. Bir ihtiyacı kendin yaşayıp kendin çözmenin tadı başka.
 
-## Sırada ne var
+## Şu an ne durumda
 
-Aklımda eklemek istediğim başka özellikler var. Henüz başlamadım, şimdilik sadece fikir.
+Proje şimdilik pasif. Planları değişiyor, güncellenecek.
 
-Aracı [shockconvert.suleymankara.com](https://shockconvert.suleymankara.com) adresinden indirebilir, koduna [GitHub](https://github.com/suleyman-kara/shock-convert)'dan bakabilirsin.
+Kodu [GitHub](https://github.com/suleyman-kara/shock-convert)'da, aracın kendi sayfası da [shockconvert.suleymankara.com](https://shockconvert.suleymankara.com) adresinde.

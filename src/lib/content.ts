@@ -20,6 +20,11 @@ export interface Post {
   cover?: string;
   youtube?: string;
   tags: string[];
+  /** Day of the last real change, when it is later than `date`. */
+  updated?: string; // YYYY-MM-DD
+  /** Posts that share a series id are listed together, in `part` order. */
+  series?: string;
+  part?: number;
   draft: boolean;
   readingMinutes: number;
   body: string;
@@ -34,14 +39,21 @@ export interface StreamItem {
   summary?: string;
   readingMinutes?: number;
   image?: string;
+  tags: string[];
   href: string;
   external: boolean;
 }
 
-function toDate(v: unknown, file: string): string {
+export interface SeriesPart {
+  slug: string;
+  title: string;
+  part: number;
+}
+
+function toDate(v: unknown, file: string, field = 'date'): string {
   const s = v instanceof Date ? v.toISOString().slice(0, 10) : String(v ?? '');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s) || Number.isNaN(Date.parse(s))) {
-    throw new Error(`${file}: "date" must be YYYY-MM-DD, got ${JSON.stringify(v)}`);
+    throw new Error(`${file}: "${field}" must be YYYY-MM-DD, got ${JSON.stringify(v)}`);
   }
   return s;
 }
@@ -70,11 +82,17 @@ function readPost(slug: string, lang: Lang): Post | null {
   if (data.cover != null && !String(data.cover).startsWith('/')) {
     throw new Error(`${rel}: "cover" must be a path under public/ starting with "/"`);
   }
+  if ((data.series == null) !== (data.part == null) || (data.part != null && !Number.isInteger(data.part))) {
+    throw new Error(`${rel}: "series" and "part" go together, and "part" must be a whole number`);
+  }
   return {
     slug,
     lang,
     title: data.title,
     date: toDate(data.date, rel),
+    updated: data.updated == null ? undefined : toDate(data.updated, rel, 'updated'),
+    series: data.series == null ? undefined : String(data.series),
+    part: data.part ?? undefined,
     kind,
     summary: data.summary,
     cover: data.cover ? String(data.cover) : undefined,
@@ -104,8 +122,13 @@ function allPosts(): Post[] {
       if (p && (SHOW_DRAFTS || !p.draft)) posts.push(p);
     }
   }
-  // Newest first; slug breaks ties so the order is stable.
-  posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+  // Newest first. On the same day the later part of a series is the newer one; slug keeps the rest stable.
+  posts.sort(
+    (a, b) =>
+      b.date.localeCompare(a.date) ||
+      (a.series && a.series === b.series ? b.part! - a.part! : 0) ||
+      a.slug.localeCompare(b.slug),
+  );
   cache = posts;
   return posts;
 }
@@ -116,10 +139,18 @@ export const hasPost = (lang: Lang, slug: string) => getPost(lang, slug) !== nul
 
 export const postPath = (slug: string) => `/blog/${slug}/`;
 
+/** Every part of the series `post` belongs to, first part first; empty when it is on its own. */
+export const getSeries = (post: Post): SeriesPart[] =>
+  post.series
+    ? getPosts(post.lang)
+        .filter((p) => p.series === post.series)
+        .map((p) => ({ slug: p.slug, title: p.title, part: p.part! }))
+        .sort((a, b) => a.part - b.part)
+    : [];
+
 /** All posts, newest first. Videos appear only as posts with `kind: video`. */
 export function getStream(lang: Lang): StreamItem[] {
-  const posts = getPosts(lang);
-  const items: StreamItem[] = posts.map((p) => ({
+  return getPosts(lang).map((p) => ({
     key: `post:${p.slug}`,
     kind: p.kind,
     title: p.title,
@@ -127,10 +158,10 @@ export function getStream(lang: Lang): StreamItem[] {
     summary: p.summary,
     readingMinutes: p.kind === 'article' ? p.readingMinutes : undefined,
     image: p.cover ?? (p.youtube ? `https://i.ytimg.com/vi/${p.youtube}/hqdefault.jpg` : undefined),
+    tags: p.tags,
     href: postPath(p.slug),
     external: false,
   }));
-  return items.sort((a, b) => b.date.localeCompare(a.date) || a.key.localeCompare(b.key));
 }
 
 /** The home page shows articles only. */

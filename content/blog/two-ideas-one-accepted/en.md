@@ -4,6 +4,7 @@ date: 2026-11-15
 kind: article
 summary: "We entered Robotistan's Arduino UNO Q competition with two separate ideas. Mine was turned down, Aysima's made the top 100. Now we are building Suİz together."
 cover: /images/blog/two-ideas-one-accepted/cover.jpg
+tags: [suiz, competition]
 ---
 
 Aysima and I applied to Robotistan's Arduino UNO Q Türkiye Innovation Project Competition with two separate ideas. Same team, different ideas.

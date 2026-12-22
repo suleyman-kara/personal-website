@@ -5,9 +5,9 @@ kind: article
 summary: "Before plugging a single signal wire into the Arduino UNO Q, we bench-tested the pumps, MOSFETs, and float switches on their own — and watched a brushed motor convince our multimeter it was seeing 1500 V."
 cover: /images/blog/suiz-bench-testing-mosfet-emi-float-switch/cover.jpg
 tags: [suiz, hardware, power-electronics]
+series: suiz-hardware-log
+part: 3
 ---
-
-> **Suİz Hardware Log · Part 3/5** — Previous: [UNO Q Bring-up & Bridge](/blog/suiz-arduino-uno-q-bringup-tailscale-bridge/) · Next: [Flow Sensor Calibration](/blog/suiz-flow-sensor-calibration/)
 
 Wiring everything into a brand-new microcontroller and flipping the power switch isn't bravery — it's gambling. On December 7 we sat down at the bench with one golden rule: **not a single wire touches the UNO Q's 3.3 V logic pins (`D2/D3`, `D10/D11`, `A0–A3`) today.**
 
@@ -63,5 +63,3 @@ How that clean-looking `2.50 V` signal turned into `~1,370` ghost pulses per sec
 - **Pump leads & head test:** Extended with `24 AWG` solid-core hook-up wire, soldered and covered with heat-shrink (planned silicone end-seal + `5–6 L` fill in `12 L` buckets to keep splices above water). Both pumps verified at `1–1.5 m` lift.
 - **Float switch:** Bottom C-clip removed, bobber flipped `180°`. UP (water) = closed/beep; DOWN (empty or open wire) = open (`TANK_LOW`).
 - **YF-S401 initial check (`10 kΩ / 20 kΩ` divider):** `0 V` or `2.50 V` at rest; `~1.30 V` average while blowing (max `2.50 V`).
-
-> **Suİz Hardware Log Series:** [1. Plan vs. Balcony](/blog/suiz-plan-vs-balcony-reality/) → [2. UNO Q Bring-up & Bridge](/blog/suiz-arduino-uno-q-bringup-tailscale-bridge/) → **3. Bench Testing & EMI** → [4. Flow Sensor Calibration](/blog/suiz-flow-sensor-calibration/) → [5. Moisture Sensor Detective](/blog/suiz-capacitive-moisture-sensor-detective/)

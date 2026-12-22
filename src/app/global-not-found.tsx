@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import RootDocument from '@/components/RootDocument';
+import Img from '@/components/Img';
 import LangLink from '@/components/LangLink';
 import { primaryBtn, secondaryBtn } from '@/components/styles';
 
@@ -8,18 +9,17 @@ export const metadata: Metadata = {
   title: 'Page not found · Sayfa bulunamadı | Süleyman Kara',
   description: 'This page does not exist. Bu sayfa yok.',
   robots: { index: false },
-  icons: { icon: [{ url: '/favicon.png', type: 'image/png' }] },
+  icons: { icon: [{ url: '/icon-192.png', type: 'image/png' }] },
 };
 
 export default function GlobalNotFound() {
   return (
     <RootDocument lang="en">
       <main className="min-h-screen flex items-center">
-        <div className="relative w-full overflow-hidden">
-          <div className="stripe-hero absolute inset-x-0 top-0 h-[420px] -skew-y-6 origin-top-left -translate-y-32" />
-          <div className="relative max-w-3xl mx-auto px-5 py-24">
-            <img src="/profile.jpg" alt="" className="w-14 h-14 rounded-full object-cover ring-4 ring-card shadow-xl shadow-[#635BFF]/20" />
-            <div className="mt-8 text-sm font-semibold text-accent">404</div>
+        <div className="w-full">
+          <div className="hero-in max-w-3xl mx-auto px-5 py-24">
+            <Img src="/profile.jpg" alt="" sizes="56px" className="w-14 h-14 rounded-full object-cover ring-1 ring-line-strong" />
+            <div className="mt-8 font-mono text-xs font-medium text-accent">404</div>
             <h1 className="mt-3 text-4xl sm:text-5xl font-semibold tracking-tight text-ink">Page not found.</h1>
             <p className="mt-4 text-lg text-muted">The link may be old, or the address has a typo.</p>
             <div lang="tr" className="mt-8 pt-8 border-t border-line/70">

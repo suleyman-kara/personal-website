@@ -1,13 +1,14 @@
 ---
 title: "Arduino UNO Q'yu sıfırdan ayağa kaldırmak: SSH, Tailscale ve Bridge PoC"
 date: 2026-12-07
+updated: 2026-12-14
 kind: article
 summary: "Tek çipli alışıldık Arduino'lardan farklı olarak hem STM32 hem Linux taşıyan hibrit UNO Q'yu ağa alma, 3 kişilik uzak ekibe güvenli erişim açma ve ilk MCU↔Python el sıkışması."
 cover: /images/blog/suiz-arduino-uno-q-bringup-tailscale-bridge/cover.jpg
 tags: [suiz, arduino, linux]
+series: suiz-hardware-log
+part: 2
 ---
-
-> **Suİz Donanım Günlüğü · Bölüm 2/5** — Önceki: [Plan vs. Balkon](/tr/blog/suiz-plan-vs-balcony-reality/) · Sonraki: [Kartı yakmadan tezgâh testi](/tr/blog/suiz-bench-testing-mosfet-emi-float-switch/)
 
 Alışıldık Arduino'ları USB'ye takarsın, kodu atarsın, biter. **Arduino UNO Q** öyle değil: aynı kartın üzerinde gerçek zamanlı çalışan bir **STM32U585 (MCU)** ve tam teşekküllü bir **Linux (MPU)** yan yana yaşıyor. Yani aslında bir kart değil, tek gövdede iki bilgisayar ayağa kaldırıyoruz.
 
@@ -94,5 +95,3 @@ App.run(user_loop=lambda: time.sleep(1))
 ### Çekirdek doğrulama sonuçları (9 Aralık 2026)
 - **Kesme (`D2/D3`):** `attachInterrupt(digitalPinToInterrupt(...), ..., RISING)` kararlı — `1 ms` yoklama yedek planına gerek kalmadı.
 - **Ortam sensörü (`D12`, `3,3 V`):** `DHT sensor library 1.4.7` ile `T = 24,4 °C`, `RH = 40,6 %` (ardışık okuma sapması `±0,1`).
-
-> **Suİz Donanım Günlüğü Serisi:** [1. Plan vs. Balkon](/tr/blog/suiz-plan-vs-balcony-reality/) → **2. UNO Q Kurulum ve Bridge** → [3. Tezgâh Testi ve EMI](/tr/blog/suiz-bench-testing-mosfet-emi-float-switch/) → [4. Akış Sensörü Kalibrasyonu](/tr/blog/suiz-flow-sensor-calibration/) → [5. Nem Sensörü Dedektifliği](/tr/blog/suiz-capacitive-moisture-sensor-detective/)

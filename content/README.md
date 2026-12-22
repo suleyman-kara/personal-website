@@ -5,7 +5,7 @@ Blog posts live here as Markdown. The site reads them at build time (`npm run bu
 ## Adding a post
 
 1. Pick a slug: lowercase words joined by `-`, for example `feature-selection-notes`. It becomes the URL: `/blog/feature-selection-notes/` (English) and `/tr/blog/feature-selection-notes/` (Turkish).
-2. Create `content/blog/<slug>/en.md`, `content/blog/<slug>/tr.md`, or both.
+2. Create both `content/blog/<slug>/en.md` and `content/blog/<slug>/tr.md`.
 3. Start the file with frontmatter, then write the post in Markdown:
 
 ```markdown
@@ -35,17 +35,19 @@ The post starts here.
 | `summary` | yes | Short description for cards, the meta description and RSS. |
 | `cover` | no | Image path under `public/`, starting with `/`. Used on the card, at the top of the post and as the link-preview image. |
 | `youtube` | no | YouTube video id (the 11 characters after `watch?v=`). Shows a player at the top of the post (it loads only after a click). |
-| `tags` | no | List of short labels shown under the post. |
+| `tags` | no | List of short labels shown under the post. A tag that two or more posts share also becomes a filter on the blog page. |
+| `updated` | no | Day of the last real change, `YYYY-MM-DD`, not before `date`. Shown next to the date and given to search engines. |
+| `series`, `part` | no | Series id and the post's number in it (1, 2, 3...). The list of parts on every post of the series is built from these. Give a new series its name in `SERIES_LABEL` in `src/lib/site.ts`. |
 | `draft` | no | `true` keeps the post out of production builds; it is still visible in `npm run dev`. |
 
 ## Languages
 
-- A post can exist in one language only. It is then listed only in that language, and the language toggle on it goes to the other language's blog page.
-- When both files exist, each post links to the other language.
+- Every published post needs both languages, with the same `date`, `kind`, `cover`, `series`, `part` and `updated`. `npm run check` fails otherwise, and so does the deploy.
+- Each post links to the other language.
 
 ## Images
 
-Put images in `public/images/blog/<slug>/` and reference them from the root: `![Alt text](/images/blog/<slug>/chart.png)`.
+Put images in `public/images/blog/<slug>/` and reference them from the root: `![Alt text](/images/blog/<slug>/chart.png)`. Smaller WebP copies are made at build time (`scripts/images.mjs`), so add the original at full size, about 1280 px wide.
 
 ## Supported Markdown
 

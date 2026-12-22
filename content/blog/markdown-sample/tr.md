@@ -3,7 +3,7 @@ title: Markdown örneği
 date: 2026-11-15
 kind: article
 summary: Blogun desteklediği tüm Markdown özelliklerini kullanan bir stil test sayfası. Gerçek bir yazı değil.
-cover: /og.jpg
+cover: /og-tr-v2.jpg
 tags: [örnek, markdown]
 draft: true
 ---
@@ -31,7 +31,7 @@ Bu taslak, yazı stilini iki temada da kontrol etmek için var. `draft: true` ol
 
 > Bir alıntı bloğu. **Kalın** yazı içerebilir ve metin yeterince uzunsa birden fazla satıra yayılır.
 
-![Sitenin varsayılan paylaşım görseli](/og.jpg)
+![Sitenin varsayılan paylaşım görseli](/og-tr-v2.jpg)
 
 | Özellik | Destek | Not |
 | :------ | :----: | --: |

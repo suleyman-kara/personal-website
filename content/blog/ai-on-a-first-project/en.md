@@ -4,6 +4,7 @@ date: 2026-11-15
 kind: article
 summary: "We reached the TEKNOFEST semi-finals and did not make the final. AI carried us part of the way; the rest was up to us."
 cover: /images/blog/ai-on-a-first-project/cover.jpg
+tags: [pathguard, machine-learning]
 ---
 
 PathGuard came together very quickly. My friend Aysima Çil invited me onto her team, and we entered the TEKNOFEST 2026 AI in Healthcare competition together. The project was a machine learning pipeline that classifies genetic variants as pathogenic or benign.

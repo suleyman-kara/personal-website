@@ -5,9 +5,9 @@ kind: article
 summary: "Two days of troubleshooting cheap capacitive soil moisture sensors: a 3.3 V regulator trap, cosmetic nail-polish remover full of glycerin, four boards that only worked under a hairdryer, and walking away from sunk cost."
 cover: /images/blog/suiz-capacitive-moisture-sensor-detective/cover.jpg
 tags: [suiz, hardware, sensors]
+series: suiz-hardware-log
+part: 5
 ---
-
-> **Suİz Hardware Log · Part 5/5** — Previous: [Flow Sensor Calibration](/blog/suiz-flow-sensor-calibration/)
 
 The day after taming the flow sensor noise, December 11 was supposed to be the easy part: plug our **6 v2.0 (HW-390)** capacitive soil moisture sensors into the UNO Q and read an analog pin. How hard could one analog pin be?
 
@@ -99,5 +99,3 @@ After hours of scrubbing and hairdrying, it's tempting to salvage whatever flick
 - **Code / hardware freeze:** `20 Dec 2026`.
 - **E5 A/B experiment:** `16 days` (`21 Dec – 5 Jan`), water budget scaled to `34 / 27 / 21 mm`.
 - **Harvest & publication:** `6 Jan` harvest, `15 Jan` publication (unchanged).
-
-> **Suİz Hardware Log Series:** [1. Plan vs. Balcony](/blog/suiz-plan-vs-balcony-reality/) → [2. UNO Q Bring-up & Bridge](/blog/suiz-arduino-uno-q-bringup-tailscale-bridge/) → [3. Bench Testing & EMI](/blog/suiz-bench-testing-mosfet-emi-float-switch/) → [4. Flow Sensor Calibration](/blog/suiz-flow-sensor-calibration/) → **5. Moisture Sensor Detective**

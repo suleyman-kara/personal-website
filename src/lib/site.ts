@@ -3,7 +3,7 @@ import type { Lang } from '@/data/portfolioData';
 export type { Lang };
 export const LANGS: Lang[] = ['en', 'tr'];
 export const SITE_URL = 'https://suleymankara.com';
-export const DEFAULT_OG_IMAGE = '/og.jpg';
+export const DEFAULT_OG_IMAGE: Record<Lang, string> = { en: '/og-en-v2.jpg', tr: '/og-tr-v2.jpg' };
 export const LANG_KEY = 'lang';
 
 export const otherLang = (lang: Lang): Lang => (lang === 'en' ? 'tr' : 'en');
@@ -44,6 +44,14 @@ export const KIND_LABEL: Record<PostKind, Record<Lang, string>> = {
   note: { en: 'Note', tr: 'Not' },
   video: { en: 'Video', tr: 'Video' },
 };
+
+/** Names of the post series used in frontmatter (`series: <id>`). */
+export const SERIES_LABEL: Record<string, Record<Lang, string>> = {
+  'suiz-hardware-log': { en: 'Suİz Hardware Log', tr: 'Suİz Donanım Günlüğü' },
+};
+
+/** The blog list filtered to one tag. */
+export const tagPath = (lang: Lang, tag: string) => `${localePath(lang, '/blog/')}?tag=${encodeURIComponent(tag)}`;
 
 export const readingTimeLabel = (lang: Lang, minutes: number) =>
   lang === 'en' ? `${minutes} min read` : `${minutes} dk okuma`;

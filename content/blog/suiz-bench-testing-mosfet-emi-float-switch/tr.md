@@ -5,9 +5,9 @@ kind: article
 summary: "Arduino UNO Q'ya tek bir sinyal kablosu bile bağlamadan önce güç elektroniğini, pompaları ve şamandırayı tezgâhta tek tek sınadık — fırçalı motor ucuz multimetremizi 1500 V gördüğüne inandırdı."
 cover: /images/blog/suiz-bench-testing-mosfet-emi-float-switch/cover.jpg
 tags: [suiz, donanım, güç-elektroniği]
+series: suiz-hardware-log
+part: 3
 ---
-
-> **Suİz Donanım Günlüğü · Bölüm 3/5** — Önceki: [UNO Q Kurulum ve Bridge](/tr/blog/suiz-arduino-uno-q-bringup-tailscale-bridge/) · Sonraki: [Akış Sensörü Kalibrasyonu](/tr/blog/suiz-flow-sensor-calibration/)
 
 Yeni ve pahalı bir mikrodenetleyiciye tüm kabloları tek seferde bağlayıp fişi takmak cesaret değil, kumardır. 7 Aralık'ta tezgâhın başına tek bir altın kuralla oturduk: **UNO Q'nun 3,3 V lojik pinlerine (`D2/D3`, `D10/D11`, `A0–A3`) bu aşamada tek bir tel bile bağlanmayacak.**
 
@@ -65,5 +65,3 @@ Tezgâhta bu kadar masum görünen o `2,50 V` sinyalin, 3 gün sonra fırçalı 
 - **Pompa uzatma & basma yüksekliği:** `24 AWG` tek damar hook-up wire + lehim + ısı büzüşmeli makaron (ek yeri `12 L` kovada `5–6 L` su seviyesinin üstünde + silikon mühür planı). İki pompa da `1–1,5 m` basma yüksekliğinde sorunsuz.
 - **Şamandıra:** C-segman çıkarılıp yüzer gövde `180°` çevrildi. Yukarıda (su var) = kapalı/bip, aşağıda (su yok veya kopuk tel) = açık (`TANK_LOW`).
 - **YF-S401 ilk kontrol (`10 kΩ / 20 kΩ` bölücü):** Dururken `0 V` veya `2,50 V`, üflerken ortalama `~1,30 V` (maks. `2,50 V`).
-
-> **Suİz Donanım Günlüğü Serisi:** [1. Plan vs. Balkon](/tr/blog/suiz-plan-vs-balcony-reality/) → [2. UNO Q Kurulum ve Bridge](/tr/blog/suiz-arduino-uno-q-bringup-tailscale-bridge/) → **3. Tezgâh Testi ve EMI** → [4. Akış Sensörü Kalibrasyonu](/tr/blog/suiz-flow-sensor-calibration/) → [5. Nem Sensörü Dedektifliği](/tr/blog/suiz-capacitive-moisture-sensor-detective/)

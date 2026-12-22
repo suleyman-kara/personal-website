@@ -13,7 +13,7 @@ export function rss(lang: Lang): Response {
   const self = absoluteUrl(localePath(lang, '/rss.xml'));
   const title = lang === 'en' ? `${PROFILE_DATA.name} · Blog` : `${PROFILE_DATA.name} · Blog (Türkçe)`;
   const description =
-    lang === 'en' ? `Articles, notes and videos by ${PROFILE_DATA.name}.` : `${PROFILE_DATA.name}: yazılar, notlar ve videolar.`;
+    lang === 'en' ? `Posts by ${PROFILE_DATA.name}.` : `${PROFILE_DATA.name} blogundaki yazılar.`;
   const entries = items
     .map((i) => {
       const link = i.external ? i.href : absoluteUrl(localePath(lang, i.href));

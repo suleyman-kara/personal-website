@@ -10,6 +10,7 @@ import { useTheme } from '@/theme';
 import { usePointerFx } from '@/pointer';
 import { consoleHello, useIndecision } from '@/fun';
 import { LANG_KEY, basePath, localePath, otherLang, type Lang } from '@/lib/site';
+import Img from './Img';
 import { nudgeRight, press } from './styles';
 
 const NAV = [
@@ -64,7 +65,7 @@ function LangToggle({ lang, otherPaths }: { lang: Lang; otherPaths: string[] }) 
           onClick={() => choose(l)}
           aria-pressed={shown === l}
           lang={l}
-          aria-label={l === 'en' ? 'English' : 'Türkçe'}
+          aria-label={l === 'en' ? 'EN, English' : 'TR, Türkçe'}
           className={`relative px-3 py-1 rounded-full transition-colors duration-300 ${
             shown === l ? 'text-ink' : 'text-subtle hover:text-strong'
           }`}
@@ -144,14 +145,20 @@ export default function Shell({
 
   return (
     <div className="min-h-screen flex flex-col text-body font-sans">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-on-ink"
+      >
+        {t('Skip to content', 'İçeriğe geç')}
+      </a>
       <header className="sticky top-3 z-40 px-4 sm:px-6 pt-3">
         <div className="max-w-6xl mx-auto rounded-full bg-card/85 backdrop-blur-xl border border-line/90 dark:shadow-[0_12px_32px_-16px_rgba(0,0,0,0.75),inset_0_1px_0_0_rgba(255,255,255,0.06)] shadow-[0_8px_24px_-14px_rgba(15,18,26,0.14)] px-3 sm:px-4 h-14 flex items-center justify-between gap-3">
           <Link href={home} className="flex items-center gap-2.5 min-w-0 pl-0.5">
-            <img src="/profile.jpg" alt="" className="w-8 h-8 rounded-full object-cover shrink-0 ring-1 ring-line-strong" />
+            <Img src="/profile.jpg" alt="" sizes="32px" className="w-8 h-8 rounded-full object-cover shrink-0 ring-1 ring-line-strong" />
             <span className="min-w-0">
               <span className="block truncate text-sm font-semibold text-ink leading-tight">{PROFILE_DATA.name}</span>
               <span className="hidden lg:block truncate font-mono text-[11px] text-subtle leading-tight mt-0.5">
-                {t('ML · Systems · Hardware', 'ML · Sistem · Donanım')}
+                {t('AI · Systems · Hardware', 'AI · Sistem · Donanım')}
               </span>
             </span>
           </Link>
@@ -197,7 +204,7 @@ export default function Shell({
         </nav>
       </header>
 
-      <main className="flex-1">{children}</main>
+      <main id="main" tabIndex={-1} className="flex-1 outline-none">{children}</main>
 
       <footer className="border-t border-line/70">
         <div className="max-w-6xl mx-auto px-5 py-8 text-sm text-subtle flex flex-col sm:flex-row items-center justify-between gap-3">

@@ -3,7 +3,7 @@ title: Markdown sample
 date: 2026-11-15
 kind: article
 summary: A styling test page that uses every Markdown feature the blog supports. Not a real post.
-cover: /og.jpg
+cover: /og-en-v2.jpg
 youtube: Pz2Imu23ps8
 tags: [sample, markdown]
 draft: true
@@ -32,7 +32,7 @@ A short paragraph under a second-level heading, long enough to wrap onto a secon
 
 > A blockquote. It can hold **bold** text and span more than one line when the text is long enough to wrap.
 
-![The default social image of the site](/og.jpg)
+![The default social image of the site](/og-en-v2.jpg)
 
 | Feature | Supported | Notes |
 | :------ | :-------: | ----: |
