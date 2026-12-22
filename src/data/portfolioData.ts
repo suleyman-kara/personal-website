@@ -508,9 +508,9 @@ export const PROJECTS: ProjectItem[] = [
       tr: 'Kulüp etkinlikleri için canlı quiz: soru büyük ekrana yansıyor, oyuncular uygulama indirmeden ve hesap açmadan telefonlarından cevaplıyor. Kulübümüz CENGA için geliştirdim.',
     },
     metrics: [
-      { label: { en: 'Players per game', tr: 'Oyun başına oyuncu' }, value: { en: 'Up to 100', tr: 'En fazla 100' } },
+      { label: { en: 'Used at', tr: 'Kullanıldığı yer' }, value: { en: '2 club events', tr: '2 kulüp etkinliği' } },
+      { label: { en: 'Players at an event', tr: 'Etkinlikte oynayan' }, value: { en: 'Up to 30', tr: 'En fazla 30 kişi' } },
       { label: { en: 'Automated tests', tr: 'Otomatik test' }, value: { en: '1,300+', tr: '1.300+' } },
-      { label: { en: 'Licence', tr: 'Lisans' }, value: 'MIT' },
     ],
     story: {
       problem: {
@@ -522,20 +522,22 @@ export const PROJECTS: ProjectItem[] = [
         tr: 'Oyuncular QR kodu okutarak ya da 6 haneli PIN’i yazarak katılıyor. Puanı sunucu hesaplıyor, oyunu da o ilerletiyor; telefon yalnızca seçilen şıkkı gönderiyor. Şıklar süre başlamadan okunamıyor, doğru cevap da gösterilene kadar canlı veritabanına yazılmıyor; yani ağ trafiğini izlemek işe yaramıyor.',
       },
       outcome: {
-        en: 'It is live, and any club can fork it, fill in one settings file and connect its own Firebase project. I first set the limit at 300 players and later lowered it to 100: on campus Wi-Fi everyone shares one IP address, and Firebase allows 100 new accounts per hour from the same address.',
-        tr: 'Yayında; isteyen kulüp repoyu çatallayıp tek bir ayar dosyasını doldurarak kendi Firebase projesiyle kullanabilir. Oyuncu sınırını önce 300 yapmıştım, sonra 100’e indirdim: kampüs Wi-Fi’ında herkes aynı IP adresinden çıkıyor, Firebase de bir adresten saatte 100 yeni hesaba izin veriyor.',
+        en: 'We have used it at two CENGA events: in November, on the day we hosted guests from the industry, and in December at our New Year’s party. Up to 30 people played, and it ran without a problem both times. The code is under the MIT licence; any club can fork it, fill in one settings file and connect its own Firebase project.',
+        tr: 'İki CENGA etkinliğinde kullandık: kasımda sektörden konukları ağırladığımız gün, aralıkta da yılbaşı gecesinde. En fazla 30 kişi oynadı, ikisi de sorunsuz geçti. Kod MIT lisanslı; isteyen kulüp repoyu çatallayıp tek bir ayar dosyasını doldurarak kendi Firebase projesiyle kullanabilir.',
       },
     },
     bullets: {
       en: [
         'The host can pause the game, add 15 seconds, skip a faulty question without scoring it or remove a player.',
         'If a phone locks or the host’s laptop loses its connection, the game picks up where it left off.',
+        'I first set the limit at 300 players and later lowered it to 100: on campus Wi-Fi everyone shares one IP address, and Firebase allows 100 new accounts per hour from the same address.',
         'The music and sound effects are generated in code with the Web Audio API, so there are no audio files and no licences to sort out.',
         'Only the nickname, the answers and the score are stored, on servers in the EU, and results are deleted automatically after a year.',
       ],
       tr: [
         'Yarışmayı sunan kişi oyunu duraklatabiliyor, süreye 15 saniye ekleyebiliyor, hatalı bir soruyu puanlamadan atlayabiliyor ya da bir oyuncuyu çıkarabiliyor.',
         'Telefonun ekranı kilitlense ya da sunan kişinin bilgisayarı bağlantıyı kaybetse de oyun kaldığı yerden devam ediyor.',
+        'Oyuncu sınırını önce 300 yapmıştım, sonra 100’e indirdim: kampüs Wi-Fi’ında herkes aynı IP adresinden çıkıyor, Firebase de bir adresten saatte 100 yeni hesaba izin veriyor.',
         'Müzik ve ses efektleri Web Audio API ile kodda üretiliyor; ses dosyası da yok, uğraşılacak lisans da.',
         'Yalnızca takma ad, cevaplar ve puan saklanıyor; veriler AB’deki sunucularda duruyor, sonuçlar bir yıl sonra kendiliğinden siliniyor.',
       ],
