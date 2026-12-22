@@ -45,19 +45,26 @@ export default function ProjectDetail({
         </div>
         <h1 className="mt-4 text-4xl sm:text-5xl font-semibold tracking-tight text-ink">{p.name}</h1>
         <p className="mt-5 text-lg sm:text-xl leading-relaxed text-muted">{p.summary[lang]}</p>
-        {p.paused && (
+        {p.status && (
           <p className="mt-6 rounded-xl bg-inset border border-line px-4 py-3 text-[15px] leading-relaxed text-body">
-            <span className="font-semibold text-ink">{t('Paused, to be updated.', 'Pasif, güncellenecek.')}</span>{' '}
-            {t(
-              'I’m not working on this project right now and its plans are changing. This page describes the latest version.',
-              'Bu proje üzerinde şu an çalışmıyorum, planları değişiyor. Bu sayfa son sürümü anlatıyor.',
-            )}
+            <span className="font-semibold text-ink">
+              {p.status === 'paused' ? t('Paused, to be updated.', 'Pasif, güncellenecek.') : t('Discontinued.', 'İptal edildi.')}
+            </span>{' '}
+            {p.status === 'paused'
+              ? t(
+                  'I’m not working on this project right now and its plans are changing. This page describes the latest version.',
+                  'Bu proje üzerinde şu an çalışmıyorum, planları değişiyor. Bu sayfa son sürümü anlatıyor.',
+                )
+              : t(
+                  'I ended this project and no longer work on it. The code is still on GitHub.',
+                  'Bu projeyi sonlandırdım, üzerinde artık çalışmıyorum. Kodu GitHub’da duruyor.',
+                )}
           </p>
         )}
         {(p.liveUrl || p.repoUrl || p.links) && (
           <div className="mt-7 flex flex-wrap gap-3">
             {p.liveUrl && (
-              <a href={p.liveUrl} target="_blank" rel="noreferrer" className={p.paused ? secondaryBtn : primaryBtn}>
+              <a href={p.liveUrl} target="_blank" rel="noreferrer" className={p.status ? secondaryBtn : primaryBtn}>
                 <Globe className="w-4 h-4" /> {t('Live site', 'Canlı site')} <ArrowUpRight className={`w-4 h-4 ${nudgeUpRight}`} />
               </a>
             )}

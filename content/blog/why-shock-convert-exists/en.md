@@ -4,7 +4,7 @@ date: 2026-11-15
 updated: 2026-12-22
 kind: article
 summary: "An e-commerce panel that only accepted JPEG, a chore that repeated every day, and the small Windows tool I ended up writing."
-cover: /projects/shock-convert-v2.jpg
+cover: /projects/shock-convert-v3.jpg
 tags: [shock-convert, rust, windows]
 ---
 
@@ -24,6 +24,4 @@ Once I started using it in my own work, getting the result straight away felt gr
 
 ## Where it stands
 
-The project is paused for now. Its plans are changing, and it will be updated.
-
-The code is on [GitHub](https://github.com/suleyman-kara/shock-convert), and the tool has its own page at [shockconvert.suleymankara.com](https://shockconvert.suleymankara.com).
+I have ended the project and no longer develop it. The code is still on [GitHub](https://github.com/suleyman-kara/shock-convert).

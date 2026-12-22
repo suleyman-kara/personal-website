@@ -10,6 +10,8 @@ import Img from '../Img';
 import { SectionHeader } from '../ui';
 import { badge, card, chip, lift, nudgeRight, nudgeUpRight, textLink } from '../styles';
 
+const STATUS_RANK = { active: 0, paused: 1, cancelled: 2 };
+
 type Filter = 'all' | 'ml' | 'web' | 'systems';
 
 export default function ProjectsPage({ lang }: { lang: Lang }) {
@@ -18,9 +20,9 @@ export default function ProjectsPage({ lang }: { lang: Lang }) {
   const [filterTouched, setFilterTouched] = useState(false);
   const filterPill = useSlidingPill<HTMLDivElement>(filter);
 
-  // Projects with a screenshot come first so image cards share a row (sort is stable), paused ones last.
+  // Projects with a screenshot come first so image cards share a row (sort is stable); paused, then cancelled ones last.
   const projects = PROJECTS.filter((p) => filter === 'all' || p.category === filter).sort(
-    (a, b) => Number(!!a.paused) - Number(!!b.paused) || Number(!!b.image) - Number(!!a.image),
+    (a, b) => STATUS_RANK[a.status ?? 'active'] - STATUS_RANK[b.status ?? 'active'] || Number(!!b.image) - Number(!!a.image),
   );
   const filters: { id: Filter; label: string }[] = [
     { id: 'all', label: t(`All (${PROJECTS.length})`, `Tümü (${PROJECTS.length})`) },
@@ -97,9 +99,9 @@ export default function ProjectsPage({ lang }: { lang: Lang }) {
                 </Link>
               )}
               <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 min-w-0">
-                {p.paused ? (
+                {p.status ? (
                   <span className="rounded-full bg-chip border border-line/60 text-muted font-mono font-medium px-2.5 py-0.5 text-[11px]">
-                    {t('Paused · to be updated', 'Pasif · güncellenecek')}
+                    {p.status === 'paused' ? t('Paused · to be updated', 'Pasif · güncellenecek') : t('Discontinued', 'İptal edildi')}
                   </span>
                 ) : p.badge ? (
                   <span className={`max-w-full ${badge} font-mono font-medium px-2.5 py-0.5 text-[11px] truncate`}>

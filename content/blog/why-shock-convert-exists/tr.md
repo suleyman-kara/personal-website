@@ -4,7 +4,7 @@ date: 2026-11-15
 updated: 2026-12-22
 kind: article
 summary: "Sadece JPEG kabul eden bir e-ticaret paneli, her gün tekrarlanan bir angarya ve sonunda yazdığım küçük Windows aracı."
-cover: /projects/shock-convert-v2.jpg
+cover: /projects/shock-convert-v3.jpg
 tags: [shock-convert, rust, windows]
 ---
 
@@ -24,6 +24,4 @@ Kendi işimde kullanmaya başladığımda sonucu doğrudan almak çok hoşuma gi
 
 ## Şu an ne durumda
 
-Proje şimdilik pasif. Planları değişiyor, güncellenecek.
-
-Kodu [GitHub](https://github.com/suleyman-kara/shock-convert)'da, aracın kendi sayfası da [shockconvert.suleymankara.com](https://shockconvert.suleymankara.com) adresinde.
+Projeyi iptal ettim, artık geliştirmiyorum. Kodu [GitHub](https://github.com/suleyman-kara/shock-convert)'da duruyor.

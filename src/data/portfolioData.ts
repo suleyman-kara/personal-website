@@ -63,8 +63,8 @@ export interface ProjectItem {
     tr: string[];
   };
   agentNote?: BilingualText;
-  /** Not being worked on right now: listed last, never featured, marked on the card and the page. */
-  paused?: boolean;
+  /** Not being worked on ('paused') or ended for good ('cancelled'): listed last, never featured, marked on the card and the page. */
+  status?: 'paused' | 'cancelled';
   /** Extra buttons on the detail page: stores, downloads, docs. */
   links?: { label: LocalizedValue; url: string }[];
   /** The longer story on the detail page. Plain text, one short paragraph each. */
@@ -585,35 +585,6 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
-    id: 'sks-bot',
-    image: 'projects/sks-bot.jpg',
-    imageAlt: {
-      en: 'The notification email the bot sends, with a sample announcement',
-      tr: 'Botun gönderdiği bildirim e-postası, örnek bir ilanla',
-    },
-    name: 'Çukurova SKS Notification Bot',
-    badge: {
-      en: 'Serverless · GitHub Actions',
-      tr: 'Sunucusuz · GitHub Actions',
-    },
-    category: 'systems',
-    period: { en: 'Aug 2026 – Oct 2026', tr: 'Ağustos 2026 – Ekim 2026' },
-    repoUrl: 'https://github.com/suleyman-kara/cu-sks-takip',
-    tech: ['Python', 'GitHub Actions Cron', 'HTML Email Automation', 'Diff Detection'],
-    summary: {
-      en: 'A serverless bot I set up to check Çukurova University’s part-time student job and exam announcements every morning and send an HTML email only when something has changed.',
-      tr: 'Çukurova Üniversitesi’nin kısmi zamanlı öğrenci iş ve sınav duyurularını her sabah kontrol etsin, yalnızca değişiklik olduğunda HTML e-posta göndersin diye kurduğum sunucusuz bot.',
-    },
-    bullets: {
-      en: [
-        'Configured daily scheduled GitHub Actions workflows with state diffing so subscribers receive formatted HTML notifications only when announcements are added, removed, or updated.',
-      ],
-      tr: [
-        'Yalnızca yeni duyuru eklendiğinde, kaldırıldığında veya güncellendiğinde e-posta gönderen durum karşılaştırmalı (diff) günlük GitHub Actions iş akışı kurdum.',
-      ],
-    },
-  },
-  {
     id: 'ras-template',
     image: 'projects/ras-template.jpg',
     name: 'RAS Template',
@@ -672,62 +643,8 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
-    id: 'shock-convert',
-    paused: true,
-    image: 'projects/shock-convert-v2.jpg',
-    name: 'Shock Convert',
-    badge: {
-      en: 'Open Source · Windows · Rust',
-      tr: 'Açık Kaynak · Windows · Rust',
-    },
-    category: 'systems',
-    period: { en: 'Oct 2026 – Dec 2026', tr: 'Ekim 2026 – Aralık 2026' },
-    repoUrl: 'https://github.com/suleyman-kara/shock-convert',
-    liveUrl: 'https://shockconvert.suleymankara.com',
-    liveLabel: 'shockconvert.suleymankara.com',
-    tech: ['Rust', 'Windows Shell Integration', 'Parallel Processing', 'Inno Setup', 'GitHub Actions'],
-    summary: {
-      en: 'Converts images (PNG, JPG, WebP, BMP, GIF, TIFF, ICO) and merges PDFs from the File Explorer right-click menu. A small Windows tool; your files never leave the computer.',
-      tr: 'Dosya Gezgini’nin sağ tık menüsünden görüntüleri (PNG, JPG, WebP, BMP, GIF, TIFF, ICO) dönüştürüyor, PDF’leri birleştiriyor. Küçük bir Windows aracı; dosyalar bilgisayardan çıkmıyor.',
-    },
-    metrics: [
-      { label: { en: 'Formats', tr: 'Format Desteği' }, value: { en: '7 Image Formats', tr: '7 Görüntü Formatı' } },
-      { label: { en: 'Latest release', tr: 'Son sürüm' }, value: { en: '1.0.0 (Dec 2026)', tr: '1.0.0 (Aralık 2026)' } },
-      { label: { en: 'CI Workflows', tr: 'CI İş Akışları' }, value: { en: '4 Automated Pipelines', tr: '4 Otomatik İş Akışı' } },
-    ],
-    story: {
-      problem: {
-        en: 'I was running the product side of an e-commerce business, and the panel we used accepted only JPEG. Most images came as PNG or WebP, so I was converting files every day. Online converters were quick, but I did not want to upload the files.',
-        tr: 'Bir e-ticaret işinin ürün tarafını yönetiyordum ve kullandığımız panel yalnızca JPEG kabul ediyordu. Görsellerin çoğu PNG ya da WebP geldiği için her gün dosya dönüştürüyordum. Çevrimiçi dönüştürücüler hızlıydı ama dosyaları internete yüklemek istemiyordum.',
-      },
-      approach: {
-        en: 'I put the tool where the file already is, in the right-click menu, and kept all the work on the computer. It never overwrites an existing file. Output is written under a temporary name and renamed when it is done, so an interrupted conversion does not leave a broken file that looks finished.',
-        tr: 'Aracı dosyanın zaten durduğu yere, sağ tık menüsüne koydum ve bütün işi bilgisayarda tuttum. Var olan dosyanın üzerine hiç yazmıyor. Çıktıyı önce geçici bir adla yazıp bitince asıl adına taşıyor; yarıda kesilen bir dönüşüm sağlam görünen bozuk bir dosya bırakmıyor.',
-      },
-      outcome: {
-        en: 'Version 1.0.0 is out, and I have used it in my own work. Early versions also handled audio, video and Office files. I removed all of that, went back to images, and added PDF merging in 1.0. It still has limits: encrypted PDFs are not supported, and only the first frame of an animated GIF is converted.',
-        tr: '1.0.0 yayında, kendi işimde de kullandım. İlk sürümler ses, video ve Office dosyalarıyla da uğraşıyordu. Hepsini çıkarıp görüntülere döndüm, 1.0’da PDF birleştirmeyi ekledim. Sınırları da var: şifreli PDF’leri desteklemiyor, hareketli GIF’in yalnızca ilk karesini dönüştürüyor.',
-      },
-    },
-    bullets: {
-      en: [
-        'Custom presets, parallel batch conversion, a no-admin installer and a plugin system, built as a Rust workspace (core library and CLI crates) with unit tests.',
-        'PDF merging keeps bookmarks and editable form fields. The merged file is unsigned, so signed originals can be attached to it for separate verification.',
-        'Four GitHub Actions workflows handle releases: every pull request gets a pre-release installer to test, merging to main publishes a version based on the PR’s labels, and the download site is updated.',
-        'Developed with AI coding assistance (Claude Code) while leading system architecture, crate boundaries, and code review.',
-      ],
-      tr: [
-        'Özel ön ayarlar, paralel toplu dönüştürme, yönetici izni istemeyen kurulum ve eklenti sistemi var. Rust workspace olarak (çekirdek kütüphane ve CLI crate’leri) birim testleriyle geliştirdim.',
-        'PDF birleştirme yer imlerini ve düzenlenebilir form alanlarını koruyor. Birleşen dosya imzasız olduğu için imzalı asıllar ayrıca doğrulanabilsin diye içine eklenebiliyor.',
-        'Sürümleri dört GitHub Actions iş akışı çıkarıyor: her PR için denenecek bir ön sürüm kurulumu hazırlanıyor, main’e birleşince PR etiketine göre yeni sürüm yayımlanıyor ve indirme sitesi güncelleniyor.',
-        'Mimari kararları, crate sınırlarını ve kod incelemesini ben yürüterek Claude Code desteğiyle tamamladım.',
-      ],
-    },
-    posts: ['why-shock-convert-exists'],
-  },
-  {
     id: 'capone',
-    paused: true,
+    status: 'paused',
     image: 'projects/capone.jpg',
     imageAlt: {
       en: 'Capone’s live tab with the stream and camera controls',
@@ -777,6 +694,92 @@ export const PROJECTS: ProjectItem[] = [
         'Yeni kayıtlar günlere ayrılmış klasörlere kopyalanıyor. Capone telefondan bir şey silmeden önce onay istiyor ve PC’deki kopyanın boyutunu yeniden kontrol ediyor.',
         'Kayıt sırasında pil sıcaklığını ve boş alanı izliyor, 40 °C ve 43 °C’de uyarı veriyor.',
         'İçindeki araçların sürümü ve SHA-256 değeri sabit. GitHub Actions biçimi, Clippy uyarılarını ve testleri denetliyor; sürüm etiketi gönderilince exe’yi sağlama toplamlarıyla yayımlıyor.',
+      ],
+    },
+  },
+  {
+    id: 'shock-convert',
+    status: 'cancelled',
+    image: 'projects/shock-convert-v3.jpg',
+    imageAlt: {
+      en: 'Illustration: Shock Convert in the File Explorer right-click menu, with the list of formats open',
+      tr: 'Çizim: Dosya Gezgini’nin sağ tık menüsünde Shock Convert ve açılan format listesi',
+    },
+    name: 'Shock Convert',
+    badge: {
+      en: 'Open Source · Windows · Rust',
+      tr: 'Açık Kaynak · Windows · Rust',
+    },
+    category: 'systems',
+    period: { en: 'Oct 2026 – Dec 2026', tr: 'Ekim 2026 – Aralık 2026' },
+    repoUrl: 'https://github.com/suleyman-kara/shock-convert',
+    tech: ['Rust', 'Windows Shell Integration', 'Parallel Processing', 'Inno Setup', 'GitHub Actions'],
+    summary: {
+      en: 'Converts images (PNG, JPG, WebP, BMP, GIF, TIFF, ICO) and merges PDFs from the File Explorer right-click menu. A small Windows tool; your files never leave the computer.',
+      tr: 'Dosya Gezgini’nin sağ tık menüsünden görüntüleri (PNG, JPG, WebP, BMP, GIF, TIFF, ICO) dönüştürüyor, PDF’leri birleştiriyor. Küçük bir Windows aracı; dosyalar bilgisayardan çıkmıyor.',
+    },
+    metrics: [
+      { label: { en: 'Formats', tr: 'Format Desteği' }, value: { en: '7 Image Formats', tr: '7 Görüntü Formatı' } },
+      { label: { en: 'Last release', tr: 'Son sürüm' }, value: { en: '1.0.0 (Dec 2026)', tr: '1.0.0 (Aralık 2026)' } },
+      { label: { en: 'CI Workflows', tr: 'CI İş Akışları' }, value: { en: '4 Automated Pipelines', tr: '4 Otomatik İş Akışı' } },
+    ],
+    story: {
+      problem: {
+        en: 'I was running the product side of an e-commerce business, and the panel we used accepted only JPEG. Most images came as PNG or WebP, so I was converting files every day. Online converters were quick, but I did not want to upload the files.',
+        tr: 'Bir e-ticaret işinin ürün tarafını yönetiyordum ve kullandığımız panel yalnızca JPEG kabul ediyordu. Görsellerin çoğu PNG ya da WebP geldiği için her gün dosya dönüştürüyordum. Çevrimiçi dönüştürücüler hızlıydı ama dosyaları internete yüklemek istemiyordum.',
+      },
+      approach: {
+        en: 'I put the tool where the file already is, in the right-click menu, and kept all the work on the computer. It never overwrites an existing file. Output is written under a temporary name and renamed when it is done, so an interrupted conversion does not leave a broken file that looks finished.',
+        tr: 'Aracı dosyanın zaten durduğu yere, sağ tık menüsüne koydum ve bütün işi bilgisayarda tuttum. Var olan dosyanın üzerine hiç yazmıyor. Çıktıyı önce geçici bir adla yazıp bitince asıl adına taşıyor; yarıda kesilen bir dönüşüm sağlam görünen bozuk bir dosya bırakmıyor.',
+      },
+      outcome: {
+        en: 'I used it in my own work and stopped at version 1.0.0. Early versions also handled audio, video and Office files. I removed all of that, went back to images, and added PDF merging in 1.0. It has limits: encrypted PDFs are not supported, and only the first frame of an animated GIF is converted.',
+        tr: 'Kendi işimde kullandım, 1.0.0 sürümünde de bıraktım. İlk sürümler ses, video ve Office dosyalarıyla da uğraşıyordu. Hepsini çıkarıp görüntülere döndüm, 1.0’da PDF birleştirmeyi ekledim. Sınırları da var: şifreli PDF’leri desteklemiyor, hareketli GIF’in yalnızca ilk karesini dönüştürüyor.',
+      },
+    },
+    bullets: {
+      en: [
+        'Custom presets, parallel batch conversion, a no-admin installer and a plugin system, built as a Rust workspace (core library and CLI crates) with unit tests.',
+        'PDF merging keeps bookmarks and editable form fields. The merged file is unsigned, so signed originals can be attached to it for separate verification.',
+        'Releases ran on GitHub Actions: every pull request got a pre-release installer to test, and merging to main published a version based on the PR’s labels.',
+        'Developed with AI coding assistance (Claude Code) while leading system architecture, crate boundaries, and code review.',
+      ],
+      tr: [
+        'Özel ön ayarlar, paralel toplu dönüştürme, yönetici izni istemeyen kurulum ve eklenti sistemi var. Rust workspace olarak (çekirdek kütüphane ve CLI crate’leri) birim testleriyle geliştirdim.',
+        'PDF birleştirme yer imlerini ve düzenlenebilir form alanlarını koruyor. Birleşen dosya imzasız olduğu için imzalı asıllar ayrıca doğrulanabilsin diye içine eklenebiliyor.',
+        'Sürümleri GitHub Actions çıkarıyordu: her PR için denenecek bir ön sürüm kurulumu hazırlanıyor, main’e birleşince PR etiketine göre yeni sürüm yayımlanıyordu.',
+        'Mimari kararları, crate sınırlarını ve kod incelemesini ben yürüterek Claude Code desteğiyle tamamladım.',
+      ],
+    },
+    posts: ['why-shock-convert-exists'],
+  },
+  {
+    id: 'sks-bot',
+    status: 'cancelled',
+    image: 'projects/sks-bot.jpg',
+    imageAlt: {
+      en: 'The notification email the bot sends, with a sample announcement',
+      tr: 'Botun gönderdiği bildirim e-postası, örnek bir ilanla',
+    },
+    name: 'Çukurova SKS Notification Bot',
+    badge: {
+      en: 'Serverless · GitHub Actions',
+      tr: 'Sunucusuz · GitHub Actions',
+    },
+    category: 'systems',
+    period: { en: 'Aug 2026 – Oct 2026', tr: 'Ağustos 2026 – Ekim 2026' },
+    repoUrl: 'https://github.com/suleyman-kara/cu-sks-takip',
+    tech: ['Python', 'GitHub Actions Cron', 'HTML Email Automation', 'Diff Detection'],
+    summary: {
+      en: 'A serverless bot that checked Çukurova University’s part-time student job and exam announcements every morning and sent an HTML email only when something had changed.',
+      tr: 'Çukurova Üniversitesi’nin kısmi zamanlı öğrenci iş ve sınav duyurularını her sabah kontrol eden, yalnızca değişiklik olduğunda HTML e-posta gönderen sunucusuz bot.',
+    },
+    bullets: {
+      en: [
+        'Configured daily scheduled GitHub Actions workflows with state diffing so subscribers receive formatted HTML notifications only when announcements are added, removed, or updated.',
+      ],
+      tr: [
+        'Yalnızca yeni duyuru eklendiğinde, kaldırıldığında veya güncellendiğinde e-posta gönderen durum karşılaştırmalı (diff) günlük GitHub Actions iş akışı kurdum.',
       ],
     },
   },
